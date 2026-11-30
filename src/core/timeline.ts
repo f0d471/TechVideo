@@ -1,45 +1,117 @@
 import {createContext, useContext} from 'react';
-import {Easing, interpolate, useCurrentFrame} from 'remotion';
+import {Easing, SpringConfig, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 
-export type Beat = {
-  id: string;
-  start: number;
-  frames: number;
-  audio?: string;
-  audioFrom?: number;
-  audioFrames?: number;
-  sub?: string;
-  section?: string; // 小节第一句带小节名，画面的小节标签按它切换
+export type WordTiming = {
+  word: string;
+  startFrame: number;
+  endFrame: number;
 };
 
-export type Manifest = {id: string; fps: number; totalFrames: number; beats: Beat[]};
+export type CaptionLine = {
+  text: string;
+  startFrame: number;
+  endFrame: number;
+};
 
-export const ManifestCtx = createContext<Manifest | null>(null);
+export type AudioSegment = {
+  id: string;
+  title?: string;
+  startFrame: number;
+  durationFrames: number;
+  audio?: string;
+  audioOffsetFrames?: number;
+  audioDurationFrames?: number;
+  words?: WordTiming[];
+  captions?: CaptionLine[];
+};
 
-const ease = Easing.bezier(0.33, 0, 0.2, 1);
+export type VideoManifest = {
+  id: string;
+  fps: number;
+  width?: number;
+  height?: number;
+  totalFrames: number;
+  cues: Record<string, number>;
+  segments: AudioSegment[];
+};
 
-// 画面是状态机：每个 beat 的起点是一次状态跃迁，动画进度都相对某个 beat 计算
-export const useT = () => {
-  const m = useContext(ManifestCtx)!;
+export const ManifestCtx = createContext<VideoManifest | null>(null);
+
+export const SPRING_PRESETS: Record<'snappy' | 'smooth' | 'heavy' | 'gentle', Partial<SpringConfig>> = {
+  snappy: {mass: 0.7, stiffness: 220, damping: 22},
+  smooth: {mass: 1, stiffness: 130, damping: 20},
+  heavy: {mass: 1.6, stiffness: 95, damping: 22},
+  gentle: {mass: 1.1, stiffness: 75, damping: 18},
+};
+
+const defaultEase = Easing.bezier(0.22, 1, 0.36, 1);
+
+export const useTimeline = () => {
+  const manifest = useContext(ManifestCtx);
+  if (!manifest) {
+    throw new Error('useTimeline() must be used inside VideoShell');
+  }
   const f = useCurrentFrame();
-  const idx = new Map(m.beats.map((b) => [b.id, b]));
-  const s = (id: string) => {
-    const b = idx.get(id);
-    if (!b) throw new Error(`unknown beat ${id}`);
-    return b.start;
+  const {fps} = useVideoConfig();
+
+  const at = (cueOrFrame: string | number): number => {
+    if (typeof cueOrFrame === 'number') return cueOrFrame;
+    const resolved = manifest.cues[cueOrFrame];
+    if (resolved === undefined) {
+      const seg = manifest.segments.find((s) => s.id === cueOrFrame);
+      if (seg) return seg.startFrame;
+      throw new Error(`Unknown timeline cue or segment "${cueOrFrame}"`);
+    }
+    return resolved;
   };
-  // 从 beat 起点延迟 d 帧开始、历时 len 帧的 0→1 进度
-  const p = (id: string, d = 0, len = 18) =>
-    interpolate(f, [s(id) + d, s(id) + d + len], [0, 1], {
+
+  const springAt = (
+    cueOrFrame: string | number,
+    delayFrames = 0,
+    preset: keyof typeof SPRING_PRESETS | Partial<SpringConfig> = 'smooth',
+  ): number => {
+    const start = at(cueOrFrame) + delayFrames;
+    const config = typeof preset === 'string' ? SPRING_PRESETS[preset] : preset;
+    return spring({
+      frame: f - start,
+      fps,
+      config,
+    });
+  };
+
+  const progress = (
+    cueOrFrame: string | number,
+    durationFrames = Math.round(fps * 0.5),
+    delayFrames = 0,
+    easing = defaultEase,
+  ): number => {
+    const start = at(cueOrFrame) + delayFrames;
+    return interpolate(f, [start, start + Math.max(1, durationFrames)], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
-      easing: ease,
+      easing,
     });
-  // 某个 beat 开始时出现、另一个 beat 开始时消失
-  const span = (from: string, to?: string, len = 12) => {
-    const a = p(from, 0, len);
-    return to ? a * (1 - p(to, 0, len)) : a;
   };
-  const end = (id: string) => s(id) + idx.get(id)!.frames;
-  return {f, s, p, span, end, beats: m.beats, total: m.totalFrames};
+
+  const window = (
+    fromCueOrFrame: string | number,
+    toCueOrFrame?: string | number,
+    fadeFrames = Math.round(fps * 0.35),
+  ): number => {
+    const enter = progress(fromCueOrFrame, fadeFrames);
+    if (toCueOrFrame === undefined) return enter;
+    const exit = progress(toCueOrFrame, fadeFrames);
+    return enter * (1 - exit);
+  };
+
+  return {
+    f,
+    fps,
+    sec: f / fps,
+    manifest,
+    at,
+    springAt,
+    progress,
+    window,
+  };
 };

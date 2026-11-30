@@ -1,12 +1,15 @@
-"""分句配音、时间轴与字幕。
+"""Continuous Paragraph Audio + Word-Level Forced Alignment Engine.
 
-用法（bash 侧，仓库根目录）：PYTHONPATH=~/pylibs/tts python3 tools/build_audio.py <视频 id>
-一般通过 node tools/vt.mjs tts <id> 调用。
+Usage (inside WSL/Linux bash from repo root):
+  PYTHONPATH="~/pylibs/tts:~/pylibs/asr" python3 tools/build_audio.py <video-id>
 
-- 一句一个音频文件，时长取自文件本身；时间轴与字幕由时长累加，误差为零。
-- 朗读文本先过 tools/lexicon.json 的替换规则（多音字换同音字），字幕文本不变。
-- 按「音色|速率|替换后的朗读文本」做哈希缓存，只重合成改过的句子。
-产出：videos/<id>/audio/*.wav 与 cache.json，videos/<id>/build/manifest.json 与 captions.srt。
+Capabilities:
+1. Synthesizes coherent multi-sentence paragraphs (preserving natural prosody across sentences),
+   OR ingests human/cloned recordings placed at `videos/<id>/audio/<seg_id>.manual.wav`.
+2. Runs `faster-whisper` (`word_timestamps=True`) to extract millisecond-accurate character/word
+   timings from each audio segment.
+3. Automatically resolves semantic `cues` (mapping cue names -> anchor words in the script)
+   to exact global frame numbers, and generates phrase-synced `captions` + `.srt`.
 """
 import asyncio
 import hashlib
@@ -18,51 +21,57 @@ import subprocess
 import sys
 import wave
 
-import edge_tts
-
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def sha(text):
+def sha(text: str) -> str:
     return hashlib.sha1(text.encode("utf-8")).hexdigest()[:16]
 
 
-def wav_seconds(path):
+def wav_seconds(path: str) -> float:
     with wave.open(path, "rb") as w:
         return w.getnframes() / w.getframerate()
 
 
 def load_lexicon():
-    lex = json.load(open(os.path.join(ROOT, "tools", "lexicon.json"), encoding="utf-8"))
-    return [(re.compile(r["pattern"]), r["to"]) for r in lex["replace"]]
+    lex_path = os.path.join(ROOT, "tools", "lexicon.json")
+    if not os.path.exists(lex_path):
+        return []
+    lex = json.load(open(lex_path, encoding="utf-8"))
+    return [(re.compile(r["pattern"]), r["to"]) for r in lex.get("replace", [])]
 
 
-def apply_lexicon(text, rules):
+def apply_lexicon(text: str, rules) -> str:
     for pat, to in rules:
         text = pat.sub(to, text)
     return text
 
 
-async def synth(text, voice, rate, mp3_path):
+async def synth_edge(text: str, voice: str, rate: str, mp3_path: str):
+    import edge_tts
+
     for attempt in range(4):
         try:
             await edge_tts.Communicate(text, voice, rate=rate).save(mp3_path)
             return
-        except Exception as e:  # 在线服务偶发超时，重试
-            print(f"  retry {attempt + 1}: {type(e).__name__}")
-            await asyncio.sleep(2 + attempt * 3)
-    raise RuntimeError(f"TTS failed: {text}")
+        except Exception as e:
+            print(f"  TTS retry {attempt + 1}: {type(e).__name__}")
+            await asyncio.sleep(2 + attempt * 2)
+    raise RuntimeError(f"TTS synthesis failed for segment: {text[:40]}...")
 
 
-def to_wav(mp3_path, wav_path):
-    # 去掉首尾静音，统一成 48 kHz 单声道；句间停顿由时间轴控制
-    trim = ("silenceremove=start_periods=1:start_threshold=-50dB,areverse,"
-            "silenceremove=start_periods=1:start_threshold=-50dB,areverse")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3_path,
-                    "-af", trim, "-ar", "48000", "-ac", "1", wav_path], check=True)
+def normalize_wav(src_path: str, wav_path: str):
+    trim = (
+        "silenceremove=start_periods=1:start_threshold=-48dB,"
+        "areverse,silenceremove=start_periods=1:start_threshold=-48dB,areverse"
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", src_path, "-af", trim, "-ar", "48000", "-ac", "1", wav_path],
+        check=True,
+    )
 
 
-def srt_time(sec):
+def srt_time(sec: float) -> str:
     ms = int(round(sec * 1000))
     h, ms = divmod(ms, 3600000)
     m, ms = divmod(ms, 60000)
@@ -70,71 +79,207 @@ def srt_time(sec):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
+def split_caption_clauses(text: str) -> list[str]:
+    parts = re.split(r"(?<=[，。；：？！、,;?!])\s*|(?<!\d)\.(?!\d)\s*", text.strip())
+    clauses = []
+    for p in parts:
+        if not p:
+            continue
+        clean = re.sub(r"[，。；：、,;]+$", "", p.strip())
+        if clean:
+            clauses.append(clean)
+    return clauses or [text.strip()]
+
+
+def align_segment(model, wav_path: str, text: str, seg_audio_start_frame: int, fps: int, audio_sec: float):
+    words_out = []
+    if model is not None:
+        segments, _ = model.transcribe(
+            wav_path,
+            language="zh",
+            beam_size=5,
+            word_timestamps=True,
+            condition_on_previous_text=False,
+            initial_prompt="以下是计算机体系结构与 GPU 技术讲解：CUDA, Warp, SRAM, Bank Conflict, Padding, XOR Swizzling, Tensor Core, Triton, FlashAttention。",
+        )
+        for s in segments:
+            for w in s.words or []:
+                token = w.word.strip()
+                if not token or (w.end - w.start) < 0.015:
+                    continue
+                words_out.append(
+                    {
+                        "word": token,
+                        "startFrame": seg_audio_start_frame + round(w.start * fps),
+                        "endFrame": seg_audio_start_frame + round(w.end * fps),
+                    }
+                )
+
+    # Build smooth clause-level captions mapped proportionally or via aligned words
+    clauses = split_caption_clauses(text)
+    total_chars = sum(len(c) for c in clauses) or 1
+    total_audio_frames = math.ceil(audio_sec * fps)
+    captions = []
+    cursor = 0
+    for idx, clause in enumerate(clauses):
+        span = round(total_audio_frames * (len(clause) / total_chars))
+        end_f = total_audio_frames if idx == len(clauses) - 1 else min(total_audio_frames, cursor + max(1, span))
+        captions.append(
+            {
+                "text": clause,
+                "startFrame": seg_audio_start_frame + cursor,
+                "endFrame": seg_audio_start_frame + end_f,
+            }
+        )
+        cursor = end_f
+
+    return words_out, captions
+
+
+def resolve_cue_frame(anchor: str, words: list[dict], text: str, seg_audio_start_frame: int, total_audio_frames: int) -> int:
+    # 1. Try matching against Whisper word timestamps
+    joined = ""
+    char_to_frame = []
+    for w in words:
+        clean_w = re.sub(r"\s+", "", w["word"])
+        for _ in clean_w:
+            char_to_frame.append(w["startFrame"])
+        joined += clean_w
+
+    clean_anchor = re.sub(r"\s+", "", anchor)
+    pos = joined.find(clean_anchor)
+    if pos >= 0 and pos < len(char_to_frame):
+        return char_to_frame[pos]
+
+    # 2. Fallback to character-ratio position in original text
+    clean_text = re.sub(r"\s+", "", text)
+    pos_txt = clean_text.find(clean_anchor)
+    if pos_txt >= 0 and len(clean_text) > 0:
+        return seg_audio_start_frame + round(total_audio_frames * (pos_txt / len(clean_text)))
+
+    return seg_audio_start_frame
+
+
 def main():
     vid = sys.argv[1]
     vdir = os.path.join(ROOT, "videos", vid)
     script = json.load(open(os.path.join(vdir, "script.json"), encoding="utf-8"))
-    fps, lead, gap = script["fps"], script["leadFrames"], script["gapFrames"]
-    voice, rate = script["voice"], script["rate"]
+
+    fps = script.get("fps", 60)
+    voice = script.get("voice", "zh-CN-YunyangNeural")
+    rate = script.get("rate", "+4%")
     rules = load_lexicon()
 
     audio_dir = os.path.join(vdir, "audio")
     build_dir = os.path.join(vdir, "build")
     os.makedirs(audio_dir, exist_ok=True)
     os.makedirs(build_dir, exist_ok=True)
-    cache_path = os.path.join(audio_dir, "cache.json")
-    cache = json.load(open(cache_path)) if os.path.exists(cache_path) else {}
 
-    beats, t, srt, keep = [], 0, [], set()
-    for b in script["beats"]:
-        bid = b["id"]
-        # 小节名随 beat 带进时间轴，画面的小节标签按它切换
-        extra = {"section": b["section"]} if "section" in b else {}
-        if "silent" in b:
-            frames = round(b["silent"] * fps)
-            beats.append({"id": bid, "start": t, "frames": frames, **extra})
-            t += frames
+    cache_path = os.path.join(audio_dir, "cache.json")
+    cache = json.load(open(cache_path, encoding="utf-8")) if os.path.exists(cache_path) else {}
+
+    whisper_model = None
+    model_dir = os.environ.get("WHISPER_MODEL", os.path.join(ROOT, "models", "faster-whisper-small"))
+    if os.path.exists(os.path.join(model_dir, "model.bin")):
+        try:
+            from faster_whisper import WhisperModel
+
+            whisper_model = WhisperModel(model_dir, device="cpu", compute_type="int8")
+        except Exception as e:
+            print(f"Note: faster-whisper unavailable ({e}), falling back to proportional cue timing.")
+
+    segments_out = []
+    cues_out: dict[str, int] = {}
+    srt_entries = []
+    frame_cursor = 0
+
+    for seg in script.get("segments", []):
+        sid = seg["id"]
+        lead_frames = round(seg.get("pauseBeforeSec", 0.15) * fps)
+        tail_frames = round(seg.get("pauseAfterSec", 0.35) * fps)
+
+        if "durationSec" in seg and not seg.get("text"):
+            dur_frames = round(seg["durationSec"] * fps)
+            cues_out[sid] = frame_cursor
+            for cname, offset_sec in seg.get("cues", {}).items():
+                cues_out[cname] = frame_cursor + (round(float(offset_sec) * fps) if isinstance(offset_sec, (int, float)) else 0)
+            segments_out.append(
+                {
+                    "id": sid,
+                    "title": seg.get("title"),
+                    "startFrame": frame_cursor,
+                    "durationFrames": dur_frames,
+                }
+            )
+            frame_cursor += dur_frames
             continue
-        say = b["say"]
-        tts = apply_lexicon(say, rules)
-        key = sha(f"{voice}|{rate}|{tts}")
-        wav_path = os.path.join(audio_dir, f"{bid}.wav")
-        keep.add(f"{bid}.wav")
-        if cache.get(bid) != key or not os.path.exists(wav_path):
-            mp3_path = os.path.join(audio_dir, f"{bid}.mp3")
-            asyncio.run(synth(tts, voice, rate, mp3_path))
-            to_wav(mp3_path, wav_path)
-            os.remove(mp3_path)
-            cache[bid] = key
-            print(f"synth {bid}")
+
+        text = seg["text"]
+        spoken_text = apply_lexicon(seg.get("say", text), rules)
+        manual_wav = os.path.join(audio_dir, f"{sid}.manual.wav")
+        wav_path = os.path.join(audio_dir, f"{sid}.wav")
+
+        if os.path.exists(manual_wav):
+            key = f"manual:{os.path.getmtime(manual_wav)}"
+            if cache.get(sid) != key or not os.path.exists(wav_path):
+                normalize_wav(manual_wav, wav_path)
+                cache[sid] = key
+                print(f"[audio] normalized manual recording {sid}")
+        else:
+            key = sha(f"{voice}|{rate}|{spoken_text}")
+            if cache.get(sid) != key or not os.path.exists(wav_path):
+                mp3_path = os.path.join(audio_dir, f"{sid}.mp3")
+                asyncio.run(synth_edge(spoken_text, voice, rate, mp3_path))
+                normalize_wav(mp3_path, wav_path)
+                os.remove(mp3_path)
+                cache[sid] = key
+                print(f"[audio] synthesized paragraph {sid}")
+
         sec = wav_seconds(wav_path)
         audio_frames = math.ceil(sec * fps)
-        hold = round(b.get("hold", 0) * fps)
-        frames = lead + audio_frames + gap + hold
-        sub = b.get("sub", say)
-        beats.append({"id": bid, "start": t, "frames": frames,
-                      "audio": f"{vid}/audio/{bid}.wav", "audioFrom": lead,
-                      "audioFrames": audio_frames, "audioSec": round(sec, 3),
-                      "sub": sub, "say": say, "tts": tts, **extra})
-        a0 = (t + lead) / fps
-        srt.append(f"{len(srt) + 1}\n{srt_time(a0)} --> {srt_time(a0 + sec)}\n{sub}\n")
-        t += frames
+        seg_audio_start = frame_cursor + lead_frames
+        words, captions = align_segment(whisper_model, wav_path, text, seg_audio_start, fps, sec)
 
-    # 删掉脚本里已不存在的 beat 的旧音频，目录里只留当前脚本用得到的文件
-    for f in os.listdir(audio_dir):
-        if f.endswith(".wav") and f not in keep:
-            os.remove(os.path.join(audio_dir, f))
-            cache.pop(f[:-4], None)
-            print(f"removed stale {f}")
+        cues_out[sid] = frame_cursor
+        for cname, anchor in seg.get("cues", {}).items():
+            if isinstance(anchor, (int, float)):
+                cues_out[cname] = seg_audio_start + round(float(anchor) * fps)
+            else:
+                spoken_anchor = apply_lexicon(str(anchor), rules)
+                cues_out[cname] = resolve_cue_frame(spoken_anchor, words, spoken_text, seg_audio_start, audio_frames)
 
-    json.dump(cache, open(cache_path, "w"), indent=1)
-    manifest = {"id": vid, "fps": fps, "totalFrames": t, "beats": beats}
-    json.dump(manifest, open(os.path.join(build_dir, "manifest.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=1)
-    open(os.path.join(build_dir, "captions.srt"), "w", encoding="utf-8").write("\n".join(srt))
-    spoken = [b for b in beats if "audioSec" in b]
-    rate_cps = sum(len(re.sub(r"[，。：；、？！“”\s]", "", b["say"])) / b["audioSec"] for b in spoken) / max(1, len(spoken))
-    print(f"{len(beats)} beats, {t} frames = {t / fps:.1f} s, 语速 {rate_cps:.2f} 字/秒（不计标点）")
+        for cap in captions:
+            t0 = cap["startFrame"] / fps
+            t1 = cap["endFrame"] / fps
+            srt_entries.append(f"{len(srt_entries) + 1}\n{srt_time(t0)} --> {srt_time(t1)}\n{cap['text']}\n")
+
+        total_seg_frames = lead_frames + audio_frames + tail_frames
+        segments_out.append(
+            {
+                "id": sid,
+                "title": seg.get("title"),
+                "startFrame": frame_cursor,
+                "durationFrames": total_seg_frames,
+                "audio": f"{vid}/audio/{sid}.wav",
+                "audioOffsetFrames": lead_frames,
+                "audioDurationFrames": audio_frames,
+                "words": words,
+                "captions": captions,
+            }
+        )
+        frame_cursor += total_seg_frames
+
+    json.dump(cache, open(cache_path, "w", encoding="utf-8"), indent=2)
+    manifest = {
+        "id": vid,
+        "fps": fps,
+        "totalFrames": frame_cursor,
+        "cues": cues_out,
+        "segments": segments_out,
+    }
+    json.dump(manifest, open(os.path.join(build_dir, "manifest.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    open(os.path.join(build_dir, "captions.srt"), "w", encoding="utf-8").write("\n".join(srt_entries))
+    print(f"[manifest] {len(segments_out)} segments, {len(cues_out)} cues, {frame_cursor} frames ({frame_cursor / fps:.1f}s @ {fps}fps)")
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 {
-  "name": "techvideo",
+  "name": "techvideo-workstation",
   "private": true,
-  "version": "0.1.0",
-  "description": "计算机体系结构与数字电路的中文讲解视频及其生产工具",
+  "version": "2.0.0",
+  "description": "General-purpose 2D/3D technical video production workstation (Remotion + Three.js + Blender bridge + Whisper alignment)",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -10,23 +10,30 @@
   },
   "scripts": {
     "studio": "remotion studio",
-    "vt": "node tools/vt.mjs",
+    "tv": "node tools/tv.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.2.5",
     "@fontsource/jetbrains-mono": "5.3.0",
+    "@fontsource/noto-sans-sc": "^5.2.5",
+    "@fontsource/space-grotesk": "^5.2.5",
+    "@react-three/drei": "^10.0.0",
+    "@react-three/fiber": "^9.0.0",
     "@remotion/bundler": "4.0.529",
     "@remotion/cli": "4.0.529",
     "@remotion/media": "4.0.529",
     "@remotion/renderer": "4.0.529",
-    "lxgw-wenkai-webfont": "1.7.0",
+    "@remotion/three": "4.0.529",
+    "elkjs": "^0.9.3",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "remotion": "4.0.529",
-    "roughjs": "4.6.6"
+    "three": "^0.174.0"
   },
   "devDependencies": {
     "@types/react": "19.3.0",
+    "@types/three": "^0.174.0",
     "typescript": "5.9.3"
   }
 }

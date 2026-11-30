@@ -1,0 +1,4671 @@
+{
+  "id": "gpu-bank-swizzle",
+  "fps": 60,
+  "totalFrames": 11533,
+  "cues": {
+    "cold_open": 0,
+    "open_die": 0,
+    "title_in": 21,
+    "act1_paradox": 144,
+    "act1_start": 195,
+    "show_kernels": 437,
+    "row_fast": 1052,
+    "col_crash": 1207,
+    "ask_why": 1653,
+    "act2_banks": 1767,
+    "zoom_banks": 1779,
+    "warp_threads": 2083,
+    "split_banks": 2406,
+    "mod_mapping": 2720,
+    "one_port_limit": 3058,
+    "act2_conflict": 3209,
+    "matrix_32": 3287,
+    "col_same_bank": 3770,
+    "sim_row_ok": 4018,
+    "sim_col_hit": 4333,
+    "serialize_32": 4717,
+    "act3_padding": 5073,
+    "pad_intro": 5183,
+    "pad_shift": 5593,
+    "pad_trap": 6015,
+    "pad_waste": 6121,
+    "pad_misalign": 6440,
+    "pad_tc_fail": 6915,
+    "act4_swizzle": 7107,
+    "swizzle_question": 7122,
+    "swizzle_reveal": 7655,
+    "swizzle_formula": 8056,
+    "zoom_8x8": 8190,
+    "bijection_row": 8464,
+    "bijection_col": 8796,
+    "all_32_green": 9124,
+    "act5_finale": 9288,
+    "code_landing": 9300,
+    "code_write": 9460,
+    "code_read": 9658,
+    "summary_table": 10035,
+    "summary_swizzle": 10440,
+    "closing_brand": 11030
+  },
+  "segments": [
+    {
+      "id": "cold_open",
+      "title": "Cold Open",
+      "startFrame": 0,
+      "durationFrames": 144
+    },
+    {
+      "id": "act1_paradox",
+      "title": "01 · 32 倍性能崩塌之谜",
+      "startFrame": 144,
+      "durationFrames": 1623,
+      "audio": "gpu-bank-swizzle/audio/act1_paradox.wav",
+      "audioOffsetFrames": 9,
+      "audioDurationFrames": 1587,
+      "words": [
+        {
+          "word": "在",
+          "startFrame": 153,
+          "endFrame": 165
+        },
+        {
+          "word": "GPU",
+          "startFrame": 165,
+          "endFrame": 184
+        },
+        {
+          "word": "编",
+          "startFrame": 195,
+          "endFrame": 200
+        },
+        {
+          "word": "程",
+          "startFrame": 200,
+          "endFrame": 209
+        },
+        {
+          "word": "里,",
+          "startFrame": 209,
+          "endFrame": 220
+        },
+        {
+          "word": "有",
+          "startFrame": 236,
+          "endFrame": 242
+        },
+        {
+          "word": "一个",
+          "startFrame": 242,
+          "endFrame": 255
+        },
+        {
+          "word": "让",
+          "startFrame": 255,
+          "endFrame": 269
+        },
+        {
+          "word": "无",
+          "startFrame": 269,
+          "endFrame": 283
+        },
+        {
+          "word": "数",
+          "startFrame": 283,
+          "endFrame": 290
+        },
+        {
+          "word": "工",
+          "startFrame": 290,
+          "endFrame": 301
+        },
+        {
+          "word": "程",
+          "startFrame": 301,
+          "endFrame": 308
+        },
+        {
+          "word": "师",
+          "startFrame": 308,
+          "endFrame": 319
+        },
+        {
+          "word": "栽",
+          "startFrame": 319,
+          "endFrame": 332
+        },
+        {
+          "word": "根",
+          "startFrame": 332,
+          "endFrame": 341
+        },
+        {
+          "word": "头",
+          "startFrame": 341,
+          "endFrame": 347
+        },
+        {
+          "word": "的",
+          "startFrame": 347,
+          "endFrame": 357
+        },
+        {
+          "word": "反",
+          "startFrame": 357,
+          "endFrame": 370
+        },
+        {
+          "word": "直",
+          "startFrame": 370,
+          "endFrame": 381
+        },
+        {
+          "word": "觉",
+          "startFrame": 381,
+          "endFrame": 388
+        },
+        {
+          "word": "陷",
+          "startFrame": 388,
+          "endFrame": 397
+        },
+        {
+          "word": "阱。",
+          "startFrame": 397,
+          "endFrame": 409
+        },
+        {
+          "word": "看",
+          "startFrame": 437,
+          "endFrame": 457
+        },
+        {
+          "word": "这",
+          "startFrame": 457,
+          "endFrame": 465
+        },
+        {
+          "word": "两",
+          "startFrame": 465,
+          "endFrame": 472
+        },
+        {
+          "word": "行",
+          "startFrame": 472,
+          "endFrame": 483
+        },
+        {
+          "word": "几",
+          "startFrame": 483,
+          "endFrame": 494
+        },
+        {
+          "word": "乎",
+          "startFrame": 494,
+          "endFrame": 503
+        },
+        {
+          "word": "一",
+          "startFrame": 503,
+          "endFrame": 515
+        },
+        {
+          "word": "模",
+          "startFrame": 515,
+          "endFrame": 523
+        },
+        {
+          "word": "一",
+          "startFrame": 523,
+          "endFrame": 532
+        },
+        {
+          "word": "样",
+          "startFrame": 532,
+          "endFrame": 539
+        },
+        {
+          "word": "的",
+          "startFrame": 539,
+          "endFrame": 547
+        },
+        {
+          "word": "和",
+          "startFrame": 547,
+          "endFrame": 555
+        },
+        {
+          "word": "韩",
+          "startFrame": 555,
+          "endFrame": 563
+        },
+        {
+          "word": "数,",
+          "startFrame": 563,
+          "endFrame": 573
+        },
+        {
+          "word": "他们",
+          "startFrame": 601,
+          "endFrame": 611
+        },
+        {
+          "word": "访",
+          "startFrame": 611,
+          "endFrame": 621
+        },
+        {
+          "word": "问",
+          "startFrame": 621,
+          "endFrame": 628
+        },
+        {
+          "word": "的",
+          "startFrame": 628,
+          "endFrame": 640
+        },
+        {
+          "word": "都是",
+          "startFrame": 640,
+          "endFrame": 659
+        },
+        {
+          "word": "芯",
+          "startFrame": 659,
+          "endFrame": 673
+        },
+        {
+          "word": "片",
+          "startFrame": 673,
+          "endFrame": 682
+        },
+        {
+          "word": "上",
+          "startFrame": 682,
+          "endFrame": 694
+        },
+        {
+          "word": "最",
+          "startFrame": 694,
+          "endFrame": 707
+        },
+        {
+          "word": "快",
+          "startFrame": 707,
+          "endFrame": 722
+        },
+        {
+          "word": "的",
+          "startFrame": 722,
+          "endFrame": 731
+        },
+        {
+          "word": "共",
+          "startFrame": 731,
+          "endFrame": 740
+        },
+        {
+          "word": "享",
+          "startFrame": 740,
+          "endFrame": 748
+        },
+        {
+          "word": "内",
+          "startFrame": 748,
+          "endFrame": 757
+        },
+        {
+          "word": "存,",
+          "startFrame": 757,
+          "endFrame": 766
+        },
+        {
+          "word": "数",
+          "startFrame": 791,
+          "endFrame": 796
+        },
+        {
+          "word": "据",
+          "startFrame": 796,
+          "endFrame": 802
+        },
+        {
+          "word": "量",
+          "startFrame": 802,
+          "endFrame": 813
+        },
+        {
+          "word": "完全",
+          "startFrame": 813,
+          "endFrame": 833
+        },
+        {
+          "word": "相",
+          "startFrame": 833,
+          "endFrame": 850
+        },
+        {
+          "word": "同。",
+          "startFrame": 850,
+          "endFrame": 861
+        },
+        {
+          "word": "但",
+          "startFrame": 901,
+          "endFrame": 915
+        },
+        {
+          "word": "仅",
+          "startFrame": 915,
+          "endFrame": 925
+        },
+        {
+          "word": "仅",
+          "startFrame": 925,
+          "endFrame": 933
+        },
+        {
+          "word": "把",
+          "startFrame": 933,
+          "endFrame": 943
+        },
+        {
+          "word": "横",
+          "startFrame": 943,
+          "endFrame": 955
+        },
+        {
+          "word": "送",
+          "startFrame": 955,
+          "endFrame": 962
+        },
+        {
+          "word": "坐",
+          "startFrame": 962,
+          "endFrame": 971
+        },
+        {
+          "word": "标",
+          "startFrame": 971,
+          "endFrame": 981
+        },
+        {
+          "word": "对",
+          "startFrame": 981,
+          "endFrame": 995
+        },
+        {
+          "word": "调",
+          "startFrame": 995,
+          "endFrame": 1009
+        },
+        {
+          "word": "了",
+          "startFrame": 1009,
+          "endFrame": 1015
+        },
+        {
+          "word": "一下,",
+          "startFrame": 1015,
+          "endFrame": 1025
+        },
+        {
+          "word": "暗",
+          "startFrame": 1052,
+          "endFrame": 1058
+        },
+        {
+          "word": "行",
+          "startFrame": 1058,
+          "endFrame": 1070
+        },
+        {
+          "word": "读",
+          "startFrame": 1070,
+          "endFrame": 1079
+        },
+        {
+          "word": "取",
+          "startFrame": 1079,
+          "endFrame": 1093
+        },
+        {
+          "word": "只",
+          "startFrame": 1093,
+          "endFrame": 1115
+        },
+        {
+          "word": "需",
+          "startFrame": 1115,
+          "endFrame": 1125
+        },
+        {
+          "word": "一个",
+          "startFrame": 1125,
+          "endFrame": 1138
+        },
+        {
+          "word": "时",
+          "startFrame": 1138,
+          "endFrame": 1149
+        },
+        {
+          "word": "钟",
+          "startFrame": 1149,
+          "endFrame": 1157
+        },
+        {
+          "word": "周",
+          "startFrame": 1157,
+          "endFrame": 1166
+        },
+        {
+          "word": "期,",
+          "startFrame": 1166,
+          "endFrame": 1178
+        },
+        {
+          "word": "暗",
+          "startFrame": 1201,
+          "endFrame": 1210
+        },
+        {
+          "word": "列",
+          "startFrame": 1210,
+          "endFrame": 1216
+        },
+        {
+          "word": "读",
+          "startFrame": 1216,
+          "endFrame": 1226
+        },
+        {
+          "word": "取",
+          "startFrame": 1226,
+          "endFrame": 1244
+        },
+        {
+          "word": "却",
+          "startFrame": 1244,
+          "endFrame": 1262
+        },
+        {
+          "word": "瞬",
+          "startFrame": 1262,
+          "endFrame": 1274
+        },
+        {
+          "word": "间",
+          "startFrame": 1274,
+          "endFrame": 1288
+        },
+        {
+          "word": "暴",
+          "startFrame": 1288,
+          "endFrame": 1295
+        },
+        {
+          "word": "跌",
+          "startFrame": 1295,
+          "endFrame": 1305
+        },
+        {
+          "word": "32",
+          "startFrame": 1305,
+          "endFrame": 1333
+        },
+        {
+          "word": "倍,",
+          "startFrame": 1333,
+          "endFrame": 1343
+        },
+        {
+          "word": "有",
+          "startFrame": 1364,
+          "endFrame": 1371
+        },
+        {
+          "word": "效",
+          "startFrame": 1371,
+          "endFrame": 1381
+        },
+        {
+          "word": "带",
+          "startFrame": 1381,
+          "endFrame": 1391
+        },
+        {
+          "word": "宽",
+          "startFrame": 1391,
+          "endFrame": 1402
+        },
+        {
+          "word": "只",
+          "startFrame": 1402,
+          "endFrame": 1427
+        },
+        {
+          "word": "剩",
+          "startFrame": 1427,
+          "endFrame": 1436
+        },
+        {
+          "word": "3.",
+          "startFrame": 1436,
+          "endFrame": 1471
+        },
+        {
+          "word": "1",
+          "startFrame": 1479,
+          "endFrame": 1492
+        },
+        {
+          "word": "%。",
+          "startFrame": 1492,
+          "endFrame": 1495
+        },
+        {
+          "word": "明",
+          "startFrame": 1529,
+          "endFrame": 1539
+        },
+        {
+          "word": "明",
+          "startFrame": 1539,
+          "endFrame": 1549
+        },
+        {
+          "word": "都",
+          "startFrame": 1549,
+          "endFrame": 1556
+        },
+        {
+          "word": "在",
+          "startFrame": 1556,
+          "endFrame": 1564
+        },
+        {
+          "word": "片",
+          "startFrame": 1564,
+          "endFrame": 1573
+        },
+        {
+          "word": "上,",
+          "startFrame": 1573,
+          "endFrame": 1588
+        },
+        {
+          "word": "SR",
+          "startFrame": 1598,
+          "endFrame": 1610
+        },
+        {
+          "word": "AM",
+          "startFrame": 1610,
+          "endFrame": 1633
+        },
+        {
+          "word": "速",
+          "startFrame": 1653,
+          "endFrame": 1661
+        },
+        {
+          "word": "度",
+          "startFrame": 1661,
+          "endFrame": 1671
+        },
+        {
+          "word": "究",
+          "startFrame": 1671,
+          "endFrame": 1684
+        },
+        {
+          "word": "竟",
+          "startFrame": 1684,
+          "endFrame": 1693
+        },
+        {
+          "word": "被",
+          "startFrame": 1693,
+          "endFrame": 1701
+        },
+        {
+          "word": "谁",
+          "startFrame": 1701,
+          "endFrame": 1712
+        },
+        {
+          "word": "吞",
+          "startFrame": 1712,
+          "endFrame": 1723
+        },
+        {
+          "word": "掉",
+          "startFrame": 1723,
+          "endFrame": 1732
+        },
+        {
+          "word": "了。",
+          "startFrame": 1732,
+          "endFrame": 1738
+        }
+      ],
+      "captions": [
+        {
+          "text": "在 GPU 编程里",
+          "startFrame": 153,
+          "endFrame": 257
+        },
+        {
+          "text": "有一个让无数工程师栽跟头的反直觉陷阱",
+          "startFrame": 257,
+          "endFrame": 466
+        },
+        {
+          "text": "看这两行几乎一模一样的核函数",
+          "startFrame": 466,
+          "endFrame": 628
+        },
+        {
+          "text": "它们访问的都是芯片上最快的共享内存",
+          "startFrame": 628,
+          "endFrame": 825
+        },
+        {
+          "text": "数据量完全相同",
+          "startFrame": 825,
+          "endFrame": 906
+        },
+        {
+          "text": "但仅仅把横纵坐标对调了一下",
+          "startFrame": 906,
+          "endFrame": 1057
+        },
+        {
+          "text": "按行读取只需 1 个时钟周期",
+          "startFrame": 1057,
+          "endFrame": 1219
+        },
+        {
+          "text": "按列读取却瞬间暴跌 32 倍",
+          "startFrame": 1219,
+          "endFrame": 1381
+        },
+        {
+          "text": "有效带宽只剩 3.1%",
+          "startFrame": 1381,
+          "endFrame": 1497
+        },
+        {
+          "text": "明明都在片上 SRAM",
+          "startFrame": 1497,
+          "endFrame": 1624
+        },
+        {
+          "text": "速度究竟被谁吞掉了？",
+          "startFrame": 1624,
+          "endFrame": 1740
+        }
+      ]
+    },
+    {
+      "id": "act2_banks",
+      "title": "02 · 32 个物理存储体 (Banks)",
+      "startFrame": 1767,
+      "durationFrames": 1442,
+      "audio": "gpu-bank-swizzle/audio/act2_banks.wav",
+      "audioOffsetFrames": 12,
+      "audioDurationFrames": 1406,
+      "words": [
+        {
+          "word": "秘",
+          "startFrame": 1779,
+          "endFrame": 1785
+        },
+        {
+          "word": "密",
+          "startFrame": 1785,
+          "endFrame": 1792
+        },
+        {
+          "word": "藏",
+          "startFrame": 1792,
+          "endFrame": 1807
+        },
+        {
+          "word": "在",
+          "startFrame": 1807,
+          "endFrame": 1816
+        },
+        {
+          "word": "共",
+          "startFrame": 1816,
+          "endFrame": 1826
+        },
+        {
+          "word": "享",
+          "startFrame": 1826,
+          "endFrame": 1837
+        },
+        {
+          "word": "内",
+          "startFrame": 1837,
+          "endFrame": 1847
+        },
+        {
+          "word": "存",
+          "startFrame": 1847,
+          "endFrame": 1855
+        },
+        {
+          "word": "的",
+          "startFrame": 1855,
+          "endFrame": 1864
+        },
+        {
+          "word": "物",
+          "startFrame": 1864,
+          "endFrame": 1874
+        },
+        {
+          "word": "理",
+          "startFrame": 1874,
+          "endFrame": 1882
+        },
+        {
+          "word": "硬",
+          "startFrame": 1882,
+          "endFrame": 1889
+        },
+        {
+          "word": "件",
+          "startFrame": 1889,
+          "endFrame": 1898
+        },
+        {
+          "word": "里。",
+          "startFrame": 1898,
+          "endFrame": 1907
+        },
+        {
+          "word": "为",
+          "startFrame": 1937,
+          "endFrame": 1951
+        },
+        {
+          "word": "了",
+          "startFrame": 1951,
+          "endFrame": 1958
+        },
+        {
+          "word": "在",
+          "startFrame": 1958,
+          "endFrame": 1966
+        },
+        {
+          "word": "一个",
+          "startFrame": 1966,
+          "endFrame": 1977
+        },
+        {
+          "word": "周",
+          "startFrame": 1977,
+          "endFrame": 1988
+        },
+        {
+          "word": "期",
+          "startFrame": 1988,
+          "endFrame": 1995
+        },
+        {
+          "word": "内,",
+          "startFrame": 1995,
+          "endFrame": 2006
+        },
+        {
+          "word": "为",
+          "startFrame": 2019,
+          "endFrame": 2025
+        },
+        {
+          "word": "保",
+          "startFrame": 2025,
+          "endFrame": 2033
+        },
+        {
+          "word": "一个",
+          "startFrame": 2033,
+          "endFrame": 2045
+        },
+        {
+          "word": "War",
+          "startFrame": 2045,
+          "endFrame": 2062
+        },
+        {
+          "word": "p",
+          "startFrame": 2062,
+          "endFrame": 2071
+        },
+        {
+          "word": "的",
+          "startFrame": 2071,
+          "endFrame": 2077
+        },
+        {
+          "word": "32",
+          "startFrame": 2077,
+          "endFrame": 2095
+        },
+        {
+          "word": "个",
+          "startFrame": 2096,
+          "endFrame": 2110
+        },
+        {
+          "word": "现",
+          "startFrame": 2110,
+          "endFrame": 2117
+        },
+        {
+          "word": "成,",
+          "startFrame": 2117,
+          "endFrame": 2131
+        },
+        {
+          "word": "硬",
+          "startFrame": 2156,
+          "endFrame": 2165
+        },
+        {
+          "word": "件",
+          "startFrame": 2165,
+          "endFrame": 2177
+        },
+        {
+          "word": "没有",
+          "startFrame": 2177,
+          "endFrame": 2191
+        },
+        {
+          "word": "造",
+          "startFrame": 2191,
+          "endFrame": 2203
+        },
+        {
+          "word": "一",
+          "startFrame": 2203,
+          "endFrame": 2212
+        },
+        {
+          "word": "块",
+          "startFrame": 2212,
+          "endFrame": 2219
+        },
+        {
+          "word": "昂",
+          "startFrame": 2219,
+          "endFrame": 2231
+        },
+        {
+          "word": "贵",
+          "startFrame": 2231,
+          "endFrame": 2241
+        },
+        {
+          "word": "的",
+          "startFrame": 2241,
+          "endFrame": 2251
+        },
+        {
+          "word": "32",
+          "startFrame": 2251,
+          "endFrame": 2267
+        },
+        {
+          "word": "端",
+          "startFrame": 2267,
+          "endFrame": 2284
+        },
+        {
+          "word": "口",
+          "startFrame": 2284,
+          "endFrame": 2297
+        },
+        {
+          "word": "巨",
+          "startFrame": 2297,
+          "endFrame": 2308
+        },
+        {
+          "word": "型",
+          "startFrame": 2308,
+          "endFrame": 2317
+        },
+        {
+          "word": "内",
+          "startFrame": 2317,
+          "endFrame": 2325
+        },
+        {
+          "word": "存,",
+          "startFrame": 2325,
+          "endFrame": 2337
+        },
+        {
+          "word": "而",
+          "startFrame": 2363,
+          "endFrame": 2369
+        },
+        {
+          "word": "是",
+          "startFrame": 2369,
+          "endFrame": 2377
+        },
+        {
+          "word": "把",
+          "startFrame": 2377,
+          "endFrame": 2384
+        },
+        {
+          "word": "SR",
+          "startFrame": 2384,
+          "endFrame": 2404
+        },
+        {
+          "word": "AM",
+          "startFrame": 2404,
+          "endFrame": 2427
+        },
+        {
+          "word": "切",
+          "startFrame": 2440,
+          "endFrame": 2445
+        },
+        {
+          "word": "成",
+          "startFrame": 2445,
+          "endFrame": 2453
+        },
+        {
+          "word": "了",
+          "startFrame": 2453,
+          "endFrame": 2461
+        },
+        {
+          "word": "32",
+          "startFrame": 2461,
+          "endFrame": 2477
+        },
+        {
+          "word": "个",
+          "startFrame": 2477,
+          "endFrame": 2497
+        },
+        {
+          "word": "独",
+          "startFrame": 2497,
+          "endFrame": 2507
+        },
+        {
+          "word": "立",
+          "startFrame": 2507,
+          "endFrame": 2516
+        },
+        {
+          "word": "的",
+          "startFrame": 2516,
+          "endFrame": 2524
+        },
+        {
+          "word": "存",
+          "startFrame": 2524,
+          "endFrame": 2533
+        },
+        {
+          "word": "储",
+          "startFrame": 2533,
+          "endFrame": 2542
+        },
+        {
+          "word": "体,",
+          "startFrame": 2542,
+          "endFrame": 2554
+        },
+        {
+          "word": "也",
+          "startFrame": 2575,
+          "endFrame": 2582
+        },
+        {
+          "word": "就是",
+          "startFrame": 2582,
+          "endFrame": 2591
+        },
+        {
+          "word": "0",
+          "startFrame": 2591,
+          "endFrame": 2606
+        },
+        {
+          "word": "号",
+          "startFrame": 2608,
+          "endFrame": 2617
+        },
+        {
+          "word": "Bank",
+          "startFrame": 2617,
+          "endFrame": 2633
+        },
+        {
+          "word": "到",
+          "startFrame": 2649,
+          "endFrame": 2654
+        },
+        {
+          "word": "31",
+          "startFrame": 2654,
+          "endFrame": 2675
+        },
+        {
+          "word": "号",
+          "startFrame": 2675,
+          "endFrame": 2689
+        },
+        {
+          "word": "Bank。",
+          "startFrame": 2689,
+          "endFrame": 2704
+        },
+        {
+          "word": "连",
+          "startFrame": 2741,
+          "endFrame": 2751
+        },
+        {
+          "word": "续",
+          "startFrame": 2751,
+          "endFrame": 2759
+        },
+        {
+          "word": "的",
+          "startFrame": 2759,
+          "endFrame": 2769
+        },
+        {
+          "word": "每",
+          "startFrame": 2769,
+          "endFrame": 2779
+        },
+        {
+          "word": "4",
+          "startFrame": 2779,
+          "endFrame": 2794
+        },
+        {
+          "word": "个",
+          "startFrame": 2794,
+          "endFrame": 2801
+        },
+        {
+          "word": "字",
+          "startFrame": 2801,
+          "endFrame": 2809
+        },
+        {
+          "word": "节",
+          "startFrame": 2809,
+          "endFrame": 2815
+        },
+        {
+          "word": "轮,",
+          "startFrame": 2815,
+          "endFrame": 2827
+        },
+        {
+          "word": "流",
+          "startFrame": 2843,
+          "endFrame": 2847
+        },
+        {
+          "word": "落",
+          "startFrame": 2847,
+          "endFrame": 2857
+        },
+        {
+          "word": "入",
+          "startFrame": 2857,
+          "endFrame": 2866
+        },
+        {
+          "word": "下",
+          "startFrame": 2866,
+          "endFrame": 2875
+        },
+        {
+          "word": "一个",
+          "startFrame": 2875,
+          "endFrame": 2885
+        },
+        {
+          "word": "Bank,",
+          "startFrame": 2885,
+          "endFrame": 2903
+        },
+        {
+          "word": "满",
+          "startFrame": 2927,
+          "endFrame": 2937
+        },
+        {
+          "word": "打",
+          "startFrame": 2937,
+          "endFrame": 2947
+        },
+        {
+          "word": "满",
+          "startFrame": 2947,
+          "endFrame": 2955
+        },
+        {
+          "word": "算,",
+          "startFrame": 2955,
+          "endFrame": 2966
+        },
+        {
+          "word": "每",
+          "startFrame": 2987,
+          "endFrame": 2993
+        },
+        {
+          "word": "个",
+          "startFrame": 2993,
+          "endFrame": 3001
+        },
+        {
+          "word": "Bank",
+          "startFrame": 3001,
+          "endFrame": 3020
+        },
+        {
+          "word": "每",
+          "startFrame": 3029,
+          "endFrame": 3037
+        },
+        {
+          "word": "周",
+          "startFrame": 3037,
+          "endFrame": 3045
+        },
+        {
+          "word": "期",
+          "startFrame": 3045,
+          "endFrame": 3058
+        },
+        {
+          "word": "只",
+          "startFrame": 3058,
+          "endFrame": 3071
+        },
+        {
+          "word": "能",
+          "startFrame": 3071,
+          "endFrame": 3079
+        },
+        {
+          "word": "服",
+          "startFrame": 3079,
+          "endFrame": 3089
+        },
+        {
+          "word": "务",
+          "startFrame": 3089,
+          "endFrame": 3098
+        },
+        {
+          "word": "一个",
+          "startFrame": 3098,
+          "endFrame": 3107
+        },
+        {
+          "word": "独",
+          "startFrame": 3107,
+          "endFrame": 3121
+        },
+        {
+          "word": "立",
+          "startFrame": 3121,
+          "endFrame": 3130
+        },
+        {
+          "word": "的",
+          "startFrame": 3130,
+          "endFrame": 3139
+        },
+        {
+          "word": "4",
+          "startFrame": 3139,
+          "endFrame": 3152
+        },
+        {
+          "word": "字",
+          "startFrame": 3152,
+          "endFrame": 3160
+        },
+        {
+          "word": "节",
+          "startFrame": 3160,
+          "endFrame": 3167
+        },
+        {
+          "word": "地",
+          "startFrame": 3167,
+          "endFrame": 3176
+        },
+        {
+          "word": "址。",
+          "startFrame": 3176,
+          "endFrame": 3183
+        }
+      ],
+      "captions": [
+        {
+          "text": "秘密藏在共享内存的物理硬件里",
+          "startFrame": 1779,
+          "endFrame": 1905
+        },
+        {
+          "text": "为了在一个周期内喂饱一个 Warp 的 32 个线程",
+          "startFrame": 1905,
+          "endFrame": 2139
+        },
+        {
+          "text": "硬件没有造一块昂贵的 32 端口巨型内存",
+          "startFrame": 2139,
+          "endFrame": 2319
+        },
+        {
+          "text": "而是把 SRAM 切成了 32 个独立的存储体",
+          "startFrame": 2319,
+          "endFrame": 2526
+        },
+        {
+          "text": "也就是 Bank 0 到 Bank 31",
+          "startFrame": 2526,
+          "endFrame": 2706
+        },
+        {
+          "text": "连续的每 4 个字节轮流落入下一个 Bank",
+          "startFrame": 2706,
+          "endFrame": 2904
+        },
+        {
+          "text": "满打满算",
+          "startFrame": 2904,
+          "endFrame": 2940
+        },
+        {
+          "text": "每个 Bank 每周期只能服务一个独立的 4 字节地址",
+          "startFrame": 2940,
+          "endFrame": 3185
+        }
+      ]
+    },
+    {
+      "id": "act2_conflict",
+      "title": "02 · 并行穿透 vs 32 路撞车",
+      "startFrame": 3209,
+      "durationFrames": 1864,
+      "audio": "gpu-bank-swizzle/audio/act2_conflict.wav",
+      "audioOffsetFrames": 9,
+      "audioDurationFrames": 1825,
+      "words": [
+        {
+          "word": "当",
+          "startFrame": 3218,
+          "endFrame": 3222
+        },
+        {
+          "word": "我们",
+          "startFrame": 3222,
+          "endFrame": 3231
+        },
+        {
+          "word": "声",
+          "startFrame": 3231,
+          "endFrame": 3242
+        },
+        {
+          "word": "明",
+          "startFrame": 3242,
+          "endFrame": 3252
+        },
+        {
+          "word": "一",
+          "startFrame": 3252,
+          "endFrame": 3271
+        },
+        {
+          "word": "块",
+          "startFrame": 3271,
+          "endFrame": 3278
+        },
+        {
+          "word": "32",
+          "startFrame": 3278,
+          "endFrame": 3302
+        },
+        {
+          "word": "×",
+          "startFrame": 3302,
+          "endFrame": 3315
+        },
+        {
+          "word": "32",
+          "startFrame": 3315,
+          "endFrame": 3332
+        },
+        {
+          "word": "的",
+          "startFrame": 3332,
+          "endFrame": 3351
+        },
+        {
+          "word": "单",
+          "startFrame": 3351,
+          "endFrame": 3362
+        },
+        {
+          "word": "精",
+          "startFrame": 3362,
+          "endFrame": 3370
+        },
+        {
+          "word": "度",
+          "startFrame": 3370,
+          "endFrame": 3378
+        },
+        {
+          "word": "矩",
+          "startFrame": 3378,
+          "endFrame": 3387
+        },
+        {
+          "word": "阵,",
+          "startFrame": 3387,
+          "endFrame": 3396
+        },
+        {
+          "word": "致",
+          "startFrame": 3412,
+          "endFrame": 3424
+        },
+        {
+          "word": "命",
+          "startFrame": 3424,
+          "endFrame": 3433
+        },
+        {
+          "word": "的",
+          "startFrame": 3433,
+          "endFrame": 3439
+        },
+        {
+          "word": "巧",
+          "startFrame": 3439,
+          "endFrame": 3448
+        },
+        {
+          "word": "合",
+          "startFrame": 3448,
+          "endFrame": 3462
+        },
+        {
+          "word": "发",
+          "startFrame": 3462,
+          "endFrame": 3474
+        },
+        {
+          "word": "生",
+          "startFrame": 3474,
+          "endFrame": 3483
+        },
+        {
+          "word": "了",
+          "startFrame": 3483,
+          "endFrame": 3493
+        },
+        {
+          "word": "每",
+          "startFrame": 3493,
+          "endFrame": 3508
+        },
+        {
+          "word": "一",
+          "startFrame": 3508,
+          "endFrame": 3518
+        },
+        {
+          "word": "行",
+          "startFrame": 3518,
+          "endFrame": 3529
+        },
+        {
+          "word": "恰",
+          "startFrame": 3529,
+          "endFrame": 3541
+        },
+        {
+          "word": "好",
+          "startFrame": 3541,
+          "endFrame": 3553
+        },
+        {
+          "word": "32",
+          "startFrame": 3553,
+          "endFrame": 3566
+        },
+        {
+          "word": "个",
+          "startFrame": 3566,
+          "endFrame": 3583
+        },
+        {
+          "word": "元",
+          "startFrame": 3583,
+          "endFrame": 3591
+        },
+        {
+          "word": "素,",
+          "startFrame": 3591,
+          "endFrame": 3602
+        },
+        {
+          "word": "跨",
+          "startFrame": 3626,
+          "endFrame": 3631
+        },
+        {
+          "word": "过",
+          "startFrame": 3631,
+          "endFrame": 3642
+        },
+        {
+          "word": "整",
+          "startFrame": 3642,
+          "endFrame": 3655
+        },
+        {
+          "word": "整",
+          "startFrame": 3655,
+          "endFrame": 3667
+        },
+        {
+          "word": "一",
+          "startFrame": 3667,
+          "endFrame": 3678
+        },
+        {
+          "word": "轮",
+          "startFrame": 3678,
+          "endFrame": 3685
+        },
+        {
+          "word": "Bank。",
+          "startFrame": 3685,
+          "endFrame": 3698
+        },
+        {
+          "word": "这",
+          "startFrame": 3733,
+          "endFrame": 3748
+        },
+        {
+          "word": "意",
+          "startFrame": 3748,
+          "endFrame": 3754
+        },
+        {
+          "word": "味",
+          "startFrame": 3754,
+          "endFrame": 3759
+        },
+        {
+          "word": "着",
+          "startFrame": 3759,
+          "endFrame": 3770
+        },
+        {
+          "word": "同",
+          "startFrame": 3770,
+          "endFrame": 3782
+        },
+        {
+          "word": "一",
+          "startFrame": 3782,
+          "endFrame": 3790
+        },
+        {
+          "word": "列",
+          "startFrame": 3790,
+          "endFrame": 3796
+        },
+        {
+          "word": "的",
+          "startFrame": 3796,
+          "endFrame": 3804
+        },
+        {
+          "word": "所有",
+          "startFrame": 3804,
+          "endFrame": 3817
+        },
+        {
+          "word": "元",
+          "startFrame": 3817,
+          "endFrame": 3832
+        },
+        {
+          "word": "素,",
+          "startFrame": 3832,
+          "endFrame": 3842
+        },
+        {
+          "word": "物",
+          "startFrame": 3865,
+          "endFrame": 3868
+        },
+        {
+          "word": "理",
+          "startFrame": 3868,
+          "endFrame": 3874
+        },
+        {
+          "word": "上",
+          "startFrame": 3874,
+          "endFrame": 3886
+        },
+        {
+          "word": "全",
+          "startFrame": 3886,
+          "endFrame": 3902
+        },
+        {
+          "word": "都",
+          "startFrame": 3902,
+          "endFrame": 3913
+        },
+        {
+          "word": "叠",
+          "startFrame": 3913,
+          "endFrame": 3921
+        },
+        {
+          "word": "在",
+          "startFrame": 3921,
+          "endFrame": 3931
+        },
+        {
+          "word": "同",
+          "startFrame": 3931,
+          "endFrame": 3943
+        },
+        {
+          "word": "一个",
+          "startFrame": 3943,
+          "endFrame": 3955
+        },
+        {
+          "word": "Bank",
+          "startFrame": 3955,
+          "endFrame": 3970
+        },
+        {
+          "word": "里。",
+          "startFrame": 3975,
+          "endFrame": 3981
+        },
+        {
+          "word": "按",
+          "startFrame": 4018,
+          "endFrame": 4027
+        },
+        {
+          "word": "行",
+          "startFrame": 4027,
+          "endFrame": 4038
+        },
+        {
+          "word": "读",
+          "startFrame": 4038,
+          "endFrame": 4046
+        },
+        {
+          "word": "时,",
+          "startFrame": 4046,
+          "endFrame": 4059
+        },
+        {
+          "word": "32",
+          "startFrame": 4081,
+          "endFrame": 4092
+        },
+        {
+          "word": "个",
+          "startFrame": 4092,
+          "endFrame": 4107
+        },
+        {
+          "word": "现",
+          "startFrame": 4107,
+          "endFrame": 4116
+        },
+        {
+          "word": "成,",
+          "startFrame": 4116,
+          "endFrame": 4126
+        },
+        {
+          "word": "各",
+          "startFrame": 4150,
+          "endFrame": 4154
+        },
+        {
+          "word": "自",
+          "startFrame": 4154,
+          "endFrame": 4162
+        },
+        {
+          "word": "命",
+          "startFrame": 4162,
+          "endFrame": 4171
+        },
+        {
+          "word": "中",
+          "startFrame": 4171,
+          "endFrame": 4180
+        },
+        {
+          "word": "不同",
+          "startFrame": 4180,
+          "endFrame": 4195
+        },
+        {
+          "word": "的",
+          "startFrame": 4195,
+          "endFrame": 4206
+        },
+        {
+          "word": "Bank,",
+          "startFrame": 4206,
+          "endFrame": 4219
+        },
+        {
+          "word": "一",
+          "startFrame": 4244,
+          "endFrame": 4251
+        },
+        {
+          "word": "拍",
+          "startFrame": 4251,
+          "endFrame": 4261
+        },
+        {
+          "word": "并",
+          "startFrame": 4261,
+          "endFrame": 4273
+        },
+        {
+          "word": "行",
+          "startFrame": 4273,
+          "endFrame": 4284
+        },
+        {
+          "word": "通",
+          "startFrame": 4284,
+          "endFrame": 4292
+        },
+        {
+          "word": "过,",
+          "startFrame": 4292,
+          "endFrame": 4304
+        },
+        {
+          "word": "可",
+          "startFrame": 4328,
+          "endFrame": 4338
+        },
+        {
+          "word": "一",
+          "startFrame": 4338,
+          "endFrame": 4347
+        },
+        {
+          "word": "旦",
+          "startFrame": 4347,
+          "endFrame": 4357
+        },
+        {
+          "word": "按",
+          "startFrame": 4357,
+          "endFrame": 4370
+        },
+        {
+          "word": "列",
+          "startFrame": 4370,
+          "endFrame": 4380
+        },
+        {
+          "word": "转",
+          "startFrame": 4380,
+          "endFrame": 4389
+        },
+        {
+          "word": "至",
+          "startFrame": 4389,
+          "endFrame": 4396
+        },
+        {
+          "word": "读",
+          "startFrame": 4396,
+          "endFrame": 4406
+        },
+        {
+          "word": "取,",
+          "startFrame": 4406,
+          "endFrame": 4418
+        },
+        {
+          "word": "32",
+          "startFrame": 4443,
+          "endFrame": 4460
+        },
+        {
+          "word": "个",
+          "startFrame": 4460,
+          "endFrame": 4476
+        },
+        {
+          "word": "现",
+          "startFrame": 4476,
+          "endFrame": 4484
+        },
+        {
+          "word": "成,",
+          "startFrame": 4484,
+          "endFrame": 4498
+        },
+        {
+          "word": "再",
+          "startFrame": 4513,
+          "endFrame": 4519
+        },
+        {
+          "word": "同",
+          "startFrame": 4519,
+          "endFrame": 4532
+        },
+        {
+          "word": "一",
+          "startFrame": 4532,
+          "endFrame": 4542
+        },
+        {
+          "word": "拍,",
+          "startFrame": 4542,
+          "endFrame": 4554
+        },
+        {
+          "word": "全部",
+          "startFrame": 4573,
+          "endFrame": 4584
+        },
+        {
+          "word": "撞",
+          "startFrame": 4584,
+          "endFrame": 4600
+        },
+        {
+          "word": "向",
+          "startFrame": 4600,
+          "endFrame": 4610
+        },
+        {
+          "word": "零",
+          "startFrame": 4610,
+          "endFrame": 4618
+        },
+        {
+          "word": "号",
+          "startFrame": 4618,
+          "endFrame": 4627
+        },
+        {
+          "word": "Bank。",
+          "startFrame": 4627,
+          "endFrame": 4639
+        },
+        {
+          "word": "硬",
+          "startFrame": 4669,
+          "endFrame": 4681
+        },
+        {
+          "word": "件",
+          "startFrame": 4681,
+          "endFrame": 4692
+        },
+        {
+          "word": "只",
+          "startFrame": 4692,
+          "endFrame": 4706
+        },
+        {
+          "word": "能",
+          "startFrame": 4706,
+          "endFrame": 4713
+        },
+        {
+          "word": "把",
+          "startFrame": 4713,
+          "endFrame": 4723
+        },
+        {
+          "word": "并",
+          "startFrame": 4723,
+          "endFrame": 4735
+        },
+        {
+          "word": "行",
+          "startFrame": 4735,
+          "endFrame": 4746
+        },
+        {
+          "word": "请",
+          "startFrame": 4746,
+          "endFrame": 4755
+        },
+        {
+          "word": "求",
+          "startFrame": 4755,
+          "endFrame": 4768
+        },
+        {
+          "word": "强",
+          "startFrame": 4768,
+          "endFrame": 4791
+        },
+        {
+          "word": "行",
+          "startFrame": 4791,
+          "endFrame": 4806
+        },
+        {
+          "word": "拆",
+          "startFrame": 4806,
+          "endFrame": 4814
+        },
+        {
+          "word": "成",
+          "startFrame": 4814,
+          "endFrame": 4826
+        },
+        {
+          "word": "32",
+          "startFrame": 4826,
+          "endFrame": 4850
+        },
+        {
+          "word": "次",
+          "startFrame": 4850,
+          "endFrame": 4867
+        },
+        {
+          "word": "排",
+          "startFrame": 4867,
+          "endFrame": 4878
+        },
+        {
+          "word": "队",
+          "startFrame": 4878,
+          "endFrame": 4886
+        },
+        {
+          "word": "传",
+          "startFrame": 4886,
+          "endFrame": 4893
+        },
+        {
+          "word": "行。",
+          "startFrame": 4893,
+          "endFrame": 4905
+        },
+        {
+          "word": "这",
+          "startFrame": 4905,
+          "endFrame": 4926
+        },
+        {
+          "word": "就是",
+          "startFrame": 4926,
+          "endFrame": 4935
+        },
+        {
+          "word": "32",
+          "startFrame": 4935,
+          "endFrame": 4960
+        },
+        {
+          "word": "度",
+          "startFrame": 4960,
+          "endFrame": 4986
+        },
+        {
+          "word": "B",
+          "startFrame": 4986,
+          "endFrame": 5001
+        },
+        {
+          "word": "ank",
+          "startFrame": 5001,
+          "endFrame": 5011
+        },
+        {
+          "word": "Con",
+          "startFrame": 5011,
+          "endFrame": 5025
+        },
+        {
+          "word": "fl",
+          "startFrame": 5025,
+          "endFrame": 5031
+        },
+        {
+          "word": "ict",
+          "startFrame": 5031,
+          "endFrame": 5038
+        }
+      ],
+      "captions": [
+        {
+          "text": "当我们声明一块 32×32 的单精度矩阵",
+          "startFrame": 3218,
+          "endFrame": 3414
+        },
+        {
+          "text": "致命的巧合发生了",
+          "startFrame": 3414,
+          "endFrame": 3492
+        },
+        {
+          "text": "每一行恰好 32 个元素",
+          "startFrame": 3492,
+          "endFrame": 3610
+        },
+        {
+          "text": "跨过整整一轮 Bank",
+          "startFrame": 3610,
+          "endFrame": 3718
+        },
+        {
+          "text": "这意味着同一列的所有元素",
+          "startFrame": 3718,
+          "endFrame": 3836
+        },
+        {
+          "text": "物理上全都叠在同一个 Bank 里！",
+          "startFrame": 3836,
+          "endFrame": 4013
+        },
+        {
+          "text": "按行读时",
+          "startFrame": 4013,
+          "endFrame": 4052
+        },
+        {
+          "text": "32 个线程各自命中不同的 Bank",
+          "startFrame": 4052,
+          "endFrame": 4229
+        },
+        {
+          "text": "1 拍并行通过",
+          "startFrame": 4229,
+          "endFrame": 4298
+        },
+        {
+          "text": "可一旦按列转置读取",
+          "startFrame": 4298,
+          "endFrame": 4386
+        },
+        {
+          "text": "32 个线程在同一拍全部撞向 Bank 0",
+          "startFrame": 4386,
+          "endFrame": 4592
+        },
+        {
+          "text": "硬件只能把并行请求强行拆成 32 次排队串行——这就是 32 路 Bank Conflict",
+          "startFrame": 4592,
+          "endFrame": 5043
+        }
+      ]
+    },
+    {
+      "id": "act3_padding",
+      "title": "03 · +1 Padding 的对齐死穴",
+      "startFrame": 5073,
+      "durationFrames": 2034,
+      "audio": "gpu-bank-swizzle/audio/act3_padding.wav",
+      "audioOffsetFrames": 12,
+      "audioDurationFrames": 1992,
+      "words": [
+        {
+          "word": "教",
+          "startFrame": 5085,
+          "endFrame": 5092
+        },
+        {
+          "word": "科",
+          "startFrame": 5092,
+          "endFrame": 5099
+        },
+        {
+          "word": "书",
+          "startFrame": 5099,
+          "endFrame": 5107
+        },
+        {
+          "word": "上",
+          "startFrame": 5107,
+          "endFrame": 5115
+        },
+        {
+          "word": "的",
+          "startFrame": 5115,
+          "endFrame": 5121
+        },
+        {
+          "word": "传",
+          "startFrame": 5121,
+          "endFrame": 5129
+        },
+        {
+          "word": "统",
+          "startFrame": 5129,
+          "endFrame": 5138
+        },
+        {
+          "word": "解",
+          "startFrame": 5138,
+          "endFrame": 5147
+        },
+        {
+          "word": "法",
+          "startFrame": 5147,
+          "endFrame": 5159
+        },
+        {
+          "word": "是",
+          "startFrame": 5159,
+          "endFrame": 5183
+        },
+        {
+          "word": "加",
+          "startFrame": 5183,
+          "endFrame": 5195
+        },
+        {
+          "word": "一",
+          "startFrame": 5195,
+          "endFrame": 5207
+        },
+        {
+          "word": "列",
+          "startFrame": 5207,
+          "endFrame": 5215
+        },
+        {
+          "word": "空",
+          "startFrame": 5215,
+          "endFrame": 5227
+        },
+        {
+          "word": "白",
+          "startFrame": 5227,
+          "endFrame": 5237
+        },
+        {
+          "word": "填",
+          "startFrame": 5237,
+          "endFrame": 5247
+        },
+        {
+          "word": "充,",
+          "startFrame": 5247,
+          "endFrame": 5260
+        },
+        {
+          "word": "把",
+          "startFrame": 5288,
+          "endFrame": 5293
+        },
+        {
+          "word": "数",
+          "startFrame": 5293,
+          "endFrame": 5306
+        },
+        {
+          "word": "组",
+          "startFrame": 5306,
+          "endFrame": 5313
+        },
+        {
+          "word": "改",
+          "startFrame": 5313,
+          "endFrame": 5321
+        },
+        {
+          "word": "成",
+          "startFrame": 5321,
+          "endFrame": 5333
+        },
+        {
+          "word": "32",
+          "startFrame": 5333,
+          "endFrame": 5365
+        },
+        {
+          "word": "乘",
+          "startFrame": 5367,
+          "endFrame": 5380
+        },
+        {
+          "word": "33。",
+          "startFrame": 5380,
+          "endFrame": 5405
+        },
+        {
+          "word": "每",
+          "startFrame": 5449,
+          "endFrame": 5462
+        },
+        {
+          "word": "行",
+          "startFrame": 5462,
+          "endFrame": 5474
+        },
+        {
+          "word": "多",
+          "startFrame": 5474,
+          "endFrame": 5486
+        },
+        {
+          "word": "垫",
+          "startFrame": 5486,
+          "endFrame": 5493
+        },
+        {
+          "word": "一个",
+          "startFrame": 5493,
+          "endFrame": 5507
+        },
+        {
+          "word": "元",
+          "startFrame": 5507,
+          "endFrame": 5517
+        },
+        {
+          "word": "素,",
+          "startFrame": 5517,
+          "endFrame": 5527
+        },
+        {
+          "word": "下一",
+          "startFrame": 5546,
+          "endFrame": 5559
+        },
+        {
+          "word": "行",
+          "startFrame": 5559,
+          "endFrame": 5570
+        },
+        {
+          "word": "的",
+          "startFrame": 5570,
+          "endFrame": 5576
+        },
+        {
+          "word": "骑",
+          "startFrame": 5576,
+          "endFrame": 5584
+        },
+        {
+          "word": "士",
+          "startFrame": 5584,
+          "endFrame": 5593
+        },
+        {
+          "word": "Bank",
+          "startFrame": 5593,
+          "endFrame": 5606
+        },
+        {
+          "word": "就",
+          "startFrame": 5606,
+          "endFrame": 5627
+        },
+        {
+          "word": "顺",
+          "startFrame": 5627,
+          "endFrame": 5638
+        },
+        {
+          "word": "一",
+          "startFrame": 5638,
+          "endFrame": 5648
+        },
+        {
+          "word": "位,",
+          "startFrame": 5648,
+          "endFrame": 5660
+        },
+        {
+          "word": "同",
+          "startFrame": 5678,
+          "endFrame": 5685
+        },
+        {
+          "word": "一",
+          "startFrame": 5685,
+          "endFrame": 5692
+        },
+        {
+          "word": "列",
+          "startFrame": 5692,
+          "endFrame": 5701
+        },
+        {
+          "word": "刚",
+          "startFrame": 5701,
+          "endFrame": 5713
+        },
+        {
+          "word": "好",
+          "startFrame": 5713,
+          "endFrame": 5723
+        },
+        {
+          "word": "错",
+          "startFrame": 5723,
+          "endFrame": 5731
+        },
+        {
+          "word": "开",
+          "startFrame": 5731,
+          "endFrame": 5738
+        },
+        {
+          "word": "到",
+          "startFrame": 5738,
+          "endFrame": 5749
+        },
+        {
+          "word": "32",
+          "startFrame": 5749,
+          "endFrame": 5770
+        },
+        {
+          "word": "个",
+          "startFrame": 5780,
+          "endFrame": 5786
+        },
+        {
+          "word": "不同",
+          "startFrame": 5786,
+          "endFrame": 5798
+        },
+        {
+          "word": "的",
+          "startFrame": 5798,
+          "endFrame": 5809
+        },
+        {
+          "word": "Bank。",
+          "startFrame": 5809,
+          "endFrame": 5821
+        },
+        {
+          "word": "但",
+          "startFrame": 5857,
+          "endFrame": 5870
+        },
+        {
+          "word": "在",
+          "startFrame": 5870,
+          "endFrame": 5881
+        },
+        {
+          "word": "现",
+          "startFrame": 5881,
+          "endFrame": 5894
+        },
+        {
+          "word": "代",
+          "startFrame": 5894,
+          "endFrame": 5905
+        },
+        {
+          "word": "高",
+          "startFrame": 5905,
+          "endFrame": 5915
+        },
+        {
+          "word": "性",
+          "startFrame": 5915,
+          "endFrame": 5924
+        },
+        {
+          "word": "能",
+          "startFrame": 5924,
+          "endFrame": 5932
+        },
+        {
+          "word": "算",
+          "startFrame": 5932,
+          "endFrame": 5942
+        },
+        {
+          "word": "字",
+          "startFrame": 5942,
+          "endFrame": 5951
+        },
+        {
+          "word": "里,",
+          "startFrame": 5951,
+          "endFrame": 5959
+        },
+        {
+          "word": "这",
+          "startFrame": 5979,
+          "endFrame": 5989
+        },
+        {
+          "word": "招",
+          "startFrame": 5989,
+          "endFrame": 5999
+        },
+        {
+          "word": "却",
+          "startFrame": 5999,
+          "endFrame": 6015
+        },
+        {
+          "word": "暗",
+          "startFrame": 6015,
+          "endFrame": 6026
+        },
+        {
+          "word": "藏",
+          "startFrame": 6026,
+          "endFrame": 6035
+        },
+        {
+          "word": "死",
+          "startFrame": 6035,
+          "endFrame": 6049
+        },
+        {
+          "word": "穴",
+          "startFrame": 6049,
+          "endFrame": 6059
+        },
+        {
+          "word": "的",
+          "startFrame": 6059,
+          "endFrame": 6068
+        },
+        {
+          "word": "第一,",
+          "startFrame": 6068,
+          "endFrame": 6081
+        },
+        {
+          "word": "多",
+          "startFrame": 6106,
+          "endFrame": 6115
+        },
+        {
+          "word": "出来",
+          "startFrame": 6115,
+          "endFrame": 6127
+        },
+        {
+          "word": "的",
+          "startFrame": 6127,
+          "endFrame": 6135
+        },
+        {
+          "word": "废",
+          "startFrame": 6135,
+          "endFrame": 6143
+        },
+        {
+          "word": "列",
+          "startFrame": 6143,
+          "endFrame": 6154
+        },
+        {
+          "word": "白",
+          "startFrame": 6169,
+          "endFrame": 6172
+        },
+        {
+          "word": "白",
+          "startFrame": 6172,
+          "endFrame": 6183
+        },
+        {
+          "word": "几",
+          "startFrame": 6183,
+          "endFrame": 6191
+        },
+        {
+          "word": "战",
+          "startFrame": 6191,
+          "endFrame": 6199
+        },
+        {
+          "word": "了",
+          "startFrame": 6199,
+          "endFrame": 6209
+        },
+        {
+          "word": "极",
+          "startFrame": 6209,
+          "endFrame": 6220
+        },
+        {
+          "word": "其",
+          "startFrame": 6220,
+          "endFrame": 6232
+        },
+        {
+          "word": "紧",
+          "startFrame": 6232,
+          "endFrame": 6241
+        },
+        {
+          "word": "缺",
+          "startFrame": 6241,
+          "endFrame": 6249
+        },
+        {
+          "word": "的",
+          "startFrame": 6249,
+          "endFrame": 6256
+        },
+        {
+          "word": "片",
+          "startFrame": 6256,
+          "endFrame": 6265
+        },
+        {
+          "word": "上",
+          "startFrame": 6265,
+          "endFrame": 6278
+        },
+        {
+          "word": "SR",
+          "startFrame": 6278,
+          "endFrame": 6302
+        },
+        {
+          "word": "AM。",
+          "startFrame": 6302,
+          "endFrame": 6326
+        },
+        {
+          "word": "更",
+          "startFrame": 6344,
+          "endFrame": 6352
+        },
+        {
+          "word": "致",
+          "startFrame": 6352,
+          "endFrame": 6363
+        },
+        {
+          "word": "命",
+          "startFrame": 6363,
+          "endFrame": 6371
+        },
+        {
+          "word": "的是",
+          "startFrame": 6371,
+          "endFrame": 6386
+        },
+        {
+          "word": "第二",
+          "startFrame": 6386,
+          "endFrame": 6405
+        },
+        {
+          "word": "点,",
+          "startFrame": 6405,
+          "endFrame": 6419
+        },
+        {
+          "word": "每",
+          "startFrame": 6436,
+          "endFrame": 6443
+        },
+        {
+          "word": "行",
+          "startFrame": 6443,
+          "endFrame": 6455
+        },
+        {
+          "word": "跨",
+          "startFrame": 6455,
+          "endFrame": 6466
+        },
+        {
+          "word": "度",
+          "startFrame": 6466,
+          "endFrame": 6478
+        },
+        {
+          "word": "变",
+          "startFrame": 6478,
+          "endFrame": 6497
+        },
+        {
+          "word": "成",
+          "startFrame": 6497,
+          "endFrame": 6509
+        },
+        {
+          "word": "13",
+          "startFrame": 6509,
+          "endFrame": 6529
+        },
+        {
+          "word": "2",
+          "startFrame": 6529,
+          "endFrame": 6555
+        },
+        {
+          "word": "字",
+          "startFrame": 6555,
+          "endFrame": 6565
+        },
+        {
+          "word": "节,",
+          "startFrame": 6565,
+          "endFrame": 6575
+        },
+        {
+          "word": "彻",
+          "startFrame": 6587,
+          "endFrame": 6595
+        },
+        {
+          "word": "底",
+          "startFrame": 6595,
+          "endFrame": 6602
+        },
+        {
+          "word": "打",
+          "startFrame": 6602,
+          "endFrame": 6611
+        },
+        {
+          "word": "碎",
+          "startFrame": 6611,
+          "endFrame": 6619
+        },
+        {
+          "word": "了",
+          "startFrame": 6619,
+          "endFrame": 6627
+        },
+        {
+          "word": "16",
+          "startFrame": 6627,
+          "endFrame": 6645
+        },
+        {
+          "word": "字",
+          "startFrame": 6647,
+          "endFrame": 6656
+        },
+        {
+          "word": "节",
+          "startFrame": 6656,
+          "endFrame": 6670
+        },
+        {
+          "word": "与",
+          "startFrame": 6670,
+          "endFrame": 6692
+        },
+        {
+          "word": "128",
+          "startFrame": 6692,
+          "endFrame": 6713
+        },
+        {
+          "word": "字",
+          "startFrame": 6728,
+          "endFrame": 6742
+        },
+        {
+          "word": "节",
+          "startFrame": 6742,
+          "endFrame": 6754
+        },
+        {
+          "word": "边",
+          "startFrame": 6754,
+          "endFrame": 6765
+        },
+        {
+          "word": "界",
+          "startFrame": 6765,
+          "endFrame": 6772
+        },
+        {
+          "word": "对",
+          "startFrame": 6772,
+          "endFrame": 6778
+        },
+        {
+          "word": "齐。",
+          "startFrame": 6778,
+          "endFrame": 6791
+        },
+        {
+          "word": "F",
+          "startFrame": 6791,
+          "endFrame": 6819
+        },
+        {
+          "word": "lo",
+          "startFrame": 6819,
+          "endFrame": 6825
+        },
+        {
+          "word": "od",
+          "startFrame": 6825,
+          "endFrame": 6833
+        },
+        {
+          "word": "四",
+          "startFrame": 6833,
+          "endFrame": 6847
+        },
+        {
+          "word": "項",
+          "startFrame": 6847,
+          "endFrame": 6856
+        },
+        {
+          "word": "鏈",
+          "startFrame": 6856,
+          "endFrame": 6865
+        },
+        {
+          "word": "化",
+          "startFrame": 6865,
+          "endFrame": 6874
+        },
+        {
+          "word": "指",
+          "startFrame": 6874,
+          "endFrame": 6884
+        },
+        {
+          "word": "定",
+          "startFrame": 6884,
+          "endFrame": 6896
+        },
+        {
+          "word": "與",
+          "startFrame": 6896,
+          "endFrame": 6915
+        },
+        {
+          "word": "T",
+          "startFrame": 6915,
+          "endFrame": 6926
+        },
+        {
+          "word": "ensor",
+          "startFrame": 6926,
+          "endFrame": 6934
+        },
+        {
+          "word": "Core",
+          "startFrame": 6934,
+          "endFrame": 6950
+        },
+        {
+          "word": "矩",
+          "startFrame": 6950,
+          "endFrame": 6965
+        },
+        {
+          "word": "陣",
+          "startFrame": 6965,
+          "endFrame": 6974
+        },
+        {
+          "word": "加",
+          "startFrame": 6974,
+          "endFrame": 6985
+        },
+        {
+          "word": "載",
+          "startFrame": 6985,
+          "endFrame": 7003
+        },
+        {
+          "word": "會",
+          "startFrame": 7003,
+          "endFrame": 7017
+        },
+        {
+          "word": "直接",
+          "startFrame": 7017,
+          "endFrame": 7035
+        },
+        {
+          "word": "暴",
+          "startFrame": 7035,
+          "endFrame": 7049
+        },
+        {
+          "word": "所",
+          "startFrame": 7049,
+          "endFrame": 7058
+        },
+        {
+          "word": "失",
+          "startFrame": 7058,
+          "endFrame": 7066
+        },
+        {
+          "word": "效。",
+          "startFrame": 7066,
+          "endFrame": 7075
+        }
+      ],
+      "captions": [
+        {
+          "text": "教科书上的传统解法是加一列空白填充",
+          "startFrame": 5085,
+          "endFrame": 5256
+        },
+        {
+          "text": "把数组改成 32×33",
+          "startFrame": 5256,
+          "endFrame": 5367
+        },
+        {
+          "text": "每行多垫一个元素",
+          "startFrame": 5367,
+          "endFrame": 5447
+        },
+        {
+          "text": "下一行的起始 Bank 就顺移一位",
+          "startFrame": 5447,
+          "endFrame": 5618
+        },
+        {
+          "text": "同一列刚好错开到 32 个不同的 Bank",
+          "startFrame": 5618,
+          "endFrame": 5829
+        },
+        {
+          "text": "但在现代高性能算子里",
+          "startFrame": 5829,
+          "endFrame": 5930
+        },
+        {
+          "text": "这招却暗藏死穴",
+          "startFrame": 5930,
+          "endFrame": 6000
+        },
+        {
+          "text": "第一",
+          "startFrame": 6000,
+          "endFrame": 6020
+        },
+        {
+          "text": "多出来的废列白白挤占了极其紧缺的片上 SRAM",
+          "startFrame": 6020,
+          "endFrame": 6251
+        },
+        {
+          "text": "更致命的是第二点",
+          "startFrame": 6251,
+          "endFrame": 6331
+        },
+        {
+          "text": "每行跨度变成 132 字节",
+          "startFrame": 6331,
+          "endFrame": 6462
+        },
+        {
+          "text": "彻底打碎了 16 字节与 128 字节边界对齐",
+          "startFrame": 6462,
+          "endFrame": 6693
+        },
+        {
+          "text": "float4 向量化指令与 Tensor Core 矩阵加载会直接报错失效！",
+          "startFrame": 6693,
+          "endFrame": 7077
+        }
+      ]
+    },
+    {
+      "id": "act4_swizzle",
+      "title": "04 · XOR Swizzling 异或魔法",
+      "startFrame": 7107,
+      "durationFrames": 2181,
+      "audio": "gpu-bank-swizzle/audio/act4_swizzle.wav",
+      "audioOffsetFrames": 15,
+      "audioDurationFrames": 2136,
+      "words": [
+        {
+          "word": "怎么",
+          "startFrame": 7122,
+          "endFrame": 7129
+        },
+        {
+          "word": "做",
+          "startFrame": 7129,
+          "endFrame": 7138
+        },
+        {
+          "word": "到",
+          "startFrame": 7138,
+          "endFrame": 7152
+        },
+        {
+          "word": "既",
+          "startFrame": 7152,
+          "endFrame": 7170
+        },
+        {
+          "word": "零",
+          "startFrame": 7170,
+          "endFrame": 7178
+        },
+        {
+          "word": "字",
+          "startFrame": 7178,
+          "endFrame": 7189
+        },
+        {
+          "word": "节",
+          "startFrame": 7189,
+          "endFrame": 7199
+        },
+        {
+          "word": "浪",
+          "startFrame": 7199,
+          "endFrame": 7207
+        },
+        {
+          "word": "费,",
+          "startFrame": 7207,
+          "endFrame": 7222
+        },
+        {
+          "word": "严",
+          "startFrame": 7241,
+          "endFrame": 7243
+        },
+        {
+          "word": "守",
+          "startFrame": 7243,
+          "endFrame": 7254
+        },
+        {
+          "word": "128",
+          "startFrame": 7254,
+          "endFrame": 7280
+        },
+        {
+          "word": "字",
+          "startFrame": 7296,
+          "endFrame": 7308
+        },
+        {
+          "word": "节",
+          "startFrame": 7308,
+          "endFrame": 7316
+        },
+        {
+          "word": "对",
+          "startFrame": 7316,
+          "endFrame": 7322
+        },
+        {
+          "word": "齐,",
+          "startFrame": 7322,
+          "endFrame": 7336
+        },
+        {
+          "word": "又",
+          "startFrame": 7357,
+          "endFrame": 7363
+        },
+        {
+          "word": "让",
+          "startFrame": 7363,
+          "endFrame": 7372
+        },
+        {
+          "word": "航",
+          "startFrame": 7372,
+          "endFrame": 7382
+        },
+        {
+          "word": "核",
+          "startFrame": 7382,
+          "endFrame": 7393
+        },
+        {
+          "word": "列",
+          "startFrame": 7393,
+          "endFrame": 7402
+        },
+        {
+          "word": "同",
+          "startFrame": 7402,
+          "endFrame": 7417
+        },
+        {
+          "word": "时",
+          "startFrame": 7417,
+          "endFrame": 7429
+        },
+        {
+          "word": "零",
+          "startFrame": 7429,
+          "endFrame": 7439
+        },
+        {
+          "word": "冲",
+          "startFrame": 7439,
+          "endFrame": 7450
+        },
+        {
+          "word": "突。",
+          "startFrame": 7450,
+          "endFrame": 7460
+        },
+        {
+          "word": "答",
+          "startFrame": 7496,
+          "endFrame": 7507
+        },
+        {
+          "word": "案",
+          "startFrame": 7507,
+          "endFrame": 7516
+        },
+        {
+          "word": "就是,",
+          "startFrame": 7516,
+          "endFrame": 7528
+        },
+        {
+          "word": "现",
+          "startFrame": 7548,
+          "endFrame": 7555
+        },
+        {
+          "word": "代",
+          "startFrame": 7555,
+          "endFrame": 7568
+        },
+        {
+          "word": "算",
+          "startFrame": 7568,
+          "endFrame": 7578
+        },
+        {
+          "word": "子",
+          "startFrame": 7578,
+          "endFrame": 7585
+        },
+        {
+          "word": "库",
+          "startFrame": 7585,
+          "endFrame": 7595
+        },
+        {
+          "word": "的",
+          "startFrame": 7595,
+          "endFrame": 7602
+        },
+        {
+          "word": "核",
+          "startFrame": 7602,
+          "endFrame": 7612
+        },
+        {
+          "word": "心",
+          "startFrame": 7612,
+          "endFrame": 7620
+        },
+        {
+          "word": "绝",
+          "startFrame": 7620,
+          "endFrame": 7628
+        },
+        {
+          "word": "技,",
+          "startFrame": 7628,
+          "endFrame": 7638
+        },
+        {
+          "word": "X",
+          "startFrame": 7655,
+          "endFrame": 7667
+        },
+        {
+          "word": "OR",
+          "startFrame": 7667,
+          "endFrame": 7676
+        },
+        {
+          "word": "Sw",
+          "startFrame": 7676,
+          "endFrame": 7687
+        },
+        {
+          "word": "izz",
+          "startFrame": 7687,
+          "endFrame": 7696
+        },
+        {
+          "word": "ling,",
+          "startFrame": 7696,
+          "endFrame": 7710
+        },
+        {
+          "word": "易",
+          "startFrame": 7730,
+          "endFrame": 7739
+        },
+        {
+          "word": "获",
+          "startFrame": 7739,
+          "endFrame": 7750
+        },
+        {
+          "word": "编",
+          "startFrame": 7750,
+          "endFrame": 7760
+        },
+        {
+          "word": "织。",
+          "startFrame": 7760,
+          "endFrame": 7771
+        },
+        {
+          "word": "我们",
+          "startFrame": 7810,
+          "endFrame": 7823
+        },
+        {
+          "word": "不",
+          "startFrame": 7823,
+          "endFrame": 7832
+        },
+        {
+          "word": "改",
+          "startFrame": 7832,
+          "endFrame": 7838
+        },
+        {
+          "word": "变",
+          "startFrame": 7838,
+          "endFrame": 7850
+        },
+        {
+          "word": "32",
+          "startFrame": 7850,
+          "endFrame": 7874
+        },
+        {
+          "word": "乘",
+          "startFrame": 7880,
+          "endFrame": 7890
+        },
+        {
+          "word": "32",
+          "startFrame": 7890,
+          "endFrame": 7908
+        },
+        {
+          "word": "的",
+          "startFrame": 7908,
+          "endFrame": 7925
+        },
+        {
+          "word": "内",
+          "startFrame": 7925,
+          "endFrame": 7934
+        },
+        {
+          "word": "存",
+          "startFrame": 7934,
+          "endFrame": 7939
+        },
+        {
+          "word": "形",
+          "startFrame": 7939,
+          "endFrame": 7950
+        },
+        {
+          "word": "状,",
+          "startFrame": 7950,
+          "endFrame": 7960
+        },
+        {
+          "word": "只",
+          "startFrame": 7984,
+          "endFrame": 7988
+        },
+        {
+          "word": "在",
+          "startFrame": 7988,
+          "endFrame": 7998
+        },
+        {
+          "word": "寻",
+          "startFrame": 7998,
+          "endFrame": 8010
+        },
+        {
+          "word": "止",
+          "startFrame": 8010,
+          "endFrame": 8020
+        },
+        {
+          "word": "时,",
+          "startFrame": 8020,
+          "endFrame": 8034
+        },
+        {
+          "word": "把",
+          "startFrame": 8048,
+          "endFrame": 8056
+        },
+        {
+          "word": "逻",
+          "startFrame": 8056,
+          "endFrame": 8066
+        },
+        {
+          "word": "辑",
+          "startFrame": 8066,
+          "endFrame": 8075
+        },
+        {
+          "word": "列",
+          "startFrame": 8075,
+          "endFrame": 8083
+        },
+        {
+          "word": "号",
+          "startFrame": 8083,
+          "endFrame": 8095
+        },
+        {
+          "word": "易",
+          "startFrame": 8095,
+          "endFrame": 8105
+        },
+        {
+          "word": "获",
+          "startFrame": 8105,
+          "endFrame": 8125
+        },
+        {
+          "word": "上",
+          "startFrame": 8125,
+          "endFrame": 8137
+        },
+        {
+          "word": "航",
+          "startFrame": 8137,
+          "endFrame": 8147
+        },
+        {
+          "word": "号。",
+          "startFrame": 8147,
+          "endFrame": 8158
+        },
+        {
+          "word": "看",
+          "startFrame": 8191,
+          "endFrame": 8204
+        },
+        {
+          "word": "这",
+          "startFrame": 8204,
+          "endFrame": 8216
+        },
+        {
+          "word": "张",
+          "startFrame": 8216,
+          "endFrame": 8225
+        },
+        {
+          "word": "8",
+          "startFrame": 8225,
+          "endFrame": 8237
+        },
+        {
+          "word": "乘",
+          "startFrame": 8240,
+          "endFrame": 8246
+        },
+        {
+          "word": "8",
+          "startFrame": 8246,
+          "endFrame": 8262
+        },
+        {
+          "word": "局",
+          "startFrame": 8267,
+          "endFrame": 8270
+        },
+        {
+          "word": "不",
+          "startFrame": 8270,
+          "endFrame": 8279
+        },
+        {
+          "word": "放",
+          "startFrame": 8279,
+          "endFrame": 8285
+        },
+        {
+          "word": "大",
+          "startFrame": 8285,
+          "endFrame": 8294
+        },
+        {
+          "word": "图,",
+          "startFrame": 8294,
+          "endFrame": 8306
+        },
+        {
+          "word": "因为",
+          "startFrame": 8324,
+          "endFrame": 8333
+        },
+        {
+          "word": "与",
+          "startFrame": 8333,
+          "endFrame": 8346
+        },
+        {
+          "word": "常",
+          "startFrame": 8346,
+          "endFrame": 8359
+        },
+        {
+          "word": "数",
+          "startFrame": 8359,
+          "endFrame": 8370
+        },
+        {
+          "word": "作",
+          "startFrame": 8370,
+          "endFrame": 8380
+        },
+        {
+          "word": "异,",
+          "startFrame": 8380,
+          "endFrame": 8390
+        },
+        {
+          "word": "或",
+          "startFrame": 8401,
+          "endFrame": 8407
+        },
+        {
+          "word": "是",
+          "startFrame": 8407,
+          "endFrame": 8419
+        },
+        {
+          "word": "一",
+          "startFrame": 8419,
+          "endFrame": 8432
+        },
+        {
+          "word": "一",
+          "startFrame": 8432,
+          "endFrame": 8441
+        },
+        {
+          "word": "对",
+          "startFrame": 8441,
+          "endFrame": 8446
+        },
+        {
+          "word": "应",
+          "startFrame": 8446,
+          "endFrame": 8455
+        },
+        {
+          "word": "的",
+          "startFrame": 8455,
+          "endFrame": 8464
+        },
+        {
+          "word": "双",
+          "startFrame": 8464,
+          "endFrame": 8477
+        },
+        {
+          "word": "射",
+          "startFrame": 8477,
+          "endFrame": 8488
+        },
+        {
+          "word": "置",
+          "startFrame": 8488,
+          "endFrame": 8495
+        },
+        {
+          "word": "换,",
+          "startFrame": 8495,
+          "endFrame": 8503
+        },
+        {
+          "word": "每",
+          "startFrame": 8526,
+          "endFrame": 8534
+        },
+        {
+          "word": "一",
+          "startFrame": 8534,
+          "endFrame": 8542
+        },
+        {
+          "word": "航",
+          "startFrame": 8542,
+          "endFrame": 8550
+        },
+        {
+          "word": "内",
+          "startFrame": 8550,
+          "endFrame": 8561
+        },
+        {
+          "word": "部",
+          "startFrame": 8561,
+          "endFrame": 8574
+        },
+        {
+          "word": "只是",
+          "startFrame": 8574,
+          "endFrame": 8594
+        },
+        {
+          "word": "成",
+          "startFrame": 8594,
+          "endFrame": 8608
+        },
+        {
+          "word": "对",
+          "startFrame": 8608,
+          "endFrame": 8616
+        },
+        {
+          "word": "交",
+          "startFrame": 8616,
+          "endFrame": 8626
+        },
+        {
+          "word": "换,",
+          "startFrame": 8626,
+          "endFrame": 8638
+        },
+        {
+          "word": "四",
+          "startFrame": 8654,
+          "endFrame": 8663
+        },
+        {
+          "word": "四",
+          "startFrame": 8663,
+          "endFrame": 8672
+        },
+        {
+          "word": "交",
+          "startFrame": 8672,
+          "endFrame": 8683
+        },
+        {
+          "word": "换,",
+          "startFrame": 8683,
+          "endFrame": 8693
+        },
+        {
+          "word": "依",
+          "startFrame": 8714,
+          "endFrame": 8722
+        },
+        {
+          "word": "然",
+          "startFrame": 8722,
+          "endFrame": 8731
+        },
+        {
+          "word": "站",
+          "startFrame": 8731,
+          "endFrame": 8743
+        },
+        {
+          "word": "满",
+          "startFrame": 8743,
+          "endFrame": 8752
+        },
+        {
+          "word": "不同",
+          "startFrame": 8752,
+          "endFrame": 8767
+        },
+        {
+          "word": "Bank。",
+          "startFrame": 8767,
+          "endFrame": 8785
+        },
+        {
+          "word": "而",
+          "startFrame": 8785,
+          "endFrame": 8826
+        },
+        {
+          "word": "当",
+          "startFrame": 8826,
+          "endFrame": 8836
+        },
+        {
+          "word": "你",
+          "startFrame": 8836,
+          "endFrame": 8845
+        },
+        {
+          "word": "数",
+          "startFrame": 8845,
+          "endFrame": 8855
+        },
+        {
+          "word": "着",
+          "startFrame": 8855,
+          "endFrame": 8866
+        },
+        {
+          "word": "读",
+          "startFrame": 8866,
+          "endFrame": 8876
+        },
+        {
+          "word": "取",
+          "startFrame": 8876,
+          "endFrame": 8887
+        },
+        {
+          "word": "任",
+          "startFrame": 8887,
+          "endFrame": 8899
+        },
+        {
+          "word": "意",
+          "startFrame": 8899,
+          "endFrame": 8908
+        },
+        {
+          "word": "一",
+          "startFrame": 8908,
+          "endFrame": 8915
+        },
+        {
+          "word": "列",
+          "startFrame": 8915,
+          "endFrame": 8922
+        },
+        {
+          "word": "时",
+          "startFrame": 8922,
+          "endFrame": 8934
+        },
+        {
+          "word": "并",
+          "startFrame": 8934,
+          "endFrame": 8948
+        },
+        {
+          "word": "到",
+          "startFrame": 8948,
+          "endFrame": 8959
+        },
+        {
+          "word": "三",
+          "startFrame": 8959,
+          "endFrame": 8971
+        },
+        {
+          "word": "十",
+          "startFrame": 8971,
+          "endFrame": 8980
+        },
+        {
+          "word": "一",
+          "startFrame": 8980,
+          "endFrame": 8989
+        },
+        {
+          "word": "亿",
+          "startFrame": 8989,
+          "endFrame": 9006
+        },
+        {
+          "word": "或",
+          "startFrame": 9006,
+          "endFrame": 9014
+        },
+        {
+          "word": "同",
+          "startFrame": 9014,
+          "endFrame": 9028
+        },
+        {
+          "word": "一个",
+          "startFrame": 9028,
+          "endFrame": 9038
+        },
+        {
+          "word": "列",
+          "startFrame": 9038,
+          "endFrame": 9047
+        },
+        {
+          "word": "行",
+          "startFrame": 9047,
+          "endFrame": 9060
+        },
+        {
+          "word": "结",
+          "startFrame": 9060,
+          "endFrame": 9090
+        },
+        {
+          "word": "果",
+          "startFrame": 9090,
+          "endFrame": 9103
+        },
+        {
+          "word": "同",
+          "startFrame": 9103,
+          "endFrame": 9115
+        },
+        {
+          "word": "样",
+          "startFrame": 9115,
+          "endFrame": 9126
+        },
+        {
+          "word": "不",
+          "startFrame": 9126,
+          "endFrame": 9136
+        },
+        {
+          "word": "中",
+          "startFrame": 9136,
+          "endFrame": 9140
+        },
+        {
+          "word": "不",
+          "startFrame": 9140,
+          "endFrame": 9150
+        },
+        {
+          "word": "漏",
+          "startFrame": 9150,
+          "endFrame": 9156
+        },
+        {
+          "word": "地",
+          "startFrame": 9156,
+          "endFrame": 9164
+        },
+        {
+          "word": "步",
+          "startFrame": 9164,
+          "endFrame": 9173
+        },
+        {
+          "word": "满",
+          "startFrame": 9173,
+          "endFrame": 9184
+        },
+        {
+          "word": "全部",
+          "startFrame": 9184,
+          "endFrame": 9206
+        },
+        {
+          "word": "三",
+          "startFrame": 9206,
+          "endFrame": 9226
+        },
+        {
+          "word": "十",
+          "startFrame": 9226,
+          "endFrame": 9233
+        },
+        {
+          "word": "二",
+          "startFrame": 9233,
+          "endFrame": 9240
+        },
+        {
+          "word": "个",
+          "startFrame": 9240,
+          "endFrame": 9247
+        },
+        {
+          "word": "拜",
+          "startFrame": 9247,
+          "endFrame": 9256
+        }
+      ],
+      "captions": [
+        {
+          "text": "怎么做到既零字节浪费",
+          "startFrame": 7122,
+          "endFrame": 7218
+        },
+        {
+          "text": "严守 128 字节对齐",
+          "startFrame": 7218,
+          "endFrame": 7324
+        },
+        {
+          "text": "又让行和列同时零冲突？",
+          "startFrame": 7324,
+          "endFrame": 7430
+        },
+        {
+          "text": "答案就是现代算子库的核心绝技",
+          "startFrame": 7430,
+          "endFrame": 7565
+        },
+        {
+          "text": "XOR Swizzling",
+          "startFrame": 7565,
+          "endFrame": 7690
+        },
+        {
+          "text": "异或编址",
+          "startFrame": 7690,
+          "endFrame": 7728
+        },
+        {
+          "text": "我们不改变 32×32 的内存形状",
+          "startFrame": 7728,
+          "endFrame": 7892
+        },
+        {
+          "text": "只在寻址时把逻辑列号异或上行号",
+          "startFrame": 7892,
+          "endFrame": 8036
+        },
+        {
+          "text": "phys_col = col ^ row",
+          "startFrame": 8036,
+          "endFrame": 8228
+        },
+        {
+          "text": "看这张 8×8 局部放大图",
+          "startFrame": 8228,
+          "endFrame": 8353
+        },
+        {
+          "text": "因为与常数做异或是一一对应的双射置换",
+          "startFrame": 8353,
+          "endFrame": 8526
+        },
+        {
+          "text": "每一行内部只是成对交换",
+          "startFrame": 8526,
+          "endFrame": 8632
+        },
+        {
+          "text": "四四交换",
+          "startFrame": 8632,
+          "endFrame": 8670
+        },
+        {
+          "text": "依然占满不同 Bank",
+          "startFrame": 8670,
+          "endFrame": 8776
+        },
+        {
+          "text": "而当你竖着读取任意一列时",
+          "startFrame": 8776,
+          "endFrame": 8891
+        },
+        {
+          "text": "0 到 31 异或同一个列号",
+          "startFrame": 8891,
+          "endFrame": 9026
+        },
+        {
+          "text": "结果同样不重不漏地铺满全部 32 个 Bank！",
+          "startFrame": 9026,
+          "endFrame": 9258
+        }
+      ]
+    },
+    {
+      "id": "act5_finale",
+      "title": "05 · 两行代码与终极对照",
+      "startFrame": 9288,
+      "durationFrames": 2245,
+      "audio": "gpu-bank-swizzle/audio/act5_finale.wav",
+      "audioOffsetFrames": 12,
+      "audioDurationFrames": 2137,
+      "words": [
+        {
+          "word": "若",
+          "startFrame": 9300,
+          "endFrame": 9305
+        },
+        {
+          "word": "到",
+          "startFrame": 9305,
+          "endFrame": 9319
+        },
+        {
+          "word": "CU",
+          "startFrame": 9319,
+          "endFrame": 9338
+        },
+        {
+          "word": "DA",
+          "startFrame": 9338,
+          "endFrame": 9349
+        },
+        {
+          "word": "代",
+          "startFrame": 9350,
+          "endFrame": 9359
+        },
+        {
+          "word": "码",
+          "startFrame": 9359,
+          "endFrame": 9366
+        },
+        {
+          "word": "里",
+          "startFrame": 9366,
+          "endFrame": 9378
+        },
+        {
+          "word": "改",
+          "startFrame": 9394,
+          "endFrame": 9402
+        },
+        {
+          "word": "动",
+          "startFrame": 9402,
+          "endFrame": 9410
+        },
+        {
+          "word": "轻",
+          "startFrame": 9410,
+          "endFrame": 9422
+        },
+        {
+          "word": "巧",
+          "startFrame": 9422,
+          "endFrame": 9433
+        },
+        {
+          "word": "的",
+          "startFrame": 9433,
+          "endFrame": 9438
+        },
+        {
+          "word": "惊",
+          "startFrame": 9438,
+          "endFrame": 9446
+        },
+        {
+          "word": "人",
+          "startFrame": 9446,
+          "endFrame": 9460
+        },
+        {
+          "word": "按",
+          "startFrame": 9460,
+          "endFrame": 9478
+        },
+        {
+          "word": "行",
+          "startFrame": 9478,
+          "endFrame": 9491
+        },
+        {
+          "word": "写",
+          "startFrame": 9491,
+          "endFrame": 9502
+        },
+        {
+          "word": "入",
+          "startFrame": 9502,
+          "endFrame": 9509
+        },
+        {
+          "word": "共",
+          "startFrame": 9509,
+          "endFrame": 9518
+        },
+        {
+          "word": "享",
+          "startFrame": 9518,
+          "endFrame": 9527
+        },
+        {
+          "word": "内",
+          "startFrame": 9527,
+          "endFrame": 9538
+        },
+        {
+          "word": "存",
+          "startFrame": 9538,
+          "endFrame": 9546
+        },
+        {
+          "word": "时",
+          "startFrame": 9546,
+          "endFrame": 9559
+        },
+        {
+          "word": "用",
+          "startFrame": 9576,
+          "endFrame": 9584
+        },
+        {
+          "word": "T",
+          "startFrame": 9584,
+          "endFrame": 9599
+        },
+        {
+          "word": "X",
+          "startFrame": 9599,
+          "endFrame": 9620
+        },
+        {
+          "word": "E",
+          "startFrame": 9620,
+          "endFrame": 9637
+        },
+        {
+          "word": "或",
+          "startFrame": 9637,
+          "endFrame": 9655
+        },
+        {
+          "word": "TY",
+          "startFrame": 9655,
+          "endFrame": 9674
+        },
+        {
+          "word": "转",
+          "startFrame": 9704,
+          "endFrame": 9715
+        },
+        {
+          "word": "至",
+          "startFrame": 9715,
+          "endFrame": 9725
+        },
+        {
+          "word": "按",
+          "startFrame": 9725,
+          "endFrame": 9733
+        },
+        {
+          "word": "列",
+          "startFrame": 9733,
+          "endFrame": 9739
+        },
+        {
+          "word": "读",
+          "startFrame": 9739,
+          "endFrame": 9749
+        },
+        {
+          "word": "取",
+          "startFrame": 9749,
+          "endFrame": 9757
+        },
+        {
+          "word": "时",
+          "startFrame": 9757,
+          "endFrame": 9772
+        },
+        {
+          "word": "用",
+          "startFrame": 9787,
+          "endFrame": 9796
+        },
+        {
+          "word": "TY",
+          "startFrame": 9796,
+          "endFrame": 9821
+        },
+        {
+          "word": "E",
+          "startFrame": 9821,
+          "endFrame": 9838
+        },
+        {
+          "word": "或",
+          "startFrame": 9838,
+          "endFrame": 9851
+        },
+        {
+          "word": "T",
+          "startFrame": 9851,
+          "endFrame": 9863
+        },
+        {
+          "word": "X",
+          "startFrame": 9863,
+          "endFrame": 9886
+        },
+        {
+          "word": "全",
+          "startFrame": 9886,
+          "endFrame": 9914
+        },
+        {
+          "word": "程",
+          "startFrame": 9914,
+          "endFrame": 9929
+        },
+        {
+          "word": "只",
+          "startFrame": 9929,
+          "endFrame": 9946
+        },
+        {
+          "word": "多",
+          "startFrame": 9946,
+          "endFrame": 9953
+        },
+        {
+          "word": "出",
+          "startFrame": 9953,
+          "endFrame": 9959
+        },
+        {
+          "word": "一",
+          "startFrame": 9959,
+          "endFrame": 9967
+        },
+        {
+          "word": "条",
+          "startFrame": 9967,
+          "endFrame": 9978
+        },
+        {
+          "word": "单",
+          "startFrame": 9986,
+          "endFrame": 9992
+        },
+        {
+          "word": "周",
+          "startFrame": 9992,
+          "endFrame": 10003
+        },
+        {
+          "word": "7",
+          "startFrame": 10003,
+          "endFrame": 10020
+        },
+        {
+          "word": "E",
+          "startFrame": 10020,
+          "endFrame": 10027
+        },
+        {
+          "word": "或",
+          "startFrame": 10033,
+          "endFrame": 10037
+        },
+        {
+          "word": "指",
+          "startFrame": 10037,
+          "endFrame": 10048
+        },
+        {
+          "word": "令",
+          "startFrame": 10048,
+          "endFrame": 10055
+        },
+        {
+          "word": "对",
+          "startFrame": 10080,
+          "endFrame": 10102
+        },
+        {
+          "word": "比",
+          "startFrame": 10102,
+          "endFrame": 10110
+        },
+        {
+          "word": "三",
+          "startFrame": 10110,
+          "endFrame": 10123
+        },
+        {
+          "word": "种",
+          "startFrame": 10123,
+          "endFrame": 10132
+        },
+        {
+          "word": "方",
+          "startFrame": 10132,
+          "endFrame": 10140
+        },
+        {
+          "word": "案",
+          "startFrame": 10140,
+          "endFrame": 10151
+        },
+        {
+          "word": "普",
+          "startFrame": 10166,
+          "endFrame": 10170
+        },
+        {
+          "word": "苏",
+          "startFrame": 10170,
+          "endFrame": 10177
+        },
+        {
+          "word": "数",
+          "startFrame": 10177,
+          "endFrame": 10187
+        },
+        {
+          "word": "组",
+          "startFrame": 10187,
+          "endFrame": 10196
+        },
+        {
+          "word": "触",
+          "startFrame": 10196,
+          "endFrame": 10213
+        },
+        {
+          "word": "发",
+          "startFrame": 10213,
+          "endFrame": 10223
+        },
+        {
+          "word": "32",
+          "startFrame": 10223,
+          "endFrame": 10246
+        },
+        {
+          "word": "围",
+          "startFrame": 10253,
+          "endFrame": 10256
+        },
+        {
+          "word": "冲",
+          "startFrame": 10256,
+          "endFrame": 10268
+        },
+        {
+          "word": "突",
+          "startFrame": 10268,
+          "endFrame": 10282
+        },
+        {
+          "word": "加",
+          "startFrame": 10307,
+          "endFrame": 10318
+        },
+        {
+          "word": "一",
+          "startFrame": 10318,
+          "endFrame": 10326
+        },
+        {
+          "word": "填",
+          "startFrame": 10326,
+          "endFrame": 10334
+        },
+        {
+          "word": "冲",
+          "startFrame": 10334,
+          "endFrame": 10345
+        },
+        {
+          "word": "虽",
+          "startFrame": 10361,
+          "endFrame": 10366
+        },
+        {
+          "word": "必",
+          "startFrame": 10366,
+          "endFrame": 10379
+        },
+        {
+          "word": "开",
+          "startFrame": 10379,
+          "endFrame": 10390
+        },
+        {
+          "word": "冲",
+          "startFrame": 10390,
+          "endFrame": 10400
+        },
+        {
+          "word": "突",
+          "startFrame": 10400,
+          "endFrame": 10411
+        },
+        {
+          "word": "却",
+          "startFrame": 10411,
+          "endFrame": 10439
+        },
+        {
+          "word": "牺",
+          "startFrame": 10439,
+          "endFrame": 10447
+        },
+        {
+          "word": "牲",
+          "startFrame": 10447,
+          "endFrame": 10454
+        },
+        {
+          "word": "了",
+          "startFrame": 10454,
+          "endFrame": 10464
+        },
+        {
+          "word": "容",
+          "startFrame": 10464,
+          "endFrame": 10476
+        },
+        {
+          "word": "量",
+          "startFrame": 10476,
+          "endFrame": 10488
+        },
+        {
+          "word": "与",
+          "startFrame": 10488,
+          "endFrame": 10501
+        },
+        {
+          "word": "相",
+          "startFrame": 10501,
+          "endFrame": 10511
+        },
+        {
+          "word": "量",
+          "startFrame": 10511,
+          "endFrame": 10518
+        },
+        {
+          "word": "化",
+          "startFrame": 10518,
+          "endFrame": 10530
+        },
+        {
+          "word": "对",
+          "startFrame": 10530,
+          "endFrame": 10537
+        },
+        {
+          "word": "齐",
+          "startFrame": 10537,
+          "endFrame": 10550
+        },
+        {
+          "word": "而",
+          "startFrame": 10584,
+          "endFrame": 10606
+        },
+        {
+          "word": "X",
+          "startFrame": 10606,
+          "endFrame": 10627
+        },
+        {
+          "word": "OR",
+          "startFrame": 10627,
+          "endFrame": 10637
+        },
+        {
+          "word": "Sw",
+          "startFrame": 10637,
+          "endFrame": 10649
+        },
+        {
+          "word": "izz",
+          "startFrame": 10649,
+          "endFrame": 10656
+        },
+        {
+          "word": "ling",
+          "startFrame": 10656,
+          "endFrame": 10672
+        },
+        {
+          "word": "用",
+          "startFrame": 10686,
+          "endFrame": 10694
+        },
+        {
+          "word": "易",
+          "startFrame": 10694,
+          "endFrame": 10704
+        },
+        {
+          "word": "行",
+          "startFrame": 10704,
+          "endFrame": 10714
+        },
+        {
+          "word": "为",
+          "startFrame": 10714,
+          "endFrame": 10722
+        },
+        {
+          "word": "运",
+          "startFrame": 10722,
+          "endFrame": 10730
+        },
+        {
+          "word": "算",
+          "startFrame": 10730,
+          "endFrame": 10741
+        },
+        {
+          "word": "在",
+          "startFrame": 10741,
+          "endFrame": 10769
+        },
+        {
+          "word": "零",
+          "startFrame": 10769,
+          "endFrame": 10780
+        },
+        {
+          "word": "额",
+          "startFrame": 10780,
+          "endFrame": 10786
+        },
+        {
+          "word": "外",
+          "startFrame": 10786,
+          "endFrame": 10794
+        },
+        {
+          "word": "空",
+          "startFrame": 10794,
+          "endFrame": 10804
+        },
+        {
+          "word": "间",
+          "startFrame": 10804,
+          "endFrame": 10816
+        },
+        {
+          "word": "完",
+          "startFrame": 10832,
+          "endFrame": 10840
+        },
+        {
+          "word": "美",
+          "startFrame": 10840,
+          "endFrame": 10850
+        },
+        {
+          "word": "对",
+          "startFrame": 10850,
+          "endFrame": 10860
+        },
+        {
+          "word": "齐",
+          "startFrame": 10860,
+          "endFrame": 10871
+        },
+        {
+          "word": "的",
+          "startFrame": 10871,
+          "endFrame": 10877
+        },
+        {
+          "word": "前",
+          "startFrame": 10877,
+          "endFrame": 10884
+        },
+        {
+          "word": "提",
+          "startFrame": 10884,
+          "endFrame": 10892
+        },
+        {
+          "word": "下",
+          "startFrame": 10892,
+          "endFrame": 10903
+        },
+        {
+          "word": "把",
+          "startFrame": 10903,
+          "endFrame": 10920
+        },
+        {
+          "word": "雙",
+          "startFrame": 10920,
+          "endFrame": 10931
+        },
+        {
+          "word": "向",
+          "startFrame": 10931,
+          "endFrame": 10940
+        },
+        {
+          "word": "仿",
+          "startFrame": 10940,
+          "endFrame": 10950
+        },
+        {
+          "word": "存",
+          "startFrame": 10950,
+          "endFrame": 10960
+        },
+        {
+          "word": "带",
+          "startFrame": 10960,
+          "endFrame": 10970
+        },
+        {
+          "word": "宽",
+          "startFrame": 10970,
+          "endFrame": 10982
+        },
+        {
+          "word": "同",
+          "startFrame": 10982,
+          "endFrame": 11002
+        },
+        {
+          "word": "时",
+          "startFrame": 11002,
+          "endFrame": 11015
+        },
+        {
+          "word": "拉",
+          "startFrame": 11015,
+          "endFrame": 11029
+        },
+        {
+          "word": "满",
+          "startFrame": 11029,
+          "endFrame": 11035
+        },
+        {
+          "word": "到",
+          "startFrame": 11035,
+          "endFrame": 11046
+        },
+        {
+          "word": "100",
+          "startFrame": 11046,
+          "endFrame": 11058
+        },
+        {
+          "word": "%。",
+          "startFrame": 11058,
+          "endFrame": 11069
+        },
+        {
+          "word": "这",
+          "startFrame": 11120,
+          "endFrame": 11138
+        },
+        {
+          "word": "正",
+          "startFrame": 11138,
+          "endFrame": 11148
+        },
+        {
+          "word": "是",
+          "startFrame": 11148,
+          "endFrame": 11162
+        },
+        {
+          "word": "C",
+          "startFrame": 11162,
+          "endFrame": 11179
+        },
+        {
+          "word": "aut",
+          "startFrame": 11179,
+          "endFrame": 11184
+        },
+        {
+          "word": "eless",
+          "startFrame": 11184,
+          "endFrame": 11200
+        },
+        {
+          "word": "Tr",
+          "startFrame": 11200,
+          "endFrame": 11221
+        },
+        {
+          "word": "it",
+          "startFrame": 11221,
+          "endFrame": 11230
+        },
+        {
+          "word": "on",
+          "startFrame": 11230,
+          "endFrame": 11244
+        },
+        {
+          "word": "与",
+          "startFrame": 11244,
+          "endFrame": 11257
+        },
+        {
+          "word": "Fl",
+          "startFrame": 11257,
+          "endFrame": 11267
+        },
+        {
+          "word": "ash",
+          "startFrame": 11267,
+          "endFrame": 11275
+        },
+        {
+          "word": "T",
+          "startFrame": 11275,
+          "endFrame": 11284
+        },
+        {
+          "word": "ension",
+          "startFrame": 11284,
+          "endFrame": 11300
+        },
+        {
+          "word": "压",
+          "startFrame": 11300,
+          "endFrame": 11312
+        },
+        {
+          "word": "榨",
+          "startFrame": 11312,
+          "endFrame": 11321
+        },
+        {
+          "word": "G",
+          "startFrame": 11321,
+          "endFrame": 11336
+        },
+        {
+          "word": "PU",
+          "startFrame": 11336,
+          "endFrame": 11352
+        },
+        {
+          "word": "极",
+          "startFrame": 11352,
+          "endFrame": 11366
+        },
+        {
+          "word": "限",
+          "startFrame": 11366,
+          "endFrame": 11375
+        },
+        {
+          "word": "性",
+          "startFrame": 11375,
+          "endFrame": 11383
+        },
+        {
+          "word": "能",
+          "startFrame": 11383,
+          "endFrame": 11392
+        },
+        {
+          "word": "的",
+          "startFrame": 11392,
+          "endFrame": 11399
+        },
+        {
+          "word": "底",
+          "startFrame": 11399,
+          "endFrame": 11412
+        },
+        {
+          "word": "层",
+          "startFrame": 11412,
+          "endFrame": 11422
+        },
+        {
+          "word": "密",
+          "startFrame": 11422,
+          "endFrame": 11429
+        },
+        {
+          "word": "码。",
+          "startFrame": 11429,
+          "endFrame": 11435
+        }
+      ],
+      "captions": [
+        {
+          "text": "落到 CUDA 代码里",
+          "startFrame": 9300,
+          "endFrame": 9412
+        },
+        {
+          "text": "改动轻巧得惊人",
+          "startFrame": 9412,
+          "endFrame": 9483
+        },
+        {
+          "text": "按行写入共享内存时用 tx ^ ty",
+          "startFrame": 9483,
+          "endFrame": 9666
+        },
+        {
+          "text": "转置按列读取时用 ty ^ tx",
+          "startFrame": 9666,
+          "endFrame": 9829
+        },
+        {
+          "text": "全程只多出一条单周期异或指令",
+          "startFrame": 9829,
+          "endFrame": 9971
+        },
+        {
+          "text": "对比三种方案",
+          "startFrame": 9971,
+          "endFrame": 10032
+        },
+        {
+          "text": "朴素数组触发 32 路冲突",
+          "startFrame": 10032,
+          "endFrame": 10164
+        },
+        {
+          "text": "加一填充虽避开冲突",
+          "startFrame": 10164,
+          "endFrame": 10256
+        },
+        {
+          "text": "却牺牲了容量与向量化对齐",
+          "startFrame": 10256,
+          "endFrame": 10378
+        },
+        {
+          "text": "而 XOR Swizzling 用一行位运算",
+          "startFrame": 10378,
+          "endFrame": 10602
+        },
+        {
+          "text": "在零额外空间",
+          "startFrame": 10602,
+          "endFrame": 10663
+        },
+        {
+          "text": "完美对齐的前提下",
+          "startFrame": 10663,
+          "endFrame": 10744
+        },
+        {
+          "text": "把双向访存带宽同时拉满到 100%",
+          "startFrame": 10744,
+          "endFrame": 10917
+        },
+        {
+          "text": "这正是 CUTLASS",
+          "startFrame": 10917,
+          "endFrame": 11029
+        },
+        {
+          "text": "Triton 与 FlashAttention 压榨 GPU 极限性能的底层密码",
+          "startFrame": 11029,
+          "endFrame": 11437
+        }
+      ]
+    }
+  ]
+}

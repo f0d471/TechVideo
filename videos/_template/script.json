@@ -1,13 +1,20 @@
 {
   "id": "__ID__",
   "title": "__TITLE__",
-  "voice": "zh-CN-YunxiNeural",
+  "fps": 60,
+  "voice": "zh-CN-YunyangNeural",
   "rate": "+4%",
-  "fps": 30,
-  "leadFrames": 4,
-  "gapFrames": 10,
-  "beats": [
-    {"id": "t00", "silent": 2.2},
-    {"id": "p01", "say": "这里写第一句旁白，字幕与朗读相同时只写 say。"}
+  "segments": [
+    {
+      "id": "intro",
+      "title": "Hook",
+      "pauseBeforeSec": 0.2,
+      "pauseAfterSec": 0.4,
+      "text": "这里是第一段连贯旁白，由整段合成或真人录音经过词级对齐驱动镜头与画面。",
+      "cues": {
+        "hook": "连贯旁白",
+        "camera_push": "词级对齐"
+      }
+    }
   ]
 }
