@@ -14,10 +14,12 @@ const HELP = `TechVideo Workstation CLI — node tools/tv.mjs <command> [episode
   sfx                                Generate procedural studio micro-SFX WAVs in videos/_shared/sfx/
   audio   <id>                       Synthesize/ingest paragraph audio + run Whisper word-level cue alignment
   blender <id> <shot.py> [frames]    Render a procedural 3D shot via headless Blender into videos/<id>/renders/
-  stills  <id> <scale> <cue|frame>.. Render high-res inspection PNG frames to out/<id>/stills/
-  render  <id>                       Render full 1080p video to out/<id>/raw.mp4
-  master  <id>                       Normalize loudness (-14 LUFS) and package out/<id>/<id>.mp4 + .srt
-  make    <id>                       Full pipeline: sfx -> audio -> typecheck -> render -> master
+  stills  <id> <scale> <cue|frame>.. Render inspection PNG frames to out/<id>/stills/ (adds review HUD; pass --clean to hide)
+  model   <id> [--test-only]         Run model/*.test.mjs, then render object model plates to out/<id>/model/
+  review  <id> [--scale=1] [--crf=20] Render review cut with top-right page/timecode/frame burn-in to out/<id>/<id>.review.mp4
+  render  <id>                       Render clean 1080p master stream to out/<id>/raw.mp4 (no burn-in HUD)
+  master  <id>                       Normalize loudness (-14 LUFS) and package clean out/<id>/<id>.mp4 + .srt
+  make    <id>                       Full clean pipeline: model tests -> sfx -> audio -> typecheck -> render -> master
 `;
 
 const run = (c) => execSync(c, {stdio: 'inherit', cwd: ROOT});
@@ -36,7 +38,14 @@ const commands = {
       throw new Error(`videos/${id} already exists`);
     }
     fs.cpSync(path.join(ROOT, 'videos/_template'), dst, {recursive: true});
-    for (const f of ['script.json', 'Video.tsx', 'README.md']) {
+    for (const f of [
+      'script.json',
+      'Video.tsx',
+      'README.md',
+      'model/MODEL.md',
+      'model/objects.tsx',
+      'model/ModelSheet.tsx',
+    ]) {
       const p = path.join(dst, f);
       if (fs.existsSync(p)) {
         fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('__ID__', id).replaceAll('__TITLE__', title));
@@ -47,10 +56,17 @@ const commands = {
     const ident = id.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase()).replace(/^[0-9]/, (c) => `v${c}`);
     let reg = fs.readFileSync(regPath, 'utf8');
     reg = reg.replace(
-      /\nexport const videos: VideoDef\[\] = \[/,
-      `import ${ident} from './${id}/Video';\n\nexport const videos: VideoDef[] = [`,
+      /\n\/\/ tv\.mjs new/,
+      `import ${ident} from './${id}/Video';\nimport ${ident}Model from './${id}/model/ModelSheet';\n\n// tv.mjs new`,
     );
-    reg = reg.replace(/\];\s*$/, `${reg.includes('= [];') ? '' : ', '}${ident}];\n`).replace('[, ', '[');
+    reg = reg.replace(
+      /export const modelSheets: ModelSheetDef\[\] = \[([^\]]*)\];/,
+      (_, items) => `export const modelSheets: ModelSheetDef[] = [${items.trim() ? `${items}, ` : ''}${ident}Model];`,
+    );
+    reg = reg.replace(
+      /export const videos: VideoDef\[\] = \[([^\]]*)\];/,
+      (_, items) => `export const videos: VideoDef[] = [${items.trim() ? `${items}, ` : ''}${ident}];`,
+    );
     fs.writeFileSync(regPath, reg);
 
     const idxPath = path.join(ROOT, 'videos/README.md');
@@ -100,9 +116,11 @@ const commands = {
 
   async stills() {
     requireVideo(id);
-    const [scaleStr, ...targets] = rest;
+    const clean = rest.includes('--clean');
+    const args = rest.filter((a) => a !== '--clean');
+    const [scaleStr, ...targets] = args;
     if (!scaleStr || targets.length === 0) {
-      throw new Error('Usage: node tools/tv.mjs stills <id> <scale> <cue|frame>...');
+      throw new Error('Usage: node tools/tv.mjs stills <id> <scale> <cue|frame>... [--clean]');
     }
     const m = loadManifest(id);
     const frames = targets.map((t) => ({
@@ -111,8 +129,42 @@ const commands = {
     }));
     const dir = path.join(outDir(id), 'stills');
     const {renderStills} = await import('./stills.mjs');
-    await renderStills(id, +scaleStr, frames, dir);
-    console.log(`Saved ${frames.length} stills to out/${id}/stills/`);
+    await renderStills(id, +scaleStr, frames, dir, {inputProps: {reviewHud: !clean}});
+    console.log(`Saved ${frames.length} stills to out/${id}/stills/${clean ? ' (clean)' : ' (review HUD)'}`);
+  },
+
+  async model() {
+    requireVideo(id);
+    const modelDir = path.join(videoDir(id), 'model');
+    const tests = fs.existsSync(modelDir) ? fs.readdirSync(modelDir).filter((f) => f.endsWith('.test.mjs')) : [];
+    if (tests.length === 0) throw new Error(`videos/${id}/model/ 缺少 *.test.mjs：先建模、写断言，再出图`);
+    run(`node --test ${tests.map((f) => `videos/${id}/model/${f}`).join(' ')}`);
+    if (rest.includes('--test-only')) return;
+    const src = fs.readFileSync(path.join(modelDir, 'ModelSheet.tsx'), 'utf8');
+    const block = src.match(/export const PLATES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '';
+    const plates = [...block.matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+    const dir = path.join(outDir(id), 'model');
+    const {renderStills} = await import('./stills.mjs');
+    await renderStills(`${id}-model`, 1, plates.map((name, frame) => ({frame, name})), dir);
+    console.log(`Saved ${plates.length} model plates to out/${id}/model/`);
+  },
+
+  async review() {
+    requireVideo(id);
+    const dir = outDir(id);
+    fs.mkdirSync(dir, {recursive: true});
+    const scaleArg = rest.find((a) => a.startsWith('--scale='))?.split('=')[1] ?? '1';
+    const crfArg = rest.find((a) => a.startsWith('--crf='))?.split('=')[1] ?? '20';
+    const propsFile = path.join(dir, '.review-props.json');
+    fs.writeFileSync(propsFile, JSON.stringify({reviewHud: true}));
+    try {
+      run(
+        `npx remotion render ${id} out/${id}/${id}.review.mp4 --props="${propsFile}" --crf=${crfArg} --scale=${scaleArg}`,
+      );
+      console.log(`Saved review cut to out/${id}/${id}.review.mp4`);
+    } finally {
+      if (fs.existsSync(propsFile)) fs.unlinkSync(propsFile);
+    }
   },
 
   async render() {
@@ -129,6 +181,11 @@ const commands = {
 
   async make() {
     requireVideo(id);
+    const modelDir = path.join(videoDir(id), 'model');
+    const tests = fs.existsSync(modelDir) ? fs.readdirSync(modelDir).filter((f) => f.endsWith('.test.mjs')) : [];
+    if (tests.length > 0) {
+      run(`node --test ${tests.map((f) => `videos/${id}/model/${f}`).join(' ')}`);
+    }
     generateAllSfx();
     await commands.audio();
     run('npm run typecheck');

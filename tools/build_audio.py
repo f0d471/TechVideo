@@ -12,6 +12,7 @@ Capabilities:
    to exact global frame numbers, and generates phrase-synced `captions` + `.srt`.
 """
 import asyncio
+from difflib import SequenceMatcher
 import hashlib
 import json
 import math
@@ -19,6 +20,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -80,7 +82,7 @@ def srt_time(sec: float) -> str:
 
 
 def split_caption_clauses(text: str) -> list[str]:
-    parts = re.split(r"(?<=[，。；：？！、,;?!])\s*|(?<!\d)\.(?!\d)\s*", text.strip())
+    parts = re.split(r"(?<=[，。；：？！,;?!])\s*|(?<!\d)\.(?!\d)\s*", text.strip())
     clauses = []
     for p in parts:
         if not p:
@@ -89,6 +91,41 @@ def split_caption_clauses(text: str) -> list[str]:
         if clean:
             clauses.append(clean)
     return clauses or [text.strip()]
+
+
+def alignment_key(text: str) -> str:
+    folded = unicodedata.normalize("NFKC", text).casefold().replace("杭", "行")
+    return "".join(char for char in folded if char.isalnum())
+
+
+def timed_chars(words: list[dict]) -> tuple[str, list[int]]:
+    tokens, frames = [], []
+    for word in words:
+        token = alignment_key(word["word"])
+        start = word["startFrame"]
+        span = word["endFrame"] - start
+        tokens.append(token)
+        frames.extend(start + round(span * i / len(token)) for i in range(len(token)))
+    return "".join(tokens), frames
+
+
+def frame_mapper(text: str, words: list[dict], start: int, end: int):
+    expected = alignment_key(text)
+    recognized, timestamps = timed_chars(words)
+    marks = {0: start, len(expected): end}
+    for block in SequenceMatcher(None, expected, recognized, autojunk=False).get_matching_blocks():
+        for i in range(block.size):
+            frame = timestamps[block.b + i]
+            marks[block.a + i] = max(start, min(frame, end))
+    points = sorted(marks.items())
+
+    def frame_at(position: int) -> int:
+        for (left, first), (right, last) in zip(points, points[1:]):
+            if position <= right:
+                return first + round((last - first) * (position - left) / (right - left))
+        return end
+
+    return frame_at
 
 
 def align_segment(model, wav_path: str, text: str, seg_audio_start_frame: int, fps: int, audio_sec: float):
@@ -115,48 +152,38 @@ def align_segment(model, wav_path: str, text: str, seg_audio_start_frame: int, f
                     }
                 )
 
-    # Build smooth clause-level captions mapped proportionally or via aligned words
+    # Use the same recognized speech to place both subtitles and visual cues.
     clauses = split_caption_clauses(text)
-    total_chars = sum(len(c) for c in clauses) or 1
-    total_audio_frames = math.ceil(audio_sec * fps)
+    audio_end = seg_audio_start_frame + math.ceil(audio_sec * fps)
+    caption_frame = frame_mapper("".join(clauses), words_out, seg_audio_start_frame, audio_end)
     captions = []
     cursor = 0
     for idx, clause in enumerate(clauses):
-        span = round(total_audio_frames * (len(clause) / total_chars))
-        end_f = total_audio_frames if idx == len(clauses) - 1 else min(total_audio_frames, cursor + max(1, span))
+        start = seg_audio_start_frame if idx == 0 else captions[-1]["endFrame"]
+        cursor += len(alignment_key(clause))
+        end = audio_end if idx == len(clauses) - 1 else min(audio_end, max(start + 1, caption_frame(cursor)))
         captions.append(
             {
                 "text": clause,
-                "startFrame": seg_audio_start_frame + cursor,
-                "endFrame": seg_audio_start_frame + end_f,
+                "startFrame": start,
+                "endFrame": end,
             }
         )
-        cursor = end_f
 
     return words_out, captions
 
 
 def resolve_cue_frame(anchor: str, words: list[dict], text: str, seg_audio_start_frame: int, total_audio_frames: int) -> int:
-    # 1. Try matching against Whisper word timestamps
-    joined = ""
-    char_to_frame = []
-    for w in words:
-        clean_w = re.sub(r"\s+", "", w["word"])
-        for _ in clean_w:
-            char_to_frame.append(w["startFrame"])
-        joined += clean_w
-
-    clean_anchor = re.sub(r"\s+", "", anchor)
-    pos = joined.find(clean_anchor)
-    if pos >= 0 and pos < len(char_to_frame):
-        return char_to_frame[pos]
-
-    # 2. Fallback to character-ratio position in original text
-    clean_text = re.sub(r"\s+", "", text)
-    pos_txt = clean_text.find(clean_anchor)
-    if pos_txt >= 0 and len(clean_text) > 0:
-        return seg_audio_start_frame + round(total_audio_frames * (pos_txt / len(clean_text)))
-
+    clean_anchor = alignment_key(anchor)
+    if not clean_anchor:
+        return seg_audio_start_frame
+    pos = alignment_key(text).find(clean_anchor)
+    if pos >= 0:
+        return frame_mapper(text, words, seg_audio_start_frame, seg_audio_start_frame + total_audio_frames)(pos)
+    joined, char_to_frame = timed_chars(words)
+    recognized_pos = joined.find(clean_anchor)
+    if recognized_pos >= 0:
+        return char_to_frame[recognized_pos]
     return seg_audio_start_frame
 
 
@@ -268,6 +295,16 @@ def main():
             }
         )
         frame_cursor += total_seg_frames
+
+    active_spoken_ids = {seg["id"] for seg in script.get("segments", []) if seg.get("text")}
+    cache = {k: v for k, v in cache.items() if k in active_spoken_ids}
+    for fname in os.listdir(audio_dir):
+        if fname.endswith(".manual.wav") or fname == "cache.json":
+            continue
+        if fname.endswith(".wav") or fname.endswith(".mp3"):
+            stem = fname.rsplit(".", 1)[0]
+            if stem not in active_spoken_ids:
+                os.remove(os.path.join(audio_dir, fname))
 
     json.dump(cache, open(cache_path, "w", encoding="utf-8"), indent=2)
     manifest = {

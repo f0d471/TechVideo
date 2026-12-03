@@ -1,0 +1,42 @@
+[
+  {
+    "id": "nv-cuda-fig1",
+    "file": "nvidia-cuda-guide-fig1-cpu-vs-gpu.png",
+    "figLabel": "Fig. 01",
+    "title": "CPU 与 GPU 晶体管面积分配示意图",
+    "citation": "NVIDIA CUDA C++ Programming Guide (Ch. 1, Introduction)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-programming-guide/_images/gpu-devotes-more-transistors-to-data-processing.png"
+  },
+  {
+    "id": "nv-h100-full",
+    "file": "nvidia-h100-full-gpu-144sm.png",
+    "figLabel": "Fig. 02",
+    "title": "NVIDIA H100 全芯片架构图（8 GPC · 144 SM）",
+    "citation": "NVIDIA Hopper Architecture In-Depth (Technical Blog, 2022)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Whitepaper",
+    "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2022/03/Full-H100-GPU-with-144-SMs.png"
+  },
+  {
+    "id": "nv-h100-sm",
+    "file": "nvidia-h100-sm-architecture.png",
+    "figLabel": "Fig. 03",
+    "title": "H100 单个 SM 结构：调度器与片上寄存器堆",
+    "citation": "NVIDIA Hopper Architecture In-Depth (SM Block Diagram, 2022)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Whitepaper",
+    "url": "https://developer-blogs.nvidia.com/wp-content/uploads/2022/03/H100-Streaming-Multiprocessor-SM.png"
+  },
+  {
+    "id": "nv-cuda-hetero",
+    "file": "nvidia-cuda-guide-fig2-heterogeneous.png",
+    "figLabel": "Fig. 04",
+    "title": "异构执行流：主机串行与设备并行交替",
+    "citation": "NVIDIA CUDA C++ Programming Guide (Heterogeneous Programming)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-programming-guide/_images/heterogeneous-programming.png"
+  }
+]

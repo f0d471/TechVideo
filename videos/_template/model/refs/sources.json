@@ -1,0 +1,13 @@
+[
+  {
+    "id": "example-primary-fig",
+    "file": "example.png",
+    "figLabel": "Fig. 1",
+    "title": "一手权威结构原图示例",
+    "citation": "Author / Vendor / Patent Reference",
+    "author": "Author Name (CC-BY / CC-BY-SA 必填)",
+    "license": "public-domain",
+    "licenseDetail": "Public Domain · USPTO",
+    "url": "https://example.org/primary-source"
+  }
+]

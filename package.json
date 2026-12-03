@@ -10,6 +10,7 @@
   },
   "scripts": {
     "studio": "remotion studio",
+    "test": "node -e \"const fs=require('fs'),cp=require('child_process');const core=fs.readdirSync('src/core').filter(f=>f.endsWith('.test.mjs')).map(f=>'src/core/'+f);const models=fs.readdirSync('videos').filter(d=>!d.startsWith('_')&&fs.existsSync('videos/'+d+'/model')).flatMap(d=>fs.readdirSync('videos/'+d+'/model').filter(f=>f.endsWith('.test.mjs')).map(f=>'videos/'+d+'/model/'+f));cp.execSync('node --test '+[...core,...models].join(' '),{stdio:'inherit'})\"",
     "tv": "node tools/tv.mjs",
     "typecheck": "tsc --noEmit"
   },

@@ -1,262 +1,241 @@
 import React from 'react';
 import {CeramicCard, HeroHeading, StageBeat} from '../../../src/core/motion';
-import {useTheme} from '../../../src/core/theme';
 import {useTimeline} from '../../../src/core/timeline';
+import {
+  AddressBitHeader,
+  AddressBitRow,
+  LogicalTileView,
+  MONO,
+  OBJ_COLORS as C,
+  SvgDefs,
+  SvgText as T,
+  WarpLaneStrip,
+} from '../model/objects';
+import {WARP, arbitrate, place, warpRequest} from '../model/sim';
+
+const acrossReq = warpRequest('rowMajor', 'row', 2);
+const downReq = warpRequest('rowMajor', 'col', 2);
+const acrossPasses = arbitrate(acrossReq).length;
+const downPasses = arbitrate(downReq).length;
 
 export const Act1Paradox: React.FC = () => {
-  const theme = useTheme();
-  const {f, at, springAt, progress} = useTimeline();
+  const {fps, progress} = useTimeline();
 
-  const swapFocus = progress(900, 22);
-  const colCrash = springAt('col_crash', -6, 'smooth');
-  const colStep = colCrash > 0.4 ? Math.floor(((f - at('col_crash')) / 9) % 8) : 0;
+  // Beat 1: 对象 ② Tile + 同读 128 B 的性能反差
+  const rowSweep = progress('row_read', fps * 0.65);
+  const colSweep = progress('col_read', fps * 0.65);
+  const whyPulse = progress('why_diff', fps * 0.5);
+
+  // Beat 2A: 对象 ① Warp 32 条 lane 发出的字节地址
+  const bytesShow = progress('warp_bytes', fps * 0.6);
+
+  // Beat 2B: 对象 ③ 硬件地址三段切片（US 8,108,625 B1 FIG. 4）
+  const row1Show = progress('three_fields', fps * 0.5, fps * 0.25);
+  const row2Show = progress('row_col_bits', fps * 0.55);
 
   return (
     <>
-      {/* Beat 1A: Single Hero — Two Nearly-Identical Lines of Code Stacked Vertically for Instant Comparison */}
-      <StageBeat from="act1_start" to="row_fast">
+      {/* ── Beat 1：对象 ② Tile 与 1 拍 vs 32 拍悬殊对比 ── */}
+      <StageBeat from="seg1_question" to="seg2_address">
         <HeroHeading
-          kicker="THE PARADOX"
-          title="几乎一模一样的两行共享内存读取"
-          subtitle="同一块片上 SRAM · 完全相同的数据量，仅对调横纵坐标"
-          marginBottom={44}
+          kicker="共享内存访存反差 · Warp × 32×32 矩阵"
+          title="同一张 32×32 矩阵，同样读取 128 字节"
+          subtitle="只把下标从 tile[2][lane] 换成 tile[lane][2]，吞吐量相差 32 倍"
+          marginBottom={28}
         />
-
-        <CeramicCard
-          style={{
-            width: 1080,
-            padding: '44px 58px',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 28,
-          }}
-        >
-          {/* Row Access Expression */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '22px 30px',
-              borderRadius: 20,
-              backgroundColor: swapFocus > 0.1 ? theme.accentPrimarySoft : '#F8FAFC',
-              border: `1.5px solid ${swapFocus > 0.1 ? 'rgba(0, 102, 255, 0.25)' : 'rgba(15, 23, 42, 0.06)'}`,
-            }}
-          >
-            <div style={{fontFamily: theme.fonts.mono, fontSize: 36, fontWeight: 600, color: theme.ink}}>
-              <span style={{color: theme.inkMuted, fontWeight: 500}}>float a = </span>
-              tile[
-              <span style={{color: theme.inkSecondary}}>ty</span>
-              ][
-              <span
-                style={{
-                  color: theme.accentPrimary,
-                  fontWeight: 700,
-                  padding: '2px 10px',
-                  borderRadius: 10,
-                  backgroundColor: swapFocus > 0.1 ? 'rgba(0, 102, 255, 0.12)' : 'transparent',
-                }}
-              >
-                tx
-              </span>
-              ];
-            </div>
-            <div style={{fontSize: 21, fontWeight: 600, color: theme.accentPrimary}}>按行连续读取</div>
-          </div>
-
-          {/* Column Access Expression */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              padding: '22px 30px',
-              borderRadius: 20,
-              backgroundColor: swapFocus > 0.1 ? theme.accentWarnSoft : '#F8FAFC',
-              border: `1.5px solid ${swapFocus > 0.1 ? 'rgba(225, 29, 72, 0.28)' : 'rgba(15, 23, 42, 0.06)'}`,
-            }}
-          >
-            <div style={{fontFamily: theme.fonts.mono, fontSize: 36, fontWeight: 600, color: theme.ink}}>
-              <span style={{color: theme.inkMuted, fontWeight: 500}}>float b = </span>
-              tile[
-              <span
-                style={{
-                  color: swapFocus > 0.1 ? theme.accentWarn : theme.ink,
-                  fontWeight: 700,
-                  padding: '2px 10px',
-                  borderRadius: 10,
-                  backgroundColor: swapFocus > 0.1 ? 'rgba(225, 29, 72, 0.12)' : 'transparent',
-                }}
-              >
-                tx
-              </span>
-              ][
-              <span style={{color: theme.inkSecondary}}>ty</span>
-              ];
-            </div>
-            <div style={{fontSize: 21, fontWeight: 600, color: swapFocus > 0.1 ? theme.accentWarn : theme.inkSecondary}}>
-              {swapFocus > 0.1 ? '横纵坐标对调' : '按列转置读取'}
-            </div>
-          </div>
-        </CeramicCard>
-      </StageBeat>
-
-      {/* Beat 1B: Stark Editorial Split on Pure White — 1 Cycle vs 32 Cycles */}
-      <StageBeat from="row_fast" to="zoom_banks">
         <div
           style={{
-            width: 1380,
-            display: 'grid',
-            gridTemplateColumns: '1fr 1px 1fr',
+            display: 'flex',
             alignItems: 'center',
+            gap: 56,
           }}
         >
-          {/* Left: 1-Cycle Row Parallel */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              paddingRight: 64,
-            }}
-          >
-            <div
+          <CeramicCard style={{padding: '28px 34px'}}>
+            <svg width={760} height={690} viewBox="0 0 760 690">
+              <LogicalTileView
+                x={68}
+                y={58}
+                pitch={19.5}
+                hlRow={rowSweep > 0.02 ? 2 : undefined}
+                hlRowProgress={rowSweep}
+                hlCol={colSweep > 0.02 ? 2 : undefined}
+                hlColProgress={colSweep}
+                dimNonFocus={colSweep * 0.45}
+              />
+            </svg>
+          </CeramicCard>
+
+          <div style={{display: 'flex', flexDirection: 'column', gap: 26, width: 640}}>
+            <CeramicCard
               style={{
-                padding: '8px 22px',
-                borderRadius: 999,
-                backgroundColor: theme.accentPrimarySoft,
-                color: theme.accentPrimary,
-                fontFamily: theme.fonts.mono,
-                fontSize: 24,
-                fontWeight: 700,
+                padding: '30px 36px',
+                borderColor: rowSweep > 0.1 ? 'rgba(0, 102, 255, 0.28)' : undefined,
+                opacity: 0.35 + 0.65 * Math.max(0.4, rowSweep),
               }}
             >
-              tile[ty][tx]
-            </div>
+              <div style={{fontFamily: MONO, fontSize: 18, color: C.cobalt, fontWeight: 700}}>
+                横着读第 2 行 · tile[2][lane]
+              </div>
+              <div style={{display: 'flex', alignItems: 'baseline', gap: 18, marginTop: 12}}>
+                <span style={{fontSize: 64, fontWeight: 700, color: C.cobalt, letterSpacing: '-0.03em'}}>
+                  {acrossPasses} 拍
+                </span>
+                <span style={{fontSize: 24, fontWeight: 600, color: C.ink}}>
+                  32 笔请求全部并行完成
+                </span>
+              </div>
+              <div style={{marginTop: 8, fontSize: 19, color: C.ink2}}>
+                传输数据量：32 × 4 B = 128 B · 有效带宽 100%
+              </div>
+            </CeramicCard>
 
-            {/* Clean Open-Air 8x8 Tile Array */}
-            <div
+            <CeramicCard
               style={{
-                marginTop: 34,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(8, 38px)',
-                gap: 8,
+                padding: '30px 36px',
+                borderColor: colSweep > 0.1 ? 'rgba(225, 29, 72, 0.32)' : undefined,
+                opacity: 0.22 + 0.78 * colSweep,
               }}
             >
-              {Array.from({length: 64}, (_, idx) => {
-                const r = Math.floor(idx / 8);
-                const lit = r === 2;
-                return (
-                  <div
-                    key={idx}
-                    style={{
-                      width: 38,
-                      height: 28,
-                      borderRadius: 7,
-                      backgroundColor: lit ? theme.accentPrimary : '#E2E8F0',
-                      boxShadow: lit ? '0 6px 18px rgba(0, 102, 255, 0.28)' : 'none',
-                    }}
-                  />
-                );
-              })}
-            </div>
-
-            <div
-              style={{
-                marginTop: 38,
-                fontFamily: theme.fonts.display,
-                fontSize: 112,
-                fontWeight: 700,
-                letterSpacing: '-0.045em',
-                lineHeight: 1,
-                color: theme.ink,
-              }}
-            >
-              1 <span style={{fontSize: 40, fontWeight: 600, color: theme.inkSecondary}}>周期</span>
-            </div>
-            <div style={{marginTop: 14, fontSize: 24, fontWeight: 600, color: theme.accentPrimary}}>
-              100% 满带宽并行
-            </div>
-          </div>
-
-          {/* Delicate Daylight Hairline */}
-          <div style={{height: 500, backgroundColor: 'rgba(15, 23, 42, 0.09)'}} />
-
-          {/* Right: 32-Cycle Column Bottleneck (Softly dimmed until `col_crash` pulls focus!) */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              paddingLeft: 64,
-              opacity: 0.2 + 0.8 * colCrash,
-              transform: `scale(${0.96 + 0.04 * colCrash})`,
-            }}
-          >
-            <div
-              style={{
-                padding: '8px 22px',
-                borderRadius: 999,
-                backgroundColor: theme.accentWarnSoft,
-                color: theme.accentWarn,
-                fontFamily: theme.fonts.mono,
-                fontSize: 24,
-                fontWeight: 700,
-              }}
-            >
-              tile[tx][ty]
-            </div>
+              <div style={{fontFamily: MONO, fontSize: 18, color: C.red, fontWeight: 700}}>
+                竖着读第 2 列 · tile[lane][2]
+              </div>
+              <div style={{display: 'flex', alignItems: 'baseline', gap: 18, marginTop: 12}}>
+                <span style={{fontSize: 64, fontWeight: 700, color: C.red, letterSpacing: '-0.03em'}}>
+                  {downPasses} 拍
+                </span>
+                <span style={{fontSize: 24, fontWeight: 600, color: C.ink}}>
+                  被迫排队串行服务
+                </span>
+              </div>
+              <div style={{marginTop: 8, fontSize: 19, color: C.ink2}}>
+                同样读取 128 B · 有效带宽跌至 3.1%
+              </div>
+            </CeramicCard>
 
             <div
               style={{
-                marginTop: 34,
-                display: 'grid',
-                gridTemplateColumns: 'repeat(8, 38px)',
-                gap: 8,
+                padding: '16px 24px',
+                borderRadius: 16,
+                background: C.cobaltSoft,
+                color: C.cobalt,
+                fontSize: 21,
+                fontWeight: 600,
+                textAlign: 'center',
+                opacity: whyPulse,
               }}
             >
-              {Array.from({length: 64}, (_, idx) => {
-                const r = Math.floor(idx / 8);
-                const c = idx % 8;
-                const activeCell = c === 0 && r === colStep;
-                const queuedCol = c === 0 && r !== colStep;
-                return (
-                  <div
-                    key={idx}
-                    style={{
-                      width: 38,
-                      height: 28,
-                      borderRadius: 7,
-                      backgroundColor: activeCell
-                        ? theme.accentWarn
-                        : queuedCol
-                          ? 'rgba(225, 29, 72, 0.24)'
-                          : '#E2E8F0',
-                      boxShadow: activeCell ? '0 6px 18px rgba(225, 29, 72, 0.3)' : 'none',
-                    }}
-                  />
-                );
-              })}
-            </div>
-
-            <div
-              style={{
-                marginTop: 38,
-                fontFamily: theme.fonts.display,
-                fontSize: 112,
-                fontWeight: 700,
-                letterSpacing: '-0.045em',
-                lineHeight: 1,
-                color: theme.accentWarn,
-              }}
-            >
-              32 <span style={{fontSize: 40, fontWeight: 600, color: theme.accentWarn}}>周期</span>
-            </div>
-            <div style={{marginTop: 14, fontSize: 24, fontWeight: 600, color: theme.accentWarn}}>
-              有效带宽仅剩 3.1%
+              答案不在代码表面，而在字节地址如何切进硬件 →
             </div>
           </div>
         </div>
+      </StageBeat>
+
+      {/* ── Beat 2A：对象 ① Warp 交给共享内存的 32 个字节地址 ── */}
+      <StageBeat from="seg2_address" to="three_fields">
+        <HeroHeading
+          kicker="Warp 访存请求 · 32 条线程的字节偏移"
+          title="Warp 交给共享内存硬件的，只是 32 个字节偏移"
+          subtitle="连续 4 字节字依次进入 Bank 0…31；每隔 128 字节又回到同一个 Bank"
+          marginBottom={26}
+        />
+        <CeramicCard style={{padding: '28px 36px'}}>
+          <svg width={1740} height={590} viewBox="0 0 1740 590">
+            <WarpLaneStrip x={58} y={32} pitch={51} showLanes />
+
+            <T x={58} y={168} s={24} w={700} c={C.cobalt}>
+              横着读第 2 行
+            </T>
+            <T x={246} y={168} s={19} m c={C.ink2}>
+              lane i → 256 + 4·i（步长 4 B）
+            </T>
+            <WarpLaneStrip
+              x={58}
+              y={184}
+              pitch={51}
+              showLanes={false}
+              requests={acrossReq}
+              byteOpacity={0.35 + 0.65 * bytesShow}
+              bankOpacity={bytesShow}
+              tone="cobalt"
+            />
+
+            <T x={58} y={394} s={24} w={700} c={C.red}>
+              竖着读第 2 列
+            </T>
+            <T x={246} y={394} s={19} m c={C.ink2}>
+              lane i → 8 + 128·i（步长 128 B = 32 个字）
+            </T>
+            <WarpLaneStrip
+              x={58}
+              y={410}
+              pitch={51}
+              showLanes={false}
+              requests={downReq}
+              byteOpacity={0.35 + 0.65 * bytesShow}
+              bankOpacity={bytesShow}
+              tone="red"
+            />
+          </svg>
+        </CeramicCard>
+      </StageBeat>
+
+      {/* ── Beat 2B：对象 ③ 12 位地址硬件切片（US 8,108,625 B1 FIG. 4） ── */}
+      <StageBeat from="three_fields" to="seg3_banks">
+        <HeroHeading
+          kicker="硬件地址切分 · NVIDIA 专利 US 8,108,625 B1 FIG. 4"
+          title="硬件把每个字节地址直接切成三段信号线"
+          subtitle="行主序 [32][32] 下：高位字线号 = 逻辑行 r，中间五位 Bank 号 = 逻辑列 c"
+          marginBottom={26}
+        />
+        <CeramicCard style={{padding: '32px 44px'}}>
+          <svg width={1680} height={580} viewBox="0 0 1680 580">
+            <SvgDefs />
+            <AddressBitHeader x={320} y={42} bw={74} />
+
+            {[0, 1, 2].map((r, idx) => {
+              const p = place('rowMajor', r, 2);
+              const op = idx === 0 ? 1 : idx === 1 ? 0.25 + 0.75 * row1Show : 0.2 + 0.8 * row2Show;
+              return (
+                <AddressBitRow
+                  key={r}
+                  x={320}
+                  y={128 + idx * 116}
+                  bw={74}
+                  byte={p.byte}
+                  label={`tile[${r}][2] = ${String(p.byte).padStart(3, ' ')} B`}
+                  note={`→ 字线 ${p.wordline}，Bank ${p.bank}`}
+                  opacity={op}
+                />
+              );
+            })}
+
+            {/* 底部结论高亮条 */}
+            <g opacity={0.2 + 0.8 * row2Show}>
+              <rect
+                x={320}
+                y={484}
+                width={5 * 74 - 6}
+                height={54}
+                rx={12}
+                fill={C.cobaltSoft}
+              />
+              <T x={320 + 2.5 * 74} y={518} s={20} w={700} a="middle" c={C.cobalt}>
+                字线位 [11:7] = 行号 r（0, 1, 2…）
+              </T>
+              <rect
+                x={320 + 5 * 74 + 4}
+                y={484}
+                width={5 * 74 - 8}
+                height={54}
+                rx={12}
+                fill={C.redSoft}
+              />
+              <T x={320 + 7.5 * 74} y={518} s={20} w={700} a="middle" c={C.red}>
+                Bank 位 [6:2] 恒为 00010 = Bank 2！
+              </T>
+            </g>
+          </svg>
+        </CeramicCard>
       </StageBeat>
     </>
   );

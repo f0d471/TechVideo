@@ -3,17 +3,17 @@
   "title": "__TITLE__",
   "fps": 60,
   "voice": "zh-CN-YunyangNeural",
-  "rate": "+4%",
+  "rate": "+5%",
   "segments": [
     {
       "id": "intro",
-      "title": "Hook",
+      "title": "对象引入",
       "pauseBeforeSec": 0.2,
       "pauseAfterSec": 0.4,
-      "text": "这里是第一段连贯旁白，由整段合成或真人录音经过词级对齐驱动镜头与画面。",
+      "text": "这里是第一段连贯旁白，围绕已建模的核心对象展开，并由词级对齐精确驱动状态演化。",
       "cues": {
-        "hook": "连贯旁白",
-        "camera_push": "词级对齐"
+        "hook": "核心对象",
+        "state_step": "状态演化"
       }
     }
   ]

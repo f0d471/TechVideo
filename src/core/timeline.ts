@@ -1,5 +1,8 @@
 import {createContext, useContext} from 'react';
 import {Easing, SpringConfig, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import type {BeatEntry} from './review';
+
+export type {BeatEntry};
 
 export type WordTiming = {
   word: string;
@@ -36,6 +39,7 @@ export type VideoManifest = {
 };
 
 export const ManifestCtx = createContext<VideoManifest | null>(null);
+export const BeatCollectorCtx = createContext<((entry: BeatEntry) => void) | null>(null);
 
 export const SPRING_PRESETS: Record<'snappy' | 'smooth' | 'heavy' | 'gentle', Partial<SpringConfig>> = {
   snappy: {mass: 0.7, stiffness: 220, damping: 22},

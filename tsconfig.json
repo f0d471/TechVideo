@@ -17,6 +17,7 @@
     "tools"
   ],
   "exclude": [
-    "videos/_template"
+    "videos/_template",
+    "videos/**/model/*.test.mjs"
   ]
 }

@@ -11,8 +11,8 @@ need ffmpeg ffmpeg
 if ! PYTHONPATH=~/pylibs/tts python3 -c "import edge_tts" 2>/dev/null; then
   pip3 install -q -i "$MIRROR" --target ~/pylibs/tts "edge-tts==7.2.8"
 fi
-if ! PYTHONPATH=~/pylibs/asr python3 -c "import faster_whisper" 2>/dev/null; then
-  pip3 install -q --resume-retries 5 -i "$MIRROR" --target ~/pylibs/asr "faster-whisper==1.2.1"
+if ! PYTHONPATH=~/pylibs/asr python3 -c 'import av, faster_whisper; assert "metadata_errors" in av.open.__doc__' 2>/dev/null; then
+  pip3 install -q --resume-retries 5 -i "$MIRROR" --target ~/pylibs/asr --upgrade "faster-whisper==1.2.1" "av==16.1.0"
 fi
 
 M=models/faster-whisper-small

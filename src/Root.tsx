@@ -1,7 +1,7 @@
 import React from 'react';
 import {AbsoluteFill, Composition} from 'remotion';
 import {H, W} from './core/theme';
-import {videos} from '../videos/registry';
+import {modelSheets, videos} from '../videos/registry';
 
 const EmptyWorkstationStandby: React.FC = () => (
   <AbsoluteFill
@@ -47,10 +47,22 @@ export const Root: React.FC = () => {
           key={v.id}
           id={v.id}
           component={v.Component}
+          defaultProps={{reviewHud: false}}
           durationInFrames={v.manifest.totalFrames}
           fps={v.manifest.fps}
           width={v.manifest.width ?? W}
           height={v.manifest.height ?? H}
+        />
+      ))}
+      {modelSheets.map((m) => (
+        <Composition
+          key={m.id}
+          id={m.id}
+          component={m.Component}
+          durationInFrames={Math.max(1, m.plates.length)}
+          fps={1}
+          width={W}
+          height={H}
         />
       ))}
     </>
