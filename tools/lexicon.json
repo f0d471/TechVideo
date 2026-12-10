@@ -1,20 +1,56 @@
 {
   "replace": [
     {
+      "pattern": "：",
+      "to": "，"
+    },
+    {
       "pattern": "([0-9]+\\s*)行",
       "to": "\\1杭"
     },
     {
-      "pattern": "(所有|同一)行",
+      "pattern": "(所有|同一|相邻|上下)行",
       "to": "\\1杭"
     },
     {
-      "pattern": "([一二三四五六七八九十百零两这那上本每几多单双按同跨整])行",
+      "pattern": "([一二三四五六七八九十百零两这那上本每几多单双按同跨整逐首末隔])行",
       "to": "\\1杭"
     },
     {
-      "pattern": "行(和列|与列|号|跨度|内部|内|主序|读取|写入|访存|译码|起点|对齐|容量)",
+      "pattern": "行(和列|与列|号|跨度|内部|内|主序|读取|写入|访存|译码|起点|对齐|容量|缓冲|地址|偏置|向量|指针)",
       "to": "杭\\1"
+    },
+    {
+      "pattern": "着色",
+      "to": "卓色"
+    },
+    {
+      "pattern": "重(排|发|新|算|试|写|读|用|组|建|构|映射|定|叠|复)",
+      "to": "虫\\1"
+    },
+    {
+      "pattern": "\\bGeForce\\s*256\\b",
+      "to": "GeForce 二五六"
+    },
+    {
+      "pattern": "\\bGeForce\\s*8800\\b",
+      "to": "G Force 八八零零"
+    },
+    {
+      "pattern": "\\bAda\\s*架构",
+      "to": "艾达架构"
+    },
+    {
+      "pattern": "\\bAD102\\b",
+      "to": "A-D 一零二"
+    },
+    {
+      "pattern": "\\bFermi\\s*架构",
+      "to": "费米架构"
+    },
+    {
+      "pattern": "\\bXOR\\b",
+      "to": "X-O-R"
     },
     {
       "pattern": "\\btx\\b",
@@ -23,6 +59,110 @@
     {
       "pattern": "\\bty\\b",
       "to": "T-Y"
+    },
+    {
+      "pattern": "\\bcudaMallocHost\\b",
+      "to": "CUDA malloc host"
+    },
+    {
+      "pattern": "\\bcudaMalloc\\b",
+      "to": "CUDA malloc"
+    },
+    {
+      "pattern": "\\bcudaMemcpy\\b",
+      "to": "CUDA memcopy"
+    },
+    {
+      "pattern": "\\bcudaFree\\b",
+      "to": "CUDA free"
+    },
+    {
+      "pattern": "\\bPCIe\\b",
+      "to": "P-C-I-E"
+    },
+    {
+      "pattern": "\\bGigaThread\\b",
+      "to": "Giga Thread"
+    },
+    {
+      "pattern": "\\bnvcc\\b",
+      "to": "N-V-C-C"
+    },
+    {
+      "pattern": "\\bMMIO\\b",
+      "to": "M-M-I-O"
+    },
+    {
+      "pattern": "\\bPTX\\b",
+      "to": "P-T-X"
+    },
+    {
+      "pattern": "\\bSASS\\b",
+      "to": "S-A-S-S"
+    },
+    {
+      "pattern": "\\bISA\\b",
+      "to": "I-S-A"
+    },
+    {
+      "pattern": "\\bBAR0\\b",
+      "to": "B-A-R 零"
+    },
+    {
+      "pattern": "\\bBAR\\b",
+      "to": "B-A-R"
+    },
+    {
+      "pattern": "\\bMMU\\b",
+      "to": "M-M-U"
+    },
+    {
+      "pattern": "\\bPIO\\b",
+      "to": "P-I-O"
+    },
+    {
+      "pattern": "\\bcudaDeviceSynchronize\\b",
+      "to": "CUDA device synchronize"
+    },
+    {
+      "pattern": "\\bcudaGetLastError\\b",
+      "to": "CUDA get last error"
+    },
+    {
+      "pattern": "\\bcudaError_t\\b",
+      "to": "CUDA error T"
+    },
+    {
+      "pattern": "\\bcudaSuccess\\b",
+      "to": "CUDA success"
+    },
+    {
+      "pattern": "\\bcuobjdump\\b",
+      "to": "C-U O-B-J dump"
+    },
+    {
+      "pattern": "\\b(?:cuBLAS|cublas)\\b",
+      "to": "C-U-BLAS"
+    },
+    {
+      "pattern": "\\bPyTorch\\b",
+      "to": "Pie Torch"
+    },
+    {
+      "pattern": "\\bNsight\\b",
+      "to": "N-sight"
+    },
+    {
+      "pattern": "\\bcubin\\b",
+      "to": "C-U-bin"
+    },
+    {
+      "pattern": "\\bfatbin\\b",
+      "to": "fat bin"
+    },
+    {
+      "pattern": "(?<![A-Za-z0-9_])g\\+\\+(?![A-Za-z0-9_+])",
+      "to": "G 加加"
     }
   ]
 }

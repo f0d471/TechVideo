@@ -1,0 +1,91 @@
+{
+  "id": "gpu-ep01-what-is-gpu",
+  "normVersion": "v2",
+  "warningCount": 0,
+  "segments": [
+    {
+      "id": "seg1_workloads",
+      "durationSec": 45.19,
+      "expectedChars": 225,
+      "recognizedChars": 226,
+      "coverage": 0.9333,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "计算机里的日常复赛可以分为两类结构绞异的计算任务。第一类是串行依赖任务。看这段C与原代码在单核CPU上的执行过程,第一行从内存读入数值写进计存器A。第二行读取A计算B,必须等上一行写回计存器后才能启动。第三行执行BIF条件判断,由算数逻辑单元ALU比较大小,再通过分支选择器改写程序基础器PC的下一条地址。整段代码步步相扣,只能逐行推进。第二类是大规模数据并行任务。例如,白一张黑白笑相照片,按向素逐个替换为彩色照片。每个像素按自己的编号,直接查表,写入目标颜色。像素之间,没有任何数据依赖。",
+      "warnings": []
+    },
+    {
+      "id": "seg2_cpu_die",
+      "durationSec": 36.771,
+      "expectedChars": 170,
+      "recognizedChars": 170,
+      "coverage": 0.9529,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "对照英伟达,CUDA编程指南的官方架构圆图,先看左侧四核CPU。执行算数运算的四个绿色核心,占片上面积的35%.每个核心右侧,紧贴着大块黄色控制逻辑。内置分支预测器与乱续执行电路,提前预测跳转方向,并重排指令对列。核心下方铺设了一级、二级和大容量三级缓存,占片上面积的近一半。就尽存放常用数据以减少访问主存的次数。整块归片以低延迟为目标,集中经体管缩短单条指定链的执行时间。",
+      "warnings": []
+    },
+    {
+      "id": "seg3_gpu_die",
+      "durationSec": 21.954,
+      "expectedChars": 104,
+      "recognizedChars": 104,
+      "coverage": 0.9808,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "再把视线移到原图右侧的GPU。控制逻辑和一级缓冲被压缩成最左侧极窄的一列,省去三级缓存,下方只保留紧凑的共下二级缓存。其余81%的片上面积,全部排布成绿色算数、逻辑单元阵列,每行多条通道,共用左侧一套精简控制逻辑,以高吞吐为目标。",
+      "warnings": []
+    },
+    {
+      "id": "seg4_software",
+      "durationSec": 32.224,
+      "expectedChars": 161,
+      "recognizedChars": 161,
+      "coverage": 0.9627,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "硬件结构的差异直接决定了软件代码的写法。在CPU上处理这幅256像素照片的色彩替换,代码用一个FOR循环从0号下标便利到255号,由4个大合分批按顺序写完。在GPU上,代码写成核函数kernel,函数体内直接定义单个像素的查表替换规则,每条线程用内置边号定位自己的像素下标。启动核函数时,主机一次派发256条线程,硬设到片上的并行通道同时执行",
+      "warnings": []
+    },
+    {
+      "id": "seg5_iso_area_analysis",
+      "durationSec": 51.673,
+      "expectedChars": 242,
+      "recognizedChars": 241,
+      "coverage": 0.9628,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "体系结构领域采用希尔与马蒂在2008年提出的等面积分析模型与波拉克定律,在图表左侧统一量化两种芯片,总归片面积固定为64个基础和单位,单核面积取字母,R,核性能按平方根增长,因此并行总吞吐曲线随R,增大快速下降,翻线程速度则随R,增大平缓上升。对照右侧解析表,当运行五步串行依赖的C程序时,并发度锁定为1,4颗大盒,共需5拍,64颗基础盒,共需20拍,CPU速度快4倍。当运行256像素独立色彩替换时,CPU分64匹,共需64拍,GPU只需4匹16拍即可完工。理论并行吞吐,使CPU的4倍。真实芯片共享控制逻辑后,实际加速比还会更高。",
+      "warnings": []
+    },
+    {
+      "id": "seg7_latency_hiding",
+      "durationSec": 56.304,
+      "expectedChars": 267,
+      "recognizedChars": 274,
+      "coverage": 0.9326,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "省区大容量三级缓存之后,每次防卫显存都需要等待多个十中周期。假设读取一次显存等待四拍,ALU算一拍。当流水县里只有一组县城运行时,每执行一拍就要停顿四拍等待数据返回。十五拍内ALU工作三拍,利用率为百分之二十。GPU采用片上多线程切换来隐藏这部分延迟。对照H100流市多处理器结构图,每个分区紧贴着调度器配备了大容量片上计存器堆,同时常驻五组线程的计存器状态。当零号线程组发起显存读取,进入等待时,调夺器无需读写内存保存线场,下一排直接切换到就绪的1号、2号、3号、4号线程组。第五派零号组数据返回,立即接回执行。五组线程轮流填补仿存空隙,15派内ALU全程连续满载,利用率达到100%。",
+      "warnings": []
+    },
+    {
+      "id": "seg8_hetero_outro",
+      "durationSec": 31.375,
+      "expectedChars": 153,
+      "recognizedChars": 153,
+      "coverage": 0.8758,
+      "headMatched": true,
+      "tailMatched": true,
+      "tailUnmatchedChars": 0,
+      "recognizedText": "在现代计算机系统中,CPU与GPU构成协同工作的依购计算架构。CPU作为主机端,运行操作系统,处理复杂分支逻辑,并负责全局任务调度。GPU作为设备端,通过高速互联总线接收批量数据,执行图形渲染,举证惩罚等大规模病情和寒树。下一集,我们书里GPU从早期固定管线显卡,到现代通用病情处理器的眼睛脉络,建立貫穿全系列的GPU全新片結構地圖",
+      "warnings": []
+    }
+  ]
+}
