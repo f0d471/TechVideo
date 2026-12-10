@@ -5,6 +5,7 @@ models/
 .agents/
 .claude/
 tools/env.local.json
+tools/__pycache__/
 videos/_shared/sfx/*.wav
 videos/*/audio/*.wav
 videos/*/audio/*.mp3

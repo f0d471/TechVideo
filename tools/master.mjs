@@ -3,15 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
-import {ROOT, buildDir, loadManifest, outDir, sh} from './common.mjs';
-
-const findBin = (name) => {
-  if (process.platform === 'win32') {
-    const bundled = path.join(ROOT, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', `${name}.exe`);
-    if (fs.existsSync(bundled)) return bundled;
-  }
-  return name;
-};
+import {buildDir, findBin, loadManifest, outDir, sh} from './common.mjs';
 
 export const masterEpisode = (id) => {
   const ffmpeg = findBin('ffmpeg');

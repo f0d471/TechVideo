@@ -27,6 +27,14 @@ export const videoDir = (id) => path.join(ROOT, 'videos', id);
 export const buildDir = (id) => path.join(videoDir(id), 'build');
 export const outDir = (id) => path.join(ROOT, 'out', id);
 
+export const findBin = (name) => {
+  if (process.platform === 'win32') {
+    const bundled = path.join(ROOT, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', `${name}.exe`);
+    if (fs.existsSync(bundled)) return bundled;
+  }
+  return name;
+};
+
 export const readJson = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 export const loadScript = (id) => readJson(path.join(videoDir(id), 'script.json'));
 export const loadManifest = (id) => readJson(path.join(buildDir(id), 'manifest.json'));

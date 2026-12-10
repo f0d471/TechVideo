@@ -9,6 +9,6 @@ if (env.chrome) {
 }
 
 Config.setVideoImageFormat('jpeg');
-Config.setJpegQuality(96);
+Config.setJpegQuality(90);
 Config.setChromiumOpenGlRenderer('angle');
-Config.setConcurrency(8);
+Config.setConcurrency(10);

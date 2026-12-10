@@ -12,14 +12,16 @@ const HELP = `TechVideo Workstation CLI — node tools/tv.mjs <command> [episode
 
   new     <id> <title>               Scaffold a new episode from videos/_template and register it
   sfx                                Generate procedural studio micro-SFX WAVs in videos/_shared/sfx/
-  audio   <id>                       Synthesize/ingest paragraph audio + run Whisper word-level cue alignment
+  audio   <id>                       Synthesize/ingest paragraph audio, align cues, and emit build/audio_qa.json
   blender <id> <shot.py> [frames]    Render a procedural 3D shot via headless Blender into videos/<id>/renders/
-  stills  <id> <scale> <cue|frame>.. Render inspection PNG frames to out/<id>/stills/ (adds review HUD; pass --clean to hide)
+  stills  <id> <scale> <cue|frame>.. [--clean] [--purge]  Render inspection PNG frames to out/<id>/stills/
   model   <id> [--test-only]         Run model/*.test.mjs, then render object model plates to out/<id>/model/
-  review  <id> [--scale=1] [--crf=20] Render review cut with top-right page/timecode/frame burn-in to out/<id>/<id>.review.mp4
-  render  <id>                       Render clean 1080p master stream to out/<id>/raw.mp4 (no burn-in HUD)
+  review  <id> [--scale=1] [--crf=20] [--nvenc] Render review cut with top-right page/timecode/frame burn-in
+  seg     <id> [idx|segId|a-b|stale|all] [--scale=1] [--review] [--nvenc]  List or render individual segments to out/<id>/segs/
+  stitch  <id> [--master]            Losslessly stitch all clean segments into out/<id>/raw.mp4 (and optionally master)
+  render  <id> [--nvenc]             Render clean 1080p master stream to out/<id>/raw.mp4 (default x264 veryfast; --nvenc uses RTX NVENC)
   master  <id>                       Normalize loudness (-14 LUFS) and package clean out/<id>/<id>.mp4 + .srt
-  make    <id>                       Full clean pipeline: model tests -> sfx -> audio -> typecheck -> render -> master
+  make    <id>                       Full clean pipeline (run native WAV audio check first when script.json changes)
 `;
 
 const run = (c) => execSync(c, {stdio: 'inherit', cwd: ROOT});
@@ -101,6 +103,7 @@ const commands = {
     const ttsPath = PY_TTS.replace(/^~/, '$HOME');
     const asrPath = PY_ASR.replace(/^~/, '$HOME');
     sh(`PYTHONPATH="${ttsPath}:${asrPath}" python3 tools/build_audio.py ${id}`);
+    console.log(`[audio-qa] Check videos/${id}/build/audio_qa.json and run native audio QA on updated videos/${id}/audio/*.wav before render/master.`);
   },
 
   async blender() {
@@ -117,10 +120,11 @@ const commands = {
   async stills() {
     requireVideo(id);
     const clean = rest.includes('--clean');
-    const args = rest.filter((a) => a !== '--clean');
+    const purge = rest.includes('--purge');
+    const args = rest.filter((a) => a !== '--clean' && a !== '--purge');
     const [scaleStr, ...targets] = args;
     if (!scaleStr || targets.length === 0) {
-      throw new Error('Usage: node tools/tv.mjs stills <id> <scale> <cue|frame>... [--clean]');
+      throw new Error('Usage: node tools/tv.mjs stills <id> <scale> <cue|frame>... [--clean] [--purge]');
     }
     const m = loadManifest(id);
     const frames = targets.map((t) => ({
@@ -128,6 +132,11 @@ const commands = {
       name: t,
     }));
     const dir = path.join(outDir(id), 'stills');
+    if (purge && fs.existsSync(dir)) {
+      for (const f of fs.readdirSync(dir)) {
+        if (f.endsWith('.png')) fs.unlinkSync(path.join(dir, f));
+      }
+    }
     const {renderStills} = await import('./stills.mjs');
     await renderStills(id, +scaleStr, frames, dir, {inputProps: {reviewHud: !clean}});
     console.log(`Saved ${frames.length} stills to out/${id}/stills/${clean ? ' (clean)' : ' (review HUD)'}`);
@@ -144,6 +153,12 @@ const commands = {
     const block = src.match(/export const PLATES\s*=\s*\[([^\]]*)\]/)?.[1] ?? '';
     const plates = [...block.matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
     const dir = path.join(outDir(id), 'model');
+    if (fs.existsSync(dir)) {
+      const keep = new Set(plates.map((p) => `${p}.png`));
+      for (const f of fs.readdirSync(dir)) {
+        if (f.endsWith('.png') && !keep.has(f)) fs.unlinkSync(path.join(dir, f));
+      }
+    }
     const {renderStills} = await import('./stills.mjs');
     await renderStills(`${id}-model`, 1, plates.map((name, frame) => ({frame, name})), dir);
     console.log(`Saved ${plates.length} model plates to out/${id}/model/`);
@@ -155,11 +170,15 @@ const commands = {
     fs.mkdirSync(dir, {recursive: true});
     const scaleArg = rest.find((a) => a.startsWith('--scale='))?.split('=')[1] ?? '1';
     const crfArg = rest.find((a) => a.startsWith('--crf='))?.split('=')[1] ?? '20';
+    const useNvenc = rest.includes('--nvenc');
+    const encFlags = useNvenc
+      ? '--hardware-acceleration=if-possible --video-bitrate=10M'
+      : `--crf=${crfArg} --x264-preset=veryfast`;
     const propsFile = path.join(dir, '.review-props.json');
     fs.writeFileSync(propsFile, JSON.stringify({reviewHud: true}));
     try {
       run(
-        `npx remotion render ${id} out/${id}/${id}.review.mp4 --props="${propsFile}" --crf=${crfArg} --scale=${scaleArg}`,
+        `npx remotion render ${id} out/${id}/${id}.review.mp4 --props="${propsFile}" ${encFlags} --scale=${scaleArg}`,
       );
       console.log(`Saved review cut to out/${id}/${id}.review.mp4`);
     } finally {
@@ -167,10 +186,29 @@ const commands = {
     }
   },
 
+  async seg() {
+    requireVideo(id);
+    const {renderSegments} = await import('./segments.mjs');
+    renderSegments(id, rest);
+  },
+
+  async stitch() {
+    requireVideo(id);
+    const {stitchSegments} = await import('./segments.mjs');
+    stitchSegments(id);
+    if (rest.includes('--master')) {
+      await commands.master();
+    }
+  },
+
   async render() {
     requireVideo(id);
     fs.mkdirSync(outDir(id), {recursive: true});
-    run(`npx remotion render ${id} out/${id}/raw.mp4 --crf=18`);
+    const useNvenc = rest.includes('--nvenc');
+    const encFlags = useNvenc
+      ? '--hardware-acceleration=if-possible --video-bitrate=12M'
+      : '--crf=18 --x264-preset=veryfast';
+    run(`npx remotion render ${id} out/${id}/raw.mp4 ${encFlags}`);
   },
 
   async master() {
