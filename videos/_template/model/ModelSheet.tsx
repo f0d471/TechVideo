@@ -28,7 +28,7 @@ const ModelSheet: React.FC<{plate: number}> = () => {
       >
         00 // OBJECT MODEL SHEET · __ID__
       </div>
-      <div style={{fontSize: 40, fontWeight: 700, marginTop: 12, letterSpacing: '-0.025em'}}>
+      <div style={{fontSize: 36, fontWeight: 700, marginTop: 12, letterSpacing: '-0.025em'}}>
         __TITLE__
       </div>
       <div style={{marginTop: 48, display: 'flex', justifyContent: 'flex-start'}}>

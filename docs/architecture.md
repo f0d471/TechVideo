@@ -8,7 +8,7 @@
 
 - `model/MODEL.md` & `model/refs/`：记录从官方规范（A）、专利/论文（B）、经典教材（C）提取的真实结构框图，以及主动声明的尺度简化（D）。
 - `model/sim.ts` & `model/sim.test.mjs`：纯函数状态机与 `node:test` 断言。片中出现的每一个字节偏移、地址位段、硬件队列拍数与元素坐标都必须由 `sim.ts` 算出，严禁在镜头代码里手填假数字。为同时兼容 `tsc --noEmit`（`bundler` 解析模式）与 Node 24 原生 `node --test`，`sim.ts` 保持单文件自包含（不写无扩展名相对 TS 导入）。
-- `model/objects.tsx` & `model/ModelSheet.tsx`：定义本集核心对象的**唯一标准视觉组件**。`defineModelSheet()` 将其注册为 `<id>-model` 合成，通过 `node tools/tv.mjs model <id>` 先跑单测、再批量导出高清图版（`out/<id>/model/*.png`）。正片 `scenes/*.tsx` 必须复用同一批组件。
+- `model/objects.tsx` & `model/ModelSheet.tsx`：定义本集核心对象的**唯一标准视觉组件**。严格以硬件电路、流水线级间寄存器、栈帧与内存格、汇编连线、二维时空矩阵与论文级解析坐标图建模（禁止多段文字卡片 PPT 与慢速玩具进度条）。`defineModelSheet()` 将其注册为 `<id>-model` 合成，通过 `node tools/tv.mjs model <id>` 先跑单测、清理过期旧图、再批量导出高清图版（`out/<id>/model/*.png`）。正片 `scenes/*.tsx` 必须复用同一批组件。
 
 ## 2. 瑞士工程制图电影感主题与单焦点时序编排 (`src/core/theme.ts` + `src/core/motion.tsx` + `src/core/VideoShell.tsx`)
 
@@ -20,11 +20,12 @@
   - **审片烧录（工程管线约束，`reviewHud`）**：由 Remotion `inputProps` 控制，默认在 `tv.mjs review <id>` 与 `tv.mjs stills <id>` 开启，在**右上角安全区**（`right: 28, top: 20`，确保暂停审片时不被播放器底部控制条与居中字幕遮挡）渲染 `0px` 直角等宽信息条，显示 `当前段落 · 活跃锚点` 与 `P07/14 · 01:51.75 · F06705`；`tv.mjs render` 与 `tv.mjs make` 强制关闭以保证发布母版纯净。
   - **静态页码（可选风格，`pageNumber`）**：`defineVideo(..., { pageNumber: true })` 默认关闭（`false`），避免与平台右下角水印冲突；开启后仅在右下角静默显示 `07 / 14`（仅在 `StageBeat` 切页时变化，绝不逐帧跳动）。
 
-## 3. 段落语音、发音词典与词级锚点对齐 (`src/core/timeline.ts` + `tools/build_audio.py` + `tools/lexicon.json`)
+## 3. 双轨语音、发音词典、词级对齐与音频质检 (`src/core/timeline.ts` + `tools/build_audio.py` + `tools/lexicon.json`)
 
-- `videos/<id>/script.json` 按呼吸自然的完整段落组织去 AI 味直白文案，配置语义锚点 `cues: { "锚点名": "触发词组" }`。
-- 若存在 `videos/<id>/audio/<seg_id>.manual.wav` 则优先接入真人/克隆录音，否则结合 `tools/lexicon.json`（修正 `行 háng/xíng`、`tx/ty` 等多音字与技术缩写读音）合成整段音频，并自动清理已废弃段落的孤儿音频缓存。
-- 本地 `faster-whisper` 提取字词级毫秒时间戳，结合 `SequenceMatcher` 将字幕分句与视觉 `cues` 统一映射到精确全局帧号，输出 `build/manifest.json` 与 `build/captions.srt`。
+- `videos/<id>/script.json` 按呼吸自然的完整段落组织去 AI 味直白文案：`text` 专门用于干净标准的屏幕字幕与 `.srt`，同段可选字段 `say` 用于独立微调 TTS 停顿或英文边界。配置语义锚点 `cues: { "锚点名": "触发词组" }`。
+- 若存在 `videos/<id>/audio/<seg_id>.manual.wav` 则优先接入真人/克隆录音，否则结合 `tools/lexicon.json`（内置冒号转逗号停顿、`行 háng/xíng`、`着 zhuó`、`重 chóng`、`GeForce 256/8800`、`Ada/Fermi/AD102`、`XOR/tx/ty` 等术语规则）合成整段音频，并自动清理已废弃段落的孤儿音频缓存。
+- `normalize_wav()` 采用 `-65dB` 峰值门限并保留首尾 `60ms` 呼吸余量（`NORM_VERSION v2`），杜绝陈述句尾降调被静音裁剪吞字。
+- 本地 `faster-whisper` 提取字词级毫秒时间戳，`alignment_key()` 自动折叠同音注音与数字形态，结合 `SequenceMatcher` 将视觉 `text` 分句与语义 `cues` 精确映射到全局帧号；锚点缺失时立即报错阻断，同时输出 `build/audio_qa.json`（记录每段识别覆盖率、首尾 3 字匹配状态与告警），配合渲染前原生 `.wav` 多模态听审构成双重质检闭环。
 - 镜头组件通过 `useTimeline()` 调用 `at(cue)`、`progress(cue, duration, delay)`、`springAt(cue)` 驱动对象状态平滑演进。
 
 ## 4. 程序化微音效与母版响度工程 (`src/core/sfx.tsx` + `tools/synth_sfx.mjs` + `tools/master.mjs` + `tools/master.sh`)

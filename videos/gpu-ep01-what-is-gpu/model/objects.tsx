@@ -14,8 +14,10 @@ import {
   PIPELINE_HORIZON,
   PIXEL_COUNT,
   ProcessorSpec,
+  TOTAL_AREA_BCE,
   buildPixelGrid,
   parallelStateAt,
+  pollackSpeed,
   serialStateAt,
   simulateLatencyHiding,
   simulateParallel,
@@ -24,7 +26,6 @@ import {
 
 /** NVIDIA CUDA Guide Fig. 1 官方原图精确宽高比（1612 × 796）与像素实测聚光坐标 */
 export const FIG1_ASPECT = 1612 / 796;
-export const H100_FULL_ASPECT = 1999 / 893;
 export const H100_SM_ASPECT = 1437 / 1999;
 
 export const FIG1_SPOTLIGHTS: Record<
@@ -1519,6 +1520,390 @@ export const HeterogeneousSystemView: React.FC<{
           ← 写回并行计算结果
         </SvgText>
       </g>
+    </g>
+  );
+};
+
+// ── 对象 ④B：论文级 Pollack 定律与 64 BCE 等面积双曲线分析图（替代进度条赛跑） ──
+export const IsoAreaPollackChartView: React.FC<{
+  x: number;
+  y: number;
+  width: number;
+  height?: number;
+  highlightMode?: 'curves' | 'serial' | 'parallel' | 'all';
+}> = ({x, y, width, height = 680, highlightMode = 'all'}) => {
+  const gap = 28;
+  const plotBoxW = Math.round(width * 0.575);
+  const rightX = x + plotBoxW + gap;
+  const rightW = width - plotBoxW - gap;
+
+  const sCpu = simulateSerial(CPU_SPEC);
+  const sGpu = simulateSerial(GPU_SPEC);
+  const pCpu = simulateParallel(CPU_SPEC);
+  const pGpu = simulateParallel(GPU_SPEC);
+
+  // Plot geometry (log2 r axis for r in [1, 64] BCE; linear speedup axis [0, 68])
+  const padL = 86;
+  const padR = 46;
+  const padT = 82;
+  const padB = 96;
+  const gx = x + padL;
+  const gy = y + padT;
+  const gw = plotBoxW - padL - padR;
+  const gh = height - padT - padB;
+  const xOfR = (r: number) => gx + (Math.log2(r) / 6) * gw;
+  const yMax = 68;
+  const yOfV = (v: number) => gy + gh - (v / yMax) * gh;
+
+  const sampleCount = 64;
+  const singlePts: string[] = [];
+  const parallelPts: string[] = [];
+  for (let i = 0; i < sampleCount; i++) {
+    const t = i / (sampleCount - 1);
+    const r = Math.pow(2, t * 6);
+    const singleV = pollackSpeed(r);
+    const parV = (TOTAL_AREA_BCE / r) * singleV;
+    const px = xOfR(r).toFixed(1);
+    singlePts.push(`${px},${yOfV(singleV).toFixed(1)}`);
+    parallelPts.push(`${px},${yOfV(parV).toFixed(1)}`);
+  }
+
+  const rTicks = [1, 2, 4, 8, 16, 32, 64];
+  const yTicks = [0, 16, 32, 48, 64];
+
+  const curvesOp = highlightMode === 'curves' || highlightMode === 'all' ? 1 : 0.88;
+  const serialOp = highlightMode === 'serial' || highlightMode === 'all' ? 1 : 0.36;
+  const parallelOp = highlightMode === 'parallel' || highlightMode === 'all' ? 1 : 0.36;
+
+  const footH = 74;
+  const cardGap = 20;
+  const cardH = Math.floor((height - footH - cardGap * 2) / 2);
+  const card2Y = y + cardH + cardGap;
+  const footY = card2Y + cardH + cardGap;
+
+  return (
+    <g>
+      {/* ── LEFT PANEL: Pollack + Hill & Marty XY Plot ── */}
+      <g opacity={curvesOp}>
+        <rect
+          x={x}
+          y={y}
+          width={plotBoxW}
+          height={height}
+          rx={0}
+          fill={OBJ_COLORS.paper}
+          stroke={OBJ_COLORS.line}
+          strokeWidth={1.3}
+        />
+        <rect x={x} y={y} width={plotBoxW} height={4} rx={0} fill={OBJ_COLORS.ink} />
+        <SvgText x={x + 22} y={y + 30} s={13} w={700} c={OBJ_COLORS.cobalt} m>
+          {`HILL & MARTY (IEEE COMPUTER, 2008) // ISO-AREA BUDGET N = ${TOTAL_AREA_BCE} BCE · PERF(r) = √r`}
+        </SvgText>
+        <SvgText x={x + 22} y={y + 54} s={19} w={700} c={OBJ_COLORS.ink}>
+          同硅片总预算下，单核面积 r 与串行加速、并行总吞吐的双曲线规律
+        </SvgText>
+
+        {/* Horizontal & vertical gridlines */}
+        {yTicks.map((yv) => {
+          const py = yOfV(yv);
+          return (
+            <g key={`yt-${yv}`}>
+              <line
+                x1={gx}
+                y1={py}
+                x2={gx + gw}
+                y2={py}
+                stroke={yv === 0 ? OBJ_COLORS.ink : OBJ_COLORS.hair}
+                strokeWidth={yv === 0 ? 1.5 : 1}
+              />
+              <SvgText x={gx - 10} y={py + 5} s={12.5} w={600} a="end" c={OBJ_COLORS.ink2} m>
+                {`${yv}×`}
+              </SvgText>
+            </g>
+          );
+        })}
+
+        {rTicks.map((rv) => {
+          const px = xOfR(rv);
+          const highlightR = rv === 1 || rv === 16;
+          return (
+            <g key={`rt-${rv}`}>
+              <line
+                x1={px}
+                y1={gy}
+                x2={px}
+                y2={gy + gh}
+                stroke={highlightR ? OBJ_COLORS.ink : OBJ_COLORS.hair}
+                strokeWidth={highlightR ? 1.4 : 1}
+                strokeDasharray={highlightR ? '4 4' : undefined}
+              />
+              <SvgText
+                x={px}
+                y={gy + gh + 22}
+                s={13}
+                w={highlightR ? 700 : 500}
+                a="middle"
+                c={rv === 1 ? OBJ_COLORS.alu : rv === 16 ? OBJ_COLORS.cobalt : OBJ_COLORS.ink2}
+                m
+              >
+                {`${rv} BCE`}
+              </SvgText>
+              <SvgText
+                x={px}
+                y={gy + gh + 40}
+                s={11.5}
+                w={500}
+                a="middle"
+                c={OBJ_COLORS.muted}
+                m
+              >
+                {`${TOTAL_AREA_BCE / rv} 核`}
+              </SvgText>
+            </g>
+          );
+        })}
+
+        {/* Vertical axis */}
+        <line x1={gx} y1={gy} x2={gx} y2={gy + gh} stroke={OBJ_COLORS.ink} strokeWidth={1.5} />
+
+        {/* Axis labels */}
+        <SvgText x={gx + gw / 2} y={y + height - 22} s={14} w={700} a="middle" c={OBJ_COLORS.ink}>
+          单核分配面积 r（BCE，总面积固定为 64 BCE · 对数刻度）
+        </SvgText>
+        <SvgText x={gx} y={gy - 10} s={12.5} w={700} c={OBJ_COLORS.ink2} m>
+          相对速度 / 总吞吐倍数
+        </SvgText>
+
+        {/* Parallel throughput curve 64 / sqrt(r) */}
+        <polyline
+          fill="none"
+          stroke={OBJ_COLORS.alu}
+          strokeWidth={3.4}
+          points={parallelPts.join(' ')}
+        />
+        {/* Single-thread latency speedup curve sqrt(r) */}
+        <polyline
+          fill="none"
+          stroke={OBJ_COLORS.cobalt}
+          strokeWidth={3.4}
+          points={singlePts.join(' ')}
+        />
+
+        {/* Key operating points */}
+        {/* GPU parallel point (r=1, 64x) */}
+        <line
+          x1={xOfR(1)}
+          y1={yOfV(64)}
+          x2={xOfR(1) + 54}
+          y2={yOfV(64)}
+          stroke={OBJ_COLORS.alu}
+          strokeWidth={1.6}
+        />
+        <rect
+          x={xOfR(1) - 6}
+          y={yOfV(64) - 6}
+          width={12}
+          height={12}
+          rx={0}
+          fill={OBJ_COLORS.alu}
+          stroke="#FFFFFF"
+          strokeWidth={2}
+        />
+        <rect
+          x={xOfR(1) + 54}
+          y={yOfV(64) - 22}
+          width={254}
+          height={46}
+          rx={0}
+          fill={OBJ_COLORS.aluSoft}
+          stroke={OBJ_COLORS.alu}
+          strokeWidth={1.4}
+        />
+        <SvgText x={xOfR(1) + 64} y={yOfV(64) - 1} s={13.5} w={700} c={OBJ_COLORS.alu} m>
+          GPU 并行峰值：64 × 1 = 64×
+        </SvgText>
+        <SvgText x={xOfR(1) + 64} y={yOfV(64) + 17} s={12} w={600} c={OBJ_COLORS.ink}>
+          64 颗基础核 · 满载吞吐为 CPU 4 倍
+        </SvgText>
+
+        {/* CPU parallel point (r=16, 16x) */}
+        <rect
+          x={xOfR(16) - 6}
+          y={yOfV(16) - 6}
+          width={12}
+          height={12}
+          rx={0}
+          fill={OBJ_COLORS.cobalt}
+          stroke="#FFFFFF"
+          strokeWidth={2}
+        />
+        <rect
+          x={xOfR(16) + 14}
+          y={yOfV(16) - 44}
+          width={214}
+          height={40}
+          rx={0}
+          fill={OBJ_COLORS.cobaltSoft}
+          stroke={OBJ_COLORS.cobalt}
+          strokeWidth={1.3}
+        />
+        <SvgText x={xOfR(16) + 24} y={yOfV(16) - 26} s={12.5} w={700} c={OBJ_COLORS.cobalt} m>
+          CPU 并行：4 × √16 = 16×
+        </SvgText>
+        <SvgText x={xOfR(16) + 24} y={yOfV(16) - 10} s={11.5} w={500} c={OBJ_COLORS.ink2}>
+          受核心数量上限制约
+        </SvgText>
+
+        {/* CPU single-thread point (r=16, 4x) */}
+        <rect
+          x={xOfR(16) - 6}
+          y={yOfV(4) - 6}
+          width={12}
+          height={12}
+          rx={0}
+          fill={OBJ_COLORS.cobalt}
+          stroke="#FFFFFF"
+          strokeWidth={2}
+        />
+        <SvgText x={xOfR(16) - 12} y={yOfV(4) - 14} s={13} w={700} a="end" c={OBJ_COLORS.cobalt} m>
+          CPU 单核 √16 = 4×
+        </SvgText>
+
+        {/* GPU single-thread point (r=1, 1x) */}
+        <rect
+          x={xOfR(1) - 6}
+          y={yOfV(1) - 6}
+          width={12}
+          height={12}
+          rx={0}
+          fill={OBJ_COLORS.ink}
+          stroke="#FFFFFF"
+          strokeWidth={2}
+        />
+        <SvgText x={xOfR(1) + 14} y={yOfV(1) - 10} s={12.5} w={700} c={OBJ_COLORS.ink2} m>
+          GPU 单核 √1 = 1×（串行慢 4 倍）
+        </SvgText>
+
+        {/* Legend top-right inside plot */}
+        <rect
+          x={gx + gw - 314}
+          y={gy + 6}
+          width={310}
+          height={64}
+          rx={0}
+          fill={OBJ_COLORS.faint}
+          stroke={OBJ_COLORS.hair}
+          strokeWidth={1}
+        />
+        <line x1={gx + gw - 298} y1={gy + 26} x2={gx + gw - 266} y2={gy + 26} stroke={OBJ_COLORS.alu} strokeWidth={3.2} />
+        <SvgText x={gx + gw - 258} y={gy + 31} s={13} w={700} c={OBJ_COLORS.alu}>
+          并行总吞吐：64 / √r
+        </SvgText>
+        <line x1={gx + gw - 298} y1={gy + 50} x2={gx + gw - 266} y2={gy + 50} stroke={OBJ_COLORS.cobalt} strokeWidth={3.2} />
+        <SvgText x={gx + gw - 258} y={gy + 55} s={13} w={700} c={OBJ_COLORS.cobalt}>
+          单线程速度：√r（Pollack 定律）
+        </SvgText>
+      </g>
+
+      {/* ── RIGHT TOP CARD: Serial 5 C Instructions Case ── */}
+      <g opacity={serialOp}>
+        <rect
+          x={rightX}
+          y={y}
+          width={rightW}
+          height={cardH}
+          rx={0}
+          fill={OBJ_COLORS.surface}
+          stroke={highlightMode === 'serial' ? OBJ_COLORS.cobalt : OBJ_COLORS.line}
+          strokeWidth={highlightMode === 'serial' ? 2 : 1.2}
+        />
+        <rect x={rightX} y={y} width={5} height={cardH} rx={0} fill={OBJ_COLORS.cobalt} />
+        <SvgText x={rightX + 22} y={y + 30} s={13} w={700} c={OBJ_COLORS.cobalt} m>
+          {`CASE 01 // 5 条 C 串行指令（并发度 = ${sCpu.effectiveParallelism}）`}
+        </SvgText>
+        <SvgText x={rightX + 22} y={y + 56} s={20} w={700} c={OBJ_COLORS.ink}>
+          串行依赖链对比：CPU 5 拍 vs GPU 20 拍
+        </SvgText>
+
+        {/* CPU 5 cycles bar */}
+        <SvgText x={rightX + 22} y={y + 96} s={14} w={700} c={OBJ_COLORS.cobalt} m>
+          CPU（4 × 16 BCE · 1 拍/步）
+        </SvgText>
+        <rect x={rightX + 22} y={y + 106} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.faint} stroke={OBJ_COLORS.hair} />
+        <rect x={rightX + 22} y={y + 106} width={((rightW - 180) * sCpu.totalCycles) / 20} height={26} rx={0} fill={OBJ_COLORS.cobalt} />
+        <SvgText x={rightX + rightW - 22} y={y + 125} s={16} w={700} a="end" c={OBJ_COLORS.cobalt} m>
+          {`${sCpu.totalCycles} 拍 ✓`}
+        </SvgText>
+
+        {/* GPU 20 cycles bar */}
+        <SvgText x={rightX + 22} y={y + 162} s={14} w={700} c={OBJ_COLORS.ink2} m>
+          GPU（64 × 1 BCE · 4 拍/步 · 63 核闲置）
+        </SvgText>
+        <rect x={rightX + 22} y={y + 172} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.faint} stroke={OBJ_COLORS.hair} />
+        <rect x={rightX + 22} y={y + 172} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.muted} />
+        <SvgText x={rightX + rightW - 22} y={y + 191} s={16} w={700} a="end" c={OBJ_COLORS.ink2} m>
+          {`${sGpu.totalCycles} 拍`}
+        </SvgText>
+
+        <SvgText x={rightX + 22} y={y + cardH - 22} s={15.5} w={700} c={OBJ_COLORS.cobalt}>
+          结论：强依赖任务只能用单核，CPU 速度快 √16 = 4.0 倍
+        </SvgText>
+      </g>
+
+      {/* ── RIGHT MIDDLE CARD: Parallel 256 Pixels Case ── */}
+      <g opacity={parallelOp}>
+        <rect
+          x={rightX}
+          y={card2Y}
+          width={rightW}
+          height={cardH}
+          rx={0}
+          fill={OBJ_COLORS.surface}
+          stroke={highlightMode === 'parallel' ? OBJ_COLORS.alu : OBJ_COLORS.line}
+          strokeWidth={highlightMode === 'parallel' ? 2 : 1.2}
+        />
+        <rect x={rightX} y={card2Y} width={5} height={cardH} rx={0} fill={OBJ_COLORS.alu} />
+        <SvgText x={rightX + 22} y={card2Y + 30} s={13} w={700} c={OBJ_COLORS.alu} m>
+          {`CASE 02 // ${PIXEL_COUNT} 像素色彩替换（零数据依赖）`}
+        </SvgText>
+        <SvgText x={rightX + 22} y={card2Y + 56} s={20} w={700} c={OBJ_COLORS.ink}>
+          并行吞吐对比：GPU 16 拍 vs CPU 64 拍
+        </SvgText>
+
+        {/* CPU 64 cycles bar */}
+        <SvgText x={rightX + 22} y={card2Y + 96} s={14} w={700} c={OBJ_COLORS.cobalt} m>
+          {`CPU（${pCpu.batches} 批 × 4 像素 × 1 拍）`}
+        </SvgText>
+        <rect x={rightX + 22} y={card2Y + 106} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.faint} stroke={OBJ_COLORS.hair} />
+        <rect x={rightX + 22} y={card2Y + 106} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.cobalt} />
+        <SvgText x={rightX + rightW - 22} y={card2Y + 125} s={16} w={700} a="end" c={OBJ_COLORS.cobalt} m>
+          {`${pCpu.totalCycles} 拍`}
+        </SvgText>
+
+        {/* GPU 16 cycles bar */}
+        <SvgText x={rightX + 22} y={card2Y + 162} s={14} w={700} c={OBJ_COLORS.alu} m>
+          {`GPU（${pGpu.batches} 批 × 64 像素 × 4 拍）`}
+        </SvgText>
+        <rect x={rightX + 22} y={card2Y + 172} width={rightW - 180} height={26} rx={0} fill={OBJ_COLORS.faint} stroke={OBJ_COLORS.hair} />
+        <rect x={rightX + 22} y={card2Y + 172} width={((rightW - 180) * pGpu.totalCycles) / 64} height={26} rx={0} fill={OBJ_COLORS.alu} />
+        <SvgText x={rightX + rightW - 22} y={card2Y + 191} s={16} w={700} a="end" c={OBJ_COLORS.alu} m>
+          {`${pGpu.totalCycles} 拍 ✓`}
+        </SvgText>
+
+        <SvgText x={rightX + 22} y={card2Y + cardH - 22} s={15.5} w={700} c={OBJ_COLORS.alu}>
+          结论：等面积并行下，GPU 吞吐快 64 / 16 = 4.0 倍
+        </SvgText>
+      </g>
+
+      {/* ── RIGHT BOTTOM ENGINEERING NOTE ── */}
+      <rect x={rightX} y={footY} width={rightW} height={footH} rx={0} fill={OBJ_COLORS.ink} />
+      <rect x={rightX} y={footY} width={5} height={footH} rx={0} fill={OBJ_COLORS.alu} />
+      <SvgText x={rightX + 20} y={footY + 26} s={12.5} w={700} c="#86EFAC" m>
+        ENGINEERING LOWER BOUND // 真实硅片实测优势高于 4×
+      </SvgText>
+      <SvgText x={rightX + 20} y={footY + 52} s={14.5} w={600} c="#FAF9F6">
+        真实 GPU 通过多通道共享控制列压低单通道面积，实际并行倍率显著高于 4× 理论下界
+      </SvgText>
     </g>
   );
 };

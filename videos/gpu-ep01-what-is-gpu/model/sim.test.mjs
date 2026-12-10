@@ -128,7 +128,7 @@ test('硬件多线程延迟隐藏：1 组线程 ALU 利用率 20%，5 组常驻�
 test('一手原图版权台账 sources.json 校验通过且所有本地原图文件存在', () => {
   const refsDir = path.resolve(import.meta.dirname, 'refs');
   const sources = JSON.parse(fs.readFileSync(path.join(refsDir, 'sources.json'), 'utf8'));
-  assert.ok(Array.isArray(sources) && sources.length >= 4);
+  assert.ok(Array.isArray(sources) && sources.length >= 3);
   assert.deepEqual(validateFigureSources(sources), []);
   for (const s of sources) {
     assert.ok(fs.existsSync(path.join(refsDir, s.file)), `Missing ref image: ${s.file}`);

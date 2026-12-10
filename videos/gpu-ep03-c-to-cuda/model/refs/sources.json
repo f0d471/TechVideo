@@ -1,0 +1,32 @@
+[
+  {
+    "id": "nv-cuda-components",
+    "file": "CUDA-components.png",
+    "figLabel": "Fig. 01",
+    "title": "CUDA Toolkit 与驱动组件分层",
+    "citation": "NVIDIA CUDA C++ Best Practices Guide (Ch. 2, CUDA Components)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-best-practices-guide/_images/CUDA-components.png"
+  },
+  {
+    "id": "nvcc-compilation-flow",
+    "file": "cuda-compilation-from-cu-to-executable.png",
+    "figLabel": "Fig. 02",
+    "title": "NVCC 官方双分支编译轨迹",
+    "citation": "NVIDIA CUDA Compiler Driver NVCC (Compilation Trajectory)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-compiler-driver-nvcc/_images/cuda-compilation-from-cu-to-executable.png"
+  },
+  {
+    "id": "nv-grid-of-blocks",
+    "file": "grid-of-thread-blocks.png",
+    "figLabel": "Fig. 03",
+    "title": "Grid of Thread Blocks 层次框图",
+    "citation": "NVIDIA CUDA C++ Programming Guide (Ch. 2, Thread Hierarchy)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-programming-guide/_images/grid-of-thread-blocks.png"
+  }
+]

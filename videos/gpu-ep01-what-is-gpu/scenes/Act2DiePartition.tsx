@@ -7,7 +7,6 @@ import {
   DieAreaBar,
   FIG1_ASPECT,
   FIG1_SPOTLIGHTS,
-  H100_FULL_ASPECT,
   MONO,
   OBJ_COLORS as C,
   SvgDefs,
@@ -17,7 +16,6 @@ import {CPU_SPEC, GPU_SPEC} from '../model/sim';
 
 const SOURCES = sourcesJson as FigureSource[];
 const FIG_CUDA_1 = SOURCES.find((s) => s.id === 'nv-cuda-fig1')!;
-const FIG_H100_FULL = SOURCES.find((s) => s.id === 'nv-h100-full')!;
 
 export const Act2DiePartition: React.FC = () => {
   const {f, at} = useTimeline();
@@ -52,37 +50,6 @@ export const Act2DiePartition: React.FC = () => {
         : FIG1_SPOTLIGHTS.gpuAll;
 
   const gpuStepIdx = f >= at('gpu_alus') ? 1 : 0;
-
-  // Beat 6 H100 全芯片原图聚光：上半/下半 GPC SM 阵列 + 中央 L2 Cache
-  const h100Spotlights: readonly FigureSpotlight[] = [
-    {
-      x: 0.064,
-      y: 0.082,
-      w: 0.872,
-      h: 0.358,
-      color: '#0B6E4F',
-      label: '上方 4 组 GPC · 72 组 SM 并行计算阵列',
-      labelPos: 'inside',
-    },
-    {
-      x: 0.064,
-      y: 0.445,
-      w: 0.872,
-      h: 0.104,
-      color: '#1847B8',
-      label: '中央共享 L2 Cache',
-      labelPos: 'inside',
-    },
-    {
-      x: 0.064,
-      y: 0.556,
-      w: 0.872,
-      h: 0.358,
-      color: '#0B6E4F',
-      label: '下方 4 组 GPC · 72 组 SM 并行计算阵列（合计 144 SM）',
-      labelPos: 'inside',
-    },
-  ];
 
   const cpuSpecs = [
     {
@@ -136,7 +103,7 @@ export const Act2DiePartition: React.FC = () => {
       <StageBeat from="seg2_cpu_die" to="seg3_gpu_die">
         <HeroHeading
           kicker="02 / SILICON FLOORPLAN · 官方原图 CPU 拆解"
-          title="CPU 侧原图聚光：大块控制逻辑与多级缓存占片上 65% 面积"
+          title="CPU 硅片原图聚光：控制与缓存占 65% 面积"
           subtitle="直接采用 NVIDIA CUDA C++ Programming Guide Fig. 1 官方原图（非重点区压暗）"
         />
         <div
@@ -212,11 +179,11 @@ export const Act2DiePartition: React.FC = () => {
       </StageBeat>
 
       {/* ── Beat 5：直接使用 NVIDIA 官方原图 + 阴影聚光演示 GPU 面积分配 ── */}
-      <StageBeat from="seg3_gpu_die" to="gpu_summary">
+      <StageBeat from="seg3_gpu_die" to="seg4_software">
         <HeroHeading
           kicker="02 / SILICON FLOORPLAN · 官方原图 GPU 拆解"
           kickerColor={C.alu}
-          title="GPU 侧原图聚光：控制列极窄，81% 片上面积排布绿色 ALU 阵列"
+          title="GPU 硅片原图聚光：81% 面积排布并行 ALU"
           subtitle="控制逻辑压缩至最左侧极窄一列，成片算术逻辑单元构成高吞吐计算阵面"
         />
         <div
@@ -290,27 +257,6 @@ export const Act2DiePartition: React.FC = () => {
             ))}
           </CeramicCard>
         </div>
-      </StageBeat>
-
-      {/* ── Beat 6：全幅展示工业芯片 H100 144 SM 架构原图 ── */}
-      <StageBeat from="gpu_summary" to="seg4_software">
-        <HeroHeading
-          kicker="02 / INDUSTRIAL SILICON · NVIDIA H100 全芯片结构"
-          kickerColor={C.alu}
-          title="工业级全芯片印证：8 组 GPC 平铺 144 组 SM 计算阵列"
-          subtitle="NVIDIA Hopper Architecture In-Depth 原图：中央共享 L2 Cache，两侧连接高带宽 HBM3 显存"
-        />
-        <FigurePlate
-          episodeId="gpu-ep01-what-is-gpu"
-          source={FIG_H100_FULL}
-          width={1808}
-          height={690}
-          imageAspect={H100_FULL_ASPECT}
-          imgBackground="#1D1F21"
-          spotlights={h100Spotlights}
-          dimOpacity={0.55}
-          caption="真实工业芯片完整复现同一面积分布：144 组 SM 计算单元占据绝大部分硅片，中央共享二级缓存，两侧连接高带宽 HBM3 显存"
-        />
       </StageBeat>
     </>
   );

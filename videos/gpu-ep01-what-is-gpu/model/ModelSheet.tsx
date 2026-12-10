@@ -10,6 +10,7 @@ import {
   FIG1_ASPECT,
   FIG1_SPOTLIGHTS,
   HeterogeneousSystemView,
+  IsoAreaPollackChartView,
   LatencyHidingPipelineView,
   MONO,
   OBJ_COLORS as C,
@@ -17,7 +18,6 @@ import {
   SANS,
   SvgDefs,
   SvgText as T,
-  ThroughputTimelineView,
 } from './objects';
 import sourcesJson from './refs/sources.json';
 import {
@@ -28,8 +28,6 @@ import {
   SERIAL_STEPS,
   TOTAL_AREA_BCE,
   simulateLatencyHiding,
-  simulateParallel,
-  simulateSerial,
 } from './sim';
 
 const SOURCES = sourcesJson as FigureSource[];
@@ -136,7 +134,7 @@ const Plate: React.FC<{
 const CAST: [string, string, string, string][] = [
   ['01', '两类计算负载', '5 条 C 指令单核数据通路与 16×16 艺术肖像照片逐像素色彩替换', 'CpuExecutionView + PixelGridView'],
   ['02', '官方硅片原图聚光', '直接采用 NVIDIA CUDA Guide Fig.1 原图，以阴影遮罩标定控制/缓存/ALU 面积对比', 'FigurePlate + FIG1_SPOTLIGHTS + DieAreaBar'],
-  ['03', '等面积 BCE 推演', 'Hill & Marty (2008) 64 BCE + Pollack 定律：串行 5 vs 20 拍（CPU 4×）；并行 64 vs 16 拍（GPU 4×）', 'ThroughputTimelineView'],
+  ['03', '等面积 BCE 双曲线分析', 'Hill & Marty (2008) 64 BCE + Pollack 定律：串行 5 vs 20 拍（CPU 4×）；并行 64 vs 16 拍（GPU 4×）', 'IsoAreaPollackChartView'],
   ['04', '多线程延迟隐藏', '1 组线程运行利用率 20%；5 组常驻片上寄存器单拍切换利用率 100%', 'LatencyHidingPipelineView'],
   ['05', '异构系统协同', '主机端 CPU 与设备端 GPU 通过 PCIe/NVLink 互连协同分工', 'HeterogeneousSystemView'],
 ];
@@ -251,36 +249,20 @@ const Plate2 = () => (
   </Plate>
 );
 
-// ── 图版 03：对象 ④ 等面积 64 BCE 理论推演 ────────────────────────────────
-const Plate3 = () => {
-  const sCpu = simulateSerial(CPU_SPEC);
-  const sGpu = simulateSerial(GPU_SPEC);
-  const pCpu = simulateParallel(CPU_SPEC);
-  const pGpu = simulateParallel(GPU_SPEC);
-  return (
-    <Plate
-      index="03"
-      object="ISO-AREA ANALYSIS · HILL & MARTY (2008) 64 BCE"
-      title="同面积 64 BCE + Pollack 定律：串行 CPU 快 4 倍，并行 GPU 快 4 倍"
-      sources={[
-        ['B', `Hill & Marty (IEEE Computer, 2008) 等面积预算 N = ${TOTAL_AREA_BCE} BCE；Pollack 定律 perf(r) = √r`],
-        ['C', 'CPU：4 核 × 16 BCE（单核 4× 速度，1 拍/步）；GPU：64 核 × 1 BCE（单核 1× 速度，4 拍/步）'],
-      ]}
-    >
-      <T x={56} y={164} s={21} w={700} c={C.cobalt}>
-        {`算例 1：${SERIAL_STEPS} 条 C 指令串行轨迹 — CPU ${sCpu.totalCycles} 拍完成，GPU ${sGpu.totalCycles} 拍完成（CPU 速度为 √16 = 4×）`}
-      </T>
-      <ThroughputTimelineView mode="serial" x={56} y={188} width={1808} currentCycle={sGpu.totalCycles} />
-
-      <line x1={56} y1={526} x2={1864} y2={526} stroke={C.line} strokeWidth={1.2} />
-
-      <T x={56} y={576} s={21} w={700} c={C.alu}>
-        {`算例 2：${PIXEL_COUNT} 像素艺术肖像替换 — CPU ${pCpu.totalCycles} 拍完成，GPU ${pGpu.totalCycles} 拍完成（GPU 速度为 64/16 = 4×）`}
-      </T>
-      <ThroughputTimelineView mode="parallel" x={56} y={600} width={1808} currentCycle={pCpu.totalCycles} />
-    </Plate>
-  );
-};
+// ── 图版 03：对象 ④ 等面积 64 BCE 定量曲线与解析表 ──────────────────────
+const Plate3 = () => (
+  <Plate
+    index="03"
+    object="ISO-AREA ANALYSIS · HILL & MARTY (2008) 64 BCE"
+    title="同面积 64 BCE + Pollack 定律：串行靠大核（4×），并行靠阵列（4×）"
+    sources={[
+      ['B', `Hill & Marty (IEEE Computer, 2008) 等面积预算 N = ${TOTAL_AREA_BCE} BCE；Pollack 定律 perf(r) = √r`],
+      ['C', 'CPU：4 核 × 16 BCE（单核 4× 速度，1 拍/步）；GPU：64 核 × 1 BCE（单核 1× 速度，4 拍/步）'],
+    ]}
+  >
+    <IsoAreaPollackChartView x={56} y={162} width={1808} height={740} highlightMode="all" />
+  </Plate>
+);
 
 // ── 图版 04：对象 ⑤ 硬件多线程隐藏延迟（20% vs 100%） ──────────────────────
 const Plate4 = () => {

@@ -23,7 +23,7 @@ export const Act5HeteroOutro: React.FC = () => {
     <StageBeat from="seg8_hetero_outro">
       <HeroHeading
         kicker="06 / HETEROGENEOUS ARCHITECTURE · 主机与设备协同"
-        title="CPU 与 GPU 异构协同：主机负责控制调度，设备执行大规模并行"
+        title="CPU 与 GPU 异构协同：主机调度分支，设备执行并行"
         subtitle="CPU 运行操作系统与复杂分支，通过高速总线向 GPU 下发并行核函数与批量数据"
       />
       <div style={{width: 1808, display: 'flex', alignItems: 'stretch', gap: 28}}>

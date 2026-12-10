@@ -1,0 +1,22 @@
+[
+  {
+    "id": "nv-ada-ad102-full",
+    "file": "nvidia-ada-ad102-full-gpu.png",
+    "figLabel": "Fig. 01",
+    "title": "NVIDIA AD102 官方全芯片架构图（桌面全功能 GPU）",
+    "citation": "NVIDIA Ada GPU Architecture Whitepaper V2.02 (Fig. 1, p. 7)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Whitepaper",
+    "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+  },
+  {
+    "id": "nv-ada-sm",
+    "file": "nvidia-ada-sm-architecture.png",
+    "figLabel": "Fig. 02",
+    "title": "NVIDIA Ada 单个流式多处理器（SM）官方架构图",
+    "citation": "NVIDIA Ada GPU Architecture Whitepaper V2.02 (Fig. 5, p. 11)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Whitepaper",
+    "url": "https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf"
+  }
+]
