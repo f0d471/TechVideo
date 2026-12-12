@@ -1,0 +1,130 @@
+[
+  {
+    "id": "U1-SIMT",
+    "episode": "01/02/03",
+    "source": "CUDA C++ Programming Guide 12.9.1",
+    "section": "SIMT Architecture, Hardware Multithreading, Occupancy",
+    "scope": "线程束、就绪发射和驻留。图中发射时间是教学假设。",
+    "reference": "https://docs.nvidia.com/cuda/archive/12.9.1/cuda-c-programming-guide/index.html"
+  },
+  {
+    "id": "U1-CPU",
+    "episode": "01",
+    "source": "Intel Optimization Reference Manual Vol. 1",
+    "section": "Microarchitecture, branch prediction and out-of-order execution",
+    "scope": "用于高性能 CPU 的定性描述。",
+    "reference": "https://cdrdv2-public.intel.com/671488/248966-Software-Optimization-Manual-V1-048.pdf"
+  },
+  {
+    "id": "U1-SCALE",
+    "episode": "01/04",
+    "source": "CUDA C++ Best Practices Guide",
+    "section": "§4.1.3.1 Strong Scaling and Amdahl's Law, §10.1 Data Transfer Between Host and Device",
+    "scope": "固定工作量下加速上界与避免不必要传输。性能数据仅来自 U1-EXP。",
+    "reference": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
+  },
+  {
+    "id": "U1-RASTER",
+    "episode": "02",
+    "source": "Vulkan Specification",
+    "section": "Rasterization, Basic Polygon Rasterization",
+    "scope": "样本覆盖与插值规则。画面简化为非边界单样本。",
+    "reference": "https://docs.vulkan.org/spec/latest/chapters/primsrast.html"
+  },
+  {
+    "id": "U1-DEPTH",
+    "episode": "02",
+    "source": "Vulkan Specification",
+    "section": "Fragment Operations, Depth Test",
+    "scope": "小于深度比较只代表所选测试配置。",
+    "reference": "https://docs.vulkan.org/spec/latest/chapters/fragops.html"
+  },
+  {
+    "id": "U1-G80",
+    "episode": "02",
+    "source": "NVIDIA Fermi Architecture Whitepaper",
+    "section": "p. 4, G80",
+    "scope": "统一图形与计算架构的历史例子。八个位置的排程为简化。",
+    "reference": "https://www.nvidia.com/content/pdf/fermi_white_papers/nvidiafermicomputearchitecturewhitepaper.pdf"
+  },
+  {
+    "id": "U1-TEX",
+    "episode": "02",
+    "source": "GPU Gems 2",
+    "section": "Chapter 31 Mapping Computational Concepts to GPUs",
+    "scope": "纹理与渲染目标作为计算数据载体。",
+    "reference": "https://developer.nvidia.com/gpugems/gpugems2/part-iv-general-purpose-computation-gpus-primer/chapter-31-mapping-computational"
+  },
+  {
+    "id": "U1-ISA",
+    "episode": "03",
+    "source": "EP03 原始实验与资料索引",
+    "section": "01b-v2, full, Intel SDM Vol. 2 ADD, NVIDIA CUDA Binary Utilities",
+    "scope": "标量样本与向量程序分开使用。",
+    "reference": "../../unit1-03/model/refs/sources.json"
+  },
+  {
+    "id": "U1-UM",
+    "episode": "04",
+    "source": "CUDA Programming Guide",
+    "section": "§2.6.2.2 Full Unified Memory Feature Support",
+    "scope": "系统分配的可访问性与 pageableMemoryAccess 的适用条件。",
+    "reference": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html"
+  },
+  {
+    "id": "U1-SYNC",
+    "episode": "03/04",
+    "source": "CUDA Runtime API",
+    "section": "API Synchronization behavior, Memcpy and Kernel Launches",
+    "scope": "回传完成条件、主机输入暂存与启动异步性。",
+    "reference": "https://docs.nvidia.com/cuda/cuda-runtime-api/api-sync-behavior.html"
+  },
+  {
+    "id": "U1-MEM",
+    "episode": "04",
+    "source": "CUDA Runtime API",
+    "section": "Memory Management, cudaMalloc, cudaMemcpy, cudaMemset",
+    "scope": "分配与内容复制的区别。",
+    "reference": "https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html"
+  },
+  {
+    "id": "U1-MMIO",
+    "episode": "04",
+    "source": "Linux kernel documentation",
+    "section": "AMDGPU User Mode Queues, doorbells",
+    "scope": "只支持队列与门铃的一种工程实现，不用于推断 RTX 4060 的寄存器。",
+    "reference": "https://docs.kernel.org/7.1/gpu/amdgpu/userq.html"
+  },
+  {
+    "id": "U1-EXP",
+    "episode": "04",
+    "source": "RTX 4060 Laptop sm_89, WSL, CUDA 13.3",
+    "section": "observe.cu, observed.sass.txt, measured.txt 9–34",
+    "scope": "回传前后打印与两种八步路径的主机计时。",
+    "reference": "../../unit1-04/model/refs/measured.txt"
+  },
+  {
+    "id": "U1-ART",
+    "episode": "01–04",
+    "source": "Picazo · Grey studio with a window shadow",
+    "section": "EP03 refs, picazo-grey-studio-window-shadow",
+    "scope": "仅作棚拍背景，沿用既有 licensed-stock 台账。",
+    "reference": "https://picazo.io/backgrounds/studio/grey-studio-window-shadow"
+  },
+  {
+    "id": "U1-DESIGN",
+    "episode": "01–04",
+    "source": "Noetel et al. Multimedia Design for Learning",
+    "section": "Overview of Reviews With Meta-Meta-Analysis",
+    "scope": "标注与对象邻近、指示焦点的设计参考。尚无本系列观众实验。",
+    "reference": "https://journals.sagepub.com/doi/10.3102/00346543211052329"
+  },
+  {
+    "id": "U1-INK",
+    "episode": "01–04",
+    "source": "Sony Pictures Imageworks",
+    "section": "Creating the Spider-Verse, line work",
+    "scope": "硬表面局部线条处理的创作参考，不使用角色与美术资产。",
+    "reference": "https://www.imageworks.com/node/1371"
+  }
+]

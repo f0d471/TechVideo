@@ -1,0 +1,69 @@
+{
+  "file": "out/Unit02/09-加法器怎样拿到两个数.mp4",
+  "sha": "d7b4f1995e5bd15e62df6005da55d34b12e788b57df7143adda8ca32c724f404",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "637.200000",
+      "nb_frames": "38232"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "637.200000",
+      "nb_frames": "29870"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "637.200000",
+      "nb_frames": "9"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "67.750000"
+    },
+    {
+      "start_time": "67.750000",
+      "end_time": "132.517000"
+    },
+    {
+      "start_time": "132.517000",
+      "end_time": "209.717000"
+    },
+    {
+      "start_time": "209.717000",
+      "end_time": "275.717000"
+    },
+    {
+      "start_time": "275.717000",
+      "end_time": "350.333000"
+    },
+    {
+      "start_time": "350.333000",
+      "end_time": "420.933000"
+    },
+    {
+      "start_time": "420.933000",
+      "end_time": "495.900000"
+    },
+    {
+      "start_time": "495.900000",
+      "end_time": "564.850000"
+    },
+    {
+      "start_time": "564.850000",
+      "end_time": "637.200000"
+    }
+  ]
+}

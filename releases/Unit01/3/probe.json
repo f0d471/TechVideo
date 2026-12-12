@@ -1,0 +1,177 @@
+{
+  "file": "out/Unit01/03-一行加法的旅程.mp4",
+  "sha": "9efbbb6f2a4c5dea904c3824b4016fdd68e93b36bde31b28d5ef49d2b06134d8",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "1466.617000",
+      "nb_frames": "87997"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1466.616000",
+      "nb_frames": "68749"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1466.617000",
+      "nb_frames": "36"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "3.200000"
+    },
+    {
+      "start_time": "3.200000",
+      "end_time": "90.900000"
+    },
+    {
+      "start_time": "90.900000",
+      "end_time": "111.650000"
+    },
+    {
+      "start_time": "111.650000",
+      "end_time": "185.883000"
+    },
+    {
+      "start_time": "185.883000",
+      "end_time": "214.633000"
+    },
+    {
+      "start_time": "214.633000",
+      "end_time": "261.933000"
+    },
+    {
+      "start_time": "261.933000",
+      "end_time": "337.450000"
+    },
+    {
+      "start_time": "337.450000",
+      "end_time": "397.383000"
+    },
+    {
+      "start_time": "397.383000",
+      "end_time": "461.800000"
+    },
+    {
+      "start_time": "461.800000",
+      "end_time": "503.983000"
+    },
+    {
+      "start_time": "503.983000",
+      "end_time": "542.867000"
+    },
+    {
+      "start_time": "542.867000",
+      "end_time": "557.567000"
+    },
+    {
+      "start_time": "557.567000",
+      "end_time": "565.383000"
+    },
+    {
+      "start_time": "565.383000",
+      "end_time": "570.517000"
+    },
+    {
+      "start_time": "570.517000",
+      "end_time": "602.467000"
+    },
+    {
+      "start_time": "602.467000",
+      "end_time": "639.917000"
+    },
+    {
+      "start_time": "639.917000",
+      "end_time": "702.650000"
+    },
+    {
+      "start_time": "702.650000",
+      "end_time": "779.800000"
+    },
+    {
+      "start_time": "779.800000",
+      "end_time": "849.200000"
+    },
+    {
+      "start_time": "849.200000",
+      "end_time": "872.650000"
+    },
+    {
+      "start_time": "872.650000",
+      "end_time": "897.683000"
+    },
+    {
+      "start_time": "897.683000",
+      "end_time": "919.633000"
+    },
+    {
+      "start_time": "919.633000",
+      "end_time": "978.800000"
+    },
+    {
+      "start_time": "978.800000",
+      "end_time": "1007.650000"
+    },
+    {
+      "start_time": "1007.650000",
+      "end_time": "1037.467000"
+    },
+    {
+      "start_time": "1037.467000",
+      "end_time": "1064.667000"
+    },
+    {
+      "start_time": "1064.667000",
+      "end_time": "1108.283000"
+    },
+    {
+      "start_time": "1108.283000",
+      "end_time": "1131.967000"
+    },
+    {
+      "start_time": "1131.967000",
+      "end_time": "1157.617000"
+    },
+    {
+      "start_time": "1157.617000",
+      "end_time": "1188.783000"
+    },
+    {
+      "start_time": "1188.783000",
+      "end_time": "1216.667000"
+    },
+    {
+      "start_time": "1216.667000",
+      "end_time": "1274.883000"
+    },
+    {
+      "start_time": "1274.883000",
+      "end_time": "1342.250000"
+    },
+    {
+      "start_time": "1342.250000",
+      "end_time": "1407.000000"
+    },
+    {
+      "start_time": "1407.000000",
+      "end_time": "1436.650000"
+    },
+    {
+      "start_time": "1436.650000",
+      "end_time": "1466.617000"
+    }
+  ]
+}

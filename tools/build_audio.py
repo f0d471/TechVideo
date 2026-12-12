@@ -69,6 +69,37 @@ def wav_seconds(path: str) -> float:
         return w.getnframes() / w.getframerate()
 
 
+def restore_recording(vdir, stem, spec, wav_path, fps, seg_audio_start):
+    """Copy an approved PCM slice and translate its archived alignment into the new cut."""
+    with open(os.path.join(vdir, spec["alignment"]), encoding="utf-8") as f:
+        clip = json.load(f)[stem]
+    if clip["fps"] != fps:
+        raise ValueError(f"{stem}: preserved alignment requires {clip['fps']} fps")
+    source = os.path.join(vdir, "audio", spec["file"])
+    with wave.open(source, "rb") as original:
+        if original.getframerate() % fps or original.getnchannels() != 1 or original.getsampwidth() != 2:
+            raise ValueError(f"{stem}: expected frame-aligned mono 16-bit PCM")
+        samples_per_frame = original.getframerate() // fps
+        first_sample = clip["firstSourceFrame"] * samples_per_frame
+        last_sample = min(clip["endSourceFrame"] * samples_per_frame, original.getnframes())
+        if not 0 <= first_sample < last_sample:
+            raise ValueError(f"{stem}: invalid preserved audio range")
+        original.setpos(first_sample)
+        data = original.readframes(last_sample - first_sample)
+        with wave.open(wav_path, "wb") as out:
+            out.setparams(original.getparams())
+            out.writeframes(data)
+
+    def shift(entries):
+        return [
+            {**entry, "startFrame": entry["startFrame"] + seg_audio_start,
+             "endFrame": entry["endFrame"] + seg_audio_start}
+            for entry in entries
+        ]
+
+    return shift(clip["words"]), shift(clip["captions"]), clip["cues"]
+
+
 def load_lexicon():
     lex_path = os.path.join(ROOT, "tools", "lexicon.json")
     if not os.path.exists(lex_path):
@@ -328,7 +359,8 @@ def main():
         try:
             from faster_whisper import WhisperModel
 
-            whisper_model = WhisperModel(model_dir, device="cpu", compute_type="int8")
+            use_cuda = os.environ.get("TV_ASR_DEVICE") == "cuda"
+            whisper_model = WhisperModel(model_dir, device="cuda" if use_cuda else "cpu", compute_type="float16" if use_cuda else "int8")
         except Exception as e:
             print(f"Note: faster-whisper unavailable ({e}), falling back to proportional cue timing.")
 
@@ -361,35 +393,48 @@ def main():
 
         text = seg["text"]
         spoken_text = apply_lexicon(seg.get("say", text), rules)
+        segment_rate = seg.get("rate", rate)
         manual_wav = os.path.join(audio_dir, f"{sid}.manual.wav")
         wav_path = os.path.join(audio_dir, f"{sid}.wav")
+        seg_audio_start = frame_cursor + lead_frames
+        preserved = seg.get("preservedRecording")
 
-        if os.path.exists(manual_wav):
+        if preserved:
+            words, captions, archived_cues = restore_recording(vdir, sid, preserved, wav_path, fps, seg_audio_start)
+            print(f"[audio] preserved source take {sid}")
+        elif os.path.exists(manual_wav):
             key = f"manual:{NORM_VERSION}:{os.path.getmtime(manual_wav)}"
             if cache.get(sid) != key or not os.path.exists(wav_path):
                 normalize_wav(manual_wav, wav_path)
                 cache[sid] = key
                 print(f"[audio] normalized manual recording {sid}")
         else:
-            key = sha(f"{NORM_VERSION}|{voice}|{rate}|{spoken_text}")
+            key = sha(f"{NORM_VERSION}|{voice}|{segment_rate}|{spoken_text}")
             if cache.get(sid) != key or not os.path.exists(wav_path):
                 mp3_path = os.path.join(audio_dir, f"{sid}.mp3")
-                asyncio.run(synth_edge(spoken_text, voice, rate, mp3_path))
+                asyncio.run(synth_edge(spoken_text, voice, segment_rate, mp3_path))
                 normalize_wav(mp3_path, wav_path)
                 os.remove(mp3_path)
                 cache[sid] = key
+                # A long episode may be interrupted during alignment or network synthesis.
+                # Save only completed, normalized takes so a retry reuses the same recording.
+                with open(cache_path + ".tmp", "w", encoding="utf-8") as snapshot:
+                    json.dump(cache, snapshot, ensure_ascii=False, indent=2)
+                os.replace(cache_path + ".tmp", cache_path)
                 print(f"[audio] synthesized paragraph {sid}")
 
         sec = wav_seconds(wav_path)
         audio_frames = math.ceil(sec * fps)
-        seg_audio_start = frame_cursor + lead_frames
-        words, captions = align_segment(whisper_model, wav_path, text, seg_audio_start, fps, sec)
+        if not preserved:
+            words, captions = align_segment(whisper_model, wav_path, text, seg_audio_start, fps, sec)
 
         qa = evaluate_audio_qa(sid, spoken_text, words, sec)
         cues_out[sid] = frame_cursor
         prev_cue = None
         for cname, anchor in seg.get("cues", {}).items():
-            if isinstance(anchor, (int, float)):
+            if preserved:
+                cframe = seg_audio_start + archived_cues[cname]
+            elif isinstance(anchor, (int, float)):
                 cframe = seg_audio_start + round(float(anchor) * fps)
             else:
                 spoken_anchor = apply_lexicon(str(anchor), rules)

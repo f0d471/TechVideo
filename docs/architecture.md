@@ -1,6 +1,6 @@
 # 引擎架构说明
 
-本工作站围绕**「确定性对象建模 + 瑞士工程制图单焦点时序展开 + 词级语音对齐」**构建，所有模块职责边界清晰、互不冲突。
+本页介绍单集 Remotion 引擎。当前两单元另有共享模型、分段剪辑与 Chromium 批量出片流程，详见[仓库地图](repository-map.md)。
 
 ## 1. 可执行对象建模与标准图版 (`videos/<id>/model/` + `defineModelSheet`)
 
@@ -23,10 +23,11 @@
 ## 3. 双轨语音、发音词典、词级对齐与音频质检 (`src/core/timeline.ts` + `tools/build_audio.py` + `tools/lexicon.json`)
 
 - `videos/<id>/script.json` 按呼吸自然的完整段落组织去 AI 味直白文案：`text` 专门用于干净标准的屏幕字幕与 `.srt`，同段可选字段 `say` 用于独立微调 TTS 停顿或英文边界。配置语义锚点 `cues: { "锚点名": "触发词组" }`。
+- 对已审查的旁白片段，段落可配置 preservedRecording，从原始单声道 PCM 逐样本复制切片并平移已有对齐。新配音仍由 Whisper 提取词级锚点。
 - 若存在 `videos/<id>/audio/<seg_id>.manual.wav` 则优先接入真人/克隆录音，否则结合 `tools/lexicon.json`（内置冒号转逗号停顿、`行 háng/xíng`、`着 zhuó`、`重 chóng`、`GeForce 256/8800`、`Ada/Fermi/AD102`、`XOR/tx/ty` 等术语规则）合成整段音频，并自动清理已废弃段落的孤儿音频缓存。
 - `normalize_wav()` 采用 `-65dB` 峰值门限并保留首尾 `60ms` 呼吸余量（`NORM_VERSION v2`），杜绝陈述句尾降调被静音裁剪吞字。
 - 本地 `faster-whisper` 提取字词级毫秒时间戳，`alignment_key()` 自动折叠同音注音与数字形态，结合 `SequenceMatcher` 将视觉 `text` 分句与语义 `cues` 精确映射到全局帧号；锚点缺失时立即报错阻断，同时输出 `build/audio_qa.json`（记录每段识别覆盖率、首尾 3 字匹配状态与告警），配合渲染前原生 `.wav` 多模态听审构成双重质检闭环。
-- 镜头组件通过 `useTimeline()` 调用 `at(cue)`、`progress(cue, duration, delay)`、`springAt(cue)` 驱动对象状态平滑演进。
+- 镜头组件通过 `useTimeline()` 调用 `at(cue)`、`progress(cue, duration, delay)`、`springAt(cue)` 驱动对象状态平滑演进。注意 `progress()` 默认带先快后慢的缓动（`Easing.bezier(0.22, 1, 0.36, 1)`）；需要线性行程（打字、沿轨滑动的位移）时显式传入第四个参数 `Easing.linear`。
 
 ## 4. 程序化微音效与母版响度工程 (`src/core/sfx.tsx` + `tools/synth_sfx.mjs` + `tools/master.mjs` + `tools/master.sh`)
 
@@ -39,3 +40,9 @@
 - `src/core/camera.tsx`（`<CameraRig>` / `<FocusGroup>`）：超大连续图纸的 2D/2.5D 平移推拉。
 - `src/core/graph.ts`（`useAutoLayout`）：基于 `ELKjs` 的大规模正交总线与有向图自动布线。
 - `src/core/stage3d.tsx` & `tools/blender_render.py`（`<Stage3D>` / `<BlenderClip>`）：帧同步 Three.js 实时三维场或 Blender Cycles 离线光追微距镜头。
+- **可选三维影棚**。以下工具供需要三维调度的镜头使用。
+  - `src/core/cameraPath.ts`：位姿纯函数——`evalCameraPath()`（关键帧求值）、`orbit()`、`projectPoint()`、`cssMatrix3d()`、`pathMaxStep()`。`cameraPath.test.mjs` 断言它与 three 透视相机逐点一致、CSS 3D 矩阵与投影重合、机位无跳变。
+  - `src/core/stage3d.tsx`：`<CinemaCamera pose>` 每次 render 按位姿摆相机；`<StudioLighting>` 把程序化柔光箱一次性烘焙成 PMREM 环境光（不联网、不下载 HDR，每台机器结果一致）；`<StudioFloor>`（`envMapIntensity` 只压低桌面自己的反射，不动照亮盖板的柔光箱）；`<StudioSlab>`（倒角薄板，信息载体的实体板身）；`<SiliconPackage>`（参数化封装：基板 + 贴片电容 + 金属盖或裸片，形态通用，上屏必须标注为示意）。
+  - `src/core/worldPlane.tsx`：`<WorldStage pose>` + `<WorldPlane>` 把 DOM 信息面贴进三维世界，`offset` 把信息面抬到板身前表面；`<WorldLabel>` 是始终朝向观众的标注。
+  - `src/core/studioTextures.ts`：`usePackageTextures()` 用固定种子程序化生成拉丝、裸片与刻字贴图，并等字体就绪后才放行渲染。
+  - 可用 projectPoint() 计算屏幕投影，核对标题与字幕安全区。

@@ -1,0 +1,34 @@
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
+name, driver_version
+NVIDIA GeForce RTX 4060 Laptop GPU, 616.87
+NVIDIA GeForce RTX 4060 Laptop GPU, pageableMemoryAccess=0
+n=8 after copy result[9]=FFFFFFFF (4294967295), guards=FFFFFFFF FFFFFFFF
+n=10 after synchronize before copy  result[9]=FFFFFFFF
+n=10 after copy result[9]=00000039 (57), guards=FFFFFFFF FFFFFFFF
+0 roundtrip 35.5833 ms value9=323
+0 resident 5.6427 ms value9=323
+1 resident 5.7404 ms value9=323
+1 roundtrip 34.7637 ms value9=323
+2 roundtrip 36.6878 ms value9=323
+2 resident 5.8676 ms value9=323
+3 resident 5.7863 ms value9=323
+3 roundtrip 36.2139 ms value9=323
+4 roundtrip 36.6134 ms value9=323
+4 resident 5.9481 ms value9=323
+5 resident 5.8998 ms value9=323
+5 roundtrip 36.8218 ms value9=323
+6 roundtrip 37.1683 ms value9=323
+6 resident 5.9028 ms value9=323
+7 resident 5.8172 ms value9=323
+7 roundtrip 35.6880 ms value9=323
+8 roundtrip 34.4293 ms value9=323
+8 resident 5.5219 ms value9=323
+9 resident 5.6491 ms value9=323
+9 roundtrip 35.1911 ms value9=323
+10 roundtrip 35.9654 ms value9=323
+10 resident 5.9043 ms value9=323
+median_ms 35.9654 5.8172 ratio 6.183

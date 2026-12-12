@@ -1,0 +1,20 @@
+{
+  "race": "mechanism",
+  "parts": "mechanism",
+  "select": "mechanism",
+  "tick": "detail",
+  "rounding": "detail",
+  "schedule": "mechanism",
+  "pipe": "detail",
+  "crossover": "detail",
+  "dynamic": "detail",
+  "silicon": "mechanism",
+  "array": "mechanism",
+  "grouping": "mechanism",
+  "twopass": "detail",
+  "warpform": "mechanism",
+  "warp96": "detail",
+  "warps": "mechanism",
+  "band": "mechanism",
+  "independent": "detail"
+}

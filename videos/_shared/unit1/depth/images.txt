@@ -1,0 +1,29 @@
+sm_89
+987528
+ELF file    1: hello.1.sm_89.cubin
+ELF file    2: hello.2.sm_89.cubin
+cuobjdump info    : No PTX file found to extract from '/tmp/tmp.HLsiIZBbhg/hello'. You may try with -all option.
+Hello from CPU
+GPU 0
+GPU 1
+GPU 2
+GPU 3
+compute_89
+979336
+cuobjdump info    : No ELF file found to extract from '/tmp/tmp.HLsiIZBbhg/hello'. You may try with -all option.
+PTX file    1: hello.1.sm_89.ptx
+Hello from CPU
+GPU 0
+GPU 1
+GPU 2
+GPU 3
+sm_89,compute_89
+987528
+ELF file    1: hello.1.sm_89.cubin
+ELF file    2: hello.2.sm_89.cubin
+PTX file    1: hello.1.sm_89.ptx
+Hello from CPU
+GPU 0
+GPU 1
+GPU 2
+GPU 3

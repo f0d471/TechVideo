@@ -1,0 +1,17 @@
+{
+  "seg1_cpp_to_nvcc": "mechanism",
+  "isa_decoder_wall": "mechanism",
+  "symbol": "detail",
+  "isa_bytes": "mechanism",
+  "hex": "mechanism",
+  "isa_decode": "detail",
+  "flags": "detail",
+  "isa_gpu_add": "mechanism",
+  "isa_contract": "mechanism",
+  "targets": "detail",
+  "linker": "detail",
+  "events": "detail",
+  "splitidx": "mechanism",
+  "walk": "detail",
+  "stride": "detail"
+}

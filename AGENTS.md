@@ -1,6 +1,14 @@
-# TechVideo Workstation (v2.0)
+# TechVideo 制作规范
 
 通用高质感 2D/3D 技术科普视频生成工作站。底层融合 **可执行硬件/系统对象建模引擎 (`model/`)** + **Remotion 4 (60fps 无损序列帧)** + **Three.js / React Three Fiber** + **Blender 无头物理渲染桥接** + **ELKjs 自动正交拓扑布局** + **整段语音与 faster-whisper 词级毫秒对齐引擎** + **程序化声音设计 (SFX)**。
+
+## 当前生产入口
+
+以计算机体系结构为中心，从软件行为、编译结果和可观察现象讲到硬件实现。说明部件的存储、计算、计数、选择或控制属性。对真实实现、实验观察、逻辑模型和教学简化分别标明边界。不得用推演替代实测。每集维护唯一讲稿和时轴。只保留现行交付物。
+
+[目录与命令](docs/repository-map.md) · [现行集号](videos/README.md) · [证据索引](docs/coverage.md)
+
+EP01–09 采用共享对象模型。下文独立单集的 model、objects、ModelSheet 对应单元共享模型、绘图函数和 Series.tsx。全单元的图版和正片共用计算过程。修改配音须按同样标准听审。当前单元批处理使用 tools/unit.mjs，以下 tv.mjs 命令用于通用独立工程。
 
 ## 核心架构与视觉原则
 
@@ -23,46 +31,15 @@
 7. **前后台词汇隔离约束（Frontstage Hygiene）**：对象编号（如 `OBJECT ①/④`、`模型对象`）、节拍序号（`Beat 3`）、仿真内部字段以及工作站方法论术语（如 `Object-First`、`硬件对象推演`、`Canonical Object`）仅允许出现在后台文档（`MODEL.md`）、对象图版（`ModelSheet.tsx`）与代码注释中，**严禁泄露到面向观众的正片画面（`Video.tsx` / `scenes/*.tsx`）**；正片眉标（`kicker`）与图题必须使用面向观众的真实领域/硬件名词与权威出处，优先使用与正文一致的中文加必要英文专有名词。
 8. **一手原图文献装裱与版权台账约束（Primary-Source Figures & Licensing）**：允许在关键认知节点通过 `src/core/figure.tsx` 的 `<FigurePlate>` 将一手原图（USPTO 公有领域专利线稿、CC0/CC-BY-SA 真实芯片裸片显微照 Die Shot、CC-BY 顶会论文配图或经典厂商官方文档引证图）引入正片以建立“论文感与真实硬件质感”，随后平滑衔接确定性矢量仿真。凡进入正片的外部原图，**必须在 `videos/<id>/model/refs/sources.json` 登记来源 URL、作者署名与许可类型**（优先绿灯宽松许可：`public-domain` / `cc0` / `cc-by` / `cc-by-sa` / `apache-2.0` / `mit`；极少数经典厂商图可按 `fair-use` 学术引证卡标注出处），严禁无出处网络截图混入正片。
 
-## 目录结构
+9. **教学顺序（现象 → 机制 → 抽象 → 应用）**：先给出可观察的真实问题或行为，再沿同一个具体对象拆解因果机制。用已经解释过的行为引出术语与通用规律，最后说明它对软件编程或硬件设计的实际影响。
+10. **语音、字幕与画面文字协同**：旁白解释因果；字幕完整呈现旁白；画面文字强调关键概念、定义和数据。同一术语或句子允许同时出现在三处，尤其适合解释字段、公式和定义。审片时检查文字遮挡、信息层次、无教学意义的堆叠与同屏焦点。
 
-```
-AGENTS.md              工作站架构原则与命令速查
-README.md              快速开始与项目概览
-docs/
-  architecture.md      引擎模块与接口参考
-  curriculum.md        《从零看懂 GPU 体系结构》正式系列定位、参考资料架与 20 集课程表
-  workflow.md          单集从真实结构查证、对象建模、配音对齐到母版出片的标准流程
-src/
-  core/
-    theme.ts           可插拔设计令牌与主题上下文（暖调档案纸 daylight 默认基准）
-    grainTexture.ts    预烘焙 64×64 静态 35mm 胶片颗粒 PNG 数据纹理
-    motion.tsx         单焦点节拍容器 StageBeat（自动注册页码）、0px 直角图版 CeramicCard 与固定报头 HeroHeading
-    figure.tsx         一手文献原图装裱组件 FigurePlate（支持 SVG 阴影聚光灯 spotlights、标注框与许可徽章）
-    figureMeta.ts      原图版权台账与许可校验纯函数（附 figure.test.mjs）
-    review.ts          页码解算、活跃锚点与等宽时间码/帧号格式化纯函数（附 review.test.mjs）
-    timeline.ts        词级/锚点 Cue 时间轴与物理弹簧插值引擎
-    camera.tsx         2D/2.5D 无限画布虚拟摄像机与景深焦点控制
-    stage3d.tsx        帧同步 Three.js/R3F 3D 舞台与 Blender 视频叠层组件
-    graph.ts           基于 ELKjs 的自动正交拓扑与硬件布线计算
-    sfx.tsx            程序化微音效与背景底噪编排组件
-    VideoShell.tsx     成片外壳与对象模型表（defineVideo / defineModelSheet）
-  Root.tsx             Remotion Composition 注册入口（正片与 <id>-model 图版）
-  index.ts             打包入口
-tools/
-  tv.mjs               统一命令行入口（含 model / audio / stills / review / render / master / make）
-  build_audio.py       双轨语音合成 + 无损静音修剪 + faster-whisper 对齐与 audio_qa 质检
-  lexicon.json         全局 GPU/IC/AI Infra 多音字、硬件型号与标点停顿发音词典
-  synth_sfx.mjs        纯 Node 程序化 48kHz WAV 微音效生成器
-  blender_render.py    Blender 无头 Cycles/EEVEE 渲染桥接辅助库
-  stills.mjs           指定 Cue 或帧号的高清抽帧检查工具
-  master.mjs           EBU R128 (-14 LUFS) 母版响度归一化与封装校验
-videos/
-  _shared/sfx/         生成的公共微音效库
-  _template/           含 model/ 对象建模脚手架的新剧集模板
-  registry.ts          剧集与对象模型表注册表
-```
+## 制作与核对
 
-## 常用命令
+在根目录运行 npm run typecheck、npm test、npm run audit:releases。改动镜头后对照实帧，检查文字遮挡、前后段衔接和音画同步。知识点或资料变更后更新对应来源台账及自测，并运行 node tools/coverage.mjs。
+
+## 独立单集工具
+
 
 ```bash
 npm run studio                                  # 启动 Remotion Studio 实时预览正片与 <id>-model 图版

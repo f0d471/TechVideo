@@ -1,0 +1,18 @@
+.version 8.0
+.target sm_89
+.address_size 64
+
+.visible .entry add_gpu(
+    .param .u64 input,
+    .param .u64 out
+) {
+    .reg .b32 %a, %b, %sum;
+    .reg .b64 %inAddr, %outAddr;
+    ld.param.u64 %inAddr, [input];
+    ld.param.u64 %outAddr, [out];
+    ld.global.volatile.u32 %a, [%inAddr];
+    ld.global.volatile.u32 %b, [%inAddr+4];
+    add.u32 %sum, %a, %b;
+    st.global.u32 [%outAddr], %sum;
+    ret;
+}

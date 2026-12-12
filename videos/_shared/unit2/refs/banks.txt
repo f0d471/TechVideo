@@ -1,0 +1,6 @@
+R1 R2 ready=1 done=00 grant=11 finish=1
+R1 R5 ready=1 done=00 grant=01 finish=0
+R1 R5 ready=0 done=01 grant=00 finish=0
+R1 R5 ready=1 done=01 grant=10 finish=1
+R1 R2 ready=1 done=00 grant=11 finish=1
+banks.sv:25: $finish called at 12 (1s)

@@ -47,12 +47,12 @@ export const StageBeat: React.FC<{
     });
   }
 
-  const enterOp = interpolate(f, [startF, startF + fadeInFrames], [0, 1], {
+  const enterOp = fadeInFrames === 0 ? Number(f >= startF) : interpolate(f, [startF, startF + fadeInFrames], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: editorialEaseOut,
   });
-  const enterGlide = interpolate(f, [startF, startF + Math.max(fadeInFrames, 16)], [0, 1], {
+  const enterGlide = fadeInFrames === 0 ? enterOp : interpolate(f, [startF, startF + Math.max(fadeInFrames, 16)], [0, 1], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
     easing: editorialEaseOut,
@@ -60,7 +60,7 @@ export const StageBeat: React.FC<{
 
   let exitProgress = 0;
   if (to !== undefined) {
-    exitProgress = interpolate(f, [endF - fadeOutFrames, endF], [0, 1], {
+    exitProgress = fadeOutFrames === 0 ? Number(f >= endF) : interpolate(f, [endF - fadeOutFrames, endF], [0, 1], {
       extrapolateLeft: 'clamp',
       extrapolateRight: 'clamp',
       easing: editorialEaseInOut,

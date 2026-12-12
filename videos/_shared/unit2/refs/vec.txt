@@ -1,0 +1,16 @@
+
+/tmp/tmp.ISWhFQIGSG/vec.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <add4>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	66 0f fe c1          	paddd  xmm0,xmm1
+   8:	c3                   	ret
+   9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000000010 <add1>:
+  10:	f3 0f 1e fa          	endbr64
+  14:	8d 04 37             	lea    eax,[rdi+rsi*1]
+  17:	c3                   	ret

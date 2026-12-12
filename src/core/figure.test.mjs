@@ -78,7 +78,7 @@ test('formatting helpers produce clean badges, attribution lines, and ref paths'
   assert.equal(formatLicenseBadge(src), 'CC0');
   assert.equal(formatAttributionLine(src), 'Wikimedia Commons · © Fritzchens Fritz');
   assert.equal(
-    resolveRefAssetPath('gpu-ep01-what-is-gpu', src.file),
-    'gpu-ep01-what-is-gpu/model/refs/gpu-die.jpg',
+    resolveRefAssetPath('unit1-01', src.file),
+    'unit1-01/model/refs/gpu-die.jpg',
   );
 });

@@ -1,0 +1,149 @@
+{
+  "file": "out/Unit01/02-一幅画怎样变成一道题.mp4",
+  "sha": "9710017d695aa95e11bf4f41dbf44825c24ace92925c397f9fb4993398584fdc",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "1401.100000",
+      "nb_frames": "84066"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1401.100000",
+      "nb_frames": "65678"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1401.100000",
+      "nb_frames": "29"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "3.200000"
+    },
+    {
+      "start_time": "3.200000",
+      "end_time": "25.600000"
+    },
+    {
+      "start_time": "25.600000",
+      "end_time": "71.783000"
+    },
+    {
+      "start_time": "71.783000",
+      "end_time": "118.800000"
+    },
+    {
+      "start_time": "118.800000",
+      "end_time": "197.967000"
+    },
+    {
+      "start_time": "197.967000",
+      "end_time": "249.417000"
+    },
+    {
+      "start_time": "249.417000",
+      "end_time": "284.267000"
+    },
+    {
+      "start_time": "284.267000",
+      "end_time": "352.100000"
+    },
+    {
+      "start_time": "352.100000",
+      "end_time": "385.300000"
+    },
+    {
+      "start_time": "385.300000",
+      "end_time": "453.333000"
+    },
+    {
+      "start_time": "453.333000",
+      "end_time": "501.967000"
+    },
+    {
+      "start_time": "501.967000",
+      "end_time": "534.850000"
+    },
+    {
+      "start_time": "534.850000",
+      "end_time": "600.133000"
+    },
+    {
+      "start_time": "600.133000",
+      "end_time": "631.350000"
+    },
+    {
+      "start_time": "631.350000",
+      "end_time": "668.617000"
+    },
+    {
+      "start_time": "668.617000",
+      "end_time": "711.217000"
+    },
+    {
+      "start_time": "711.217000",
+      "end_time": "763.083000"
+    },
+    {
+      "start_time": "763.083000",
+      "end_time": "792.667000"
+    },
+    {
+      "start_time": "792.667000",
+      "end_time": "818.417000"
+    },
+    {
+      "start_time": "818.417000",
+      "end_time": "893.417000"
+    },
+    {
+      "start_time": "893.417000",
+      "end_time": "928.183000"
+    },
+    {
+      "start_time": "928.183000",
+      "end_time": "973.750000"
+    },
+    {
+      "start_time": "973.750000",
+      "end_time": "1047.967000"
+    },
+    {
+      "start_time": "1047.967000",
+      "end_time": "1116.567000"
+    },
+    {
+      "start_time": "1116.567000",
+      "end_time": "1193.083000"
+    },
+    {
+      "start_time": "1193.083000",
+      "end_time": "1249.783000"
+    },
+    {
+      "start_time": "1249.783000",
+      "end_time": "1298.783000"
+    },
+    {
+      "start_time": "1298.783000",
+      "end_time": "1371.267000"
+    },
+    {
+      "start_time": "1371.267000",
+      "end_time": "1401.100000"
+    }
+  ]
+}

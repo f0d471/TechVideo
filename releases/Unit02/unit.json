@@ -1,0 +1,215 @@
+{
+  "sha": "04a082a95676a8c9bf6f3663a9ea2546ab75fcb8402b1caef4aea2ed6934864a",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "time_base": "1/90000",
+      "start_time": "0.000000",
+      "duration": "3105.034000",
+      "nb_frames": "186302"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_time": "0.000000",
+      "duration": "3105.033000",
+      "nb_frames": "145550"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "time_base": "1/1000",
+      "start_time": "0.000000",
+      "duration": "3105.034000",
+      "nb_frames": "45"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "68.167000"
+    },
+    {
+      "start_time": "68.167000",
+      "end_time": "138.750000"
+    },
+    {
+      "start_time": "138.750000",
+      "end_time": "207.217000"
+    },
+    {
+      "start_time": "207.217000",
+      "end_time": "277.400000"
+    },
+    {
+      "start_time": "277.400000",
+      "end_time": "349.300000"
+    },
+    {
+      "start_time": "349.300000",
+      "end_time": "416.450000"
+    },
+    {
+      "start_time": "416.450000",
+      "end_time": "485.750000"
+    },
+    {
+      "start_time": "485.750000",
+      "end_time": "557.683000"
+    },
+    {
+      "start_time": "557.683000",
+      "end_time": "628.250000"
+    },
+    {
+      "start_time": "628.250000",
+      "end_time": "694.233000"
+    },
+    {
+      "start_time": "694.233000",
+      "end_time": "759.483000"
+    },
+    {
+      "start_time": "759.483000",
+      "end_time": "826.500000"
+    },
+    {
+      "start_time": "826.500000",
+      "end_time": "891.100000"
+    },
+    {
+      "start_time": "891.100000",
+      "end_time": "962.733000"
+    },
+    {
+      "start_time": "962.733000",
+      "end_time": "1032.000000"
+    },
+    {
+      "start_time": "1032.000000",
+      "end_time": "1102.867000"
+    },
+    {
+      "start_time": "1102.867000",
+      "end_time": "1174.050000"
+    },
+    {
+      "start_time": "1174.050000",
+      "end_time": "1235.350000"
+    },
+    {
+      "start_time": "1235.350000",
+      "end_time": "1302.100000"
+    },
+    {
+      "start_time": "1302.100000",
+      "end_time": "1373.783000"
+    },
+    {
+      "start_time": "1373.783000",
+      "end_time": "1439.767000"
+    },
+    {
+      "start_time": "1439.767000",
+      "end_time": "1514.483000"
+    },
+    {
+      "start_time": "1514.483000",
+      "end_time": "1582.900000"
+    },
+    {
+      "start_time": "1582.900000",
+      "end_time": "1654.217000"
+    },
+    {
+      "start_time": "1654.217000",
+      "end_time": "1724.217000"
+    },
+    {
+      "start_time": "1724.217000",
+      "end_time": "1794.967000"
+    },
+    {
+      "start_time": "1794.967000",
+      "end_time": "1858.583000"
+    },
+    {
+      "start_time": "1858.583000",
+      "end_time": "1928.333000"
+    },
+    {
+      "start_time": "1928.333000",
+      "end_time": "1998.333000"
+    },
+    {
+      "start_time": "1998.333000",
+      "end_time": "2063.733000"
+    },
+    {
+      "start_time": "2063.733000",
+      "end_time": "2132.067000"
+    },
+    {
+      "start_time": "2132.067000",
+      "end_time": "2198.133000"
+    },
+    {
+      "start_time": "2198.133000",
+      "end_time": "2267.617000"
+    },
+    {
+      "start_time": "2267.617000",
+      "end_time": "2340.917000"
+    },
+    {
+      "start_time": "2340.917000",
+      "end_time": "2406.233000"
+    },
+    {
+      "start_time": "2406.233000",
+      "end_time": "2467.833000"
+    },
+    {
+      "start_time": "2467.833000",
+      "end_time": "2535.583000"
+    },
+    {
+      "start_time": "2535.583000",
+      "end_time": "2600.350000"
+    },
+    {
+      "start_time": "2600.350000",
+      "end_time": "2677.550000"
+    },
+    {
+      "start_time": "2677.550000",
+      "end_time": "2743.550000"
+    },
+    {
+      "start_time": "2743.550000",
+      "end_time": "2818.167000"
+    },
+    {
+      "start_time": "2818.167000",
+      "end_time": "2888.767000"
+    },
+    {
+      "start_time": "2888.767000",
+      "end_time": "2963.733000"
+    },
+    {
+      "start_time": "2963.733000",
+      "end_time": "3032.683000"
+    },
+    {
+      "start_time": "3032.683000",
+      "end_time": "3105.033000"
+    }
+  ]
+}

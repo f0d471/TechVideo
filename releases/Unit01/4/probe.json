@@ -1,0 +1,157 @@
+{
+  "file": "out/Unit01/04-第十个数.mp4",
+  "sha": "1fb578b09169eab08bc1861737730bc673ccbd547455efaa91b290e84e971195",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "1446.684000",
+      "nb_frames": "86801"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1446.683000",
+      "nb_frames": "67815"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "1446.684000",
+      "nb_frames": "31"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "3.200000"
+    },
+    {
+      "start_time": "3.200000",
+      "end_time": "28.933000"
+    },
+    {
+      "start_time": "28.933000",
+      "end_time": "51.633000"
+    },
+    {
+      "start_time": "51.633000",
+      "end_time": "95.750000"
+    },
+    {
+      "start_time": "95.750000",
+      "end_time": "128.967000"
+    },
+    {
+      "start_time": "128.967000",
+      "end_time": "164.400000"
+    },
+    {
+      "start_time": "164.400000",
+      "end_time": "200.217000"
+    },
+    {
+      "start_time": "200.217000",
+      "end_time": "229.167000"
+    },
+    {
+      "start_time": "229.167000",
+      "end_time": "257.683000"
+    },
+    {
+      "start_time": "257.683000",
+      "end_time": "288.533000"
+    },
+    {
+      "start_time": "288.533000",
+      "end_time": "319.000000"
+    },
+    {
+      "start_time": "319.000000",
+      "end_time": "369.050000"
+    },
+    {
+      "start_time": "369.050000",
+      "end_time": "421.400000"
+    },
+    {
+      "start_time": "421.400000",
+      "end_time": "494.000000"
+    },
+    {
+      "start_time": "494.000000",
+      "end_time": "535.217000"
+    },
+    {
+      "start_time": "535.217000",
+      "end_time": "601.833000"
+    },
+    {
+      "start_time": "601.833000",
+      "end_time": "646.567000"
+    },
+    {
+      "start_time": "646.567000",
+      "end_time": "705.567000"
+    },
+    {
+      "start_time": "705.567000",
+      "end_time": "771.267000"
+    },
+    {
+      "start_time": "771.267000",
+      "end_time": "841.750000"
+    },
+    {
+      "start_time": "841.750000",
+      "end_time": "904.717000"
+    },
+    {
+      "start_time": "904.717000",
+      "end_time": "941.950000"
+    },
+    {
+      "start_time": "941.950000",
+      "end_time": "986.183000"
+    },
+    {
+      "start_time": "986.183000",
+      "end_time": "1033.550000"
+    },
+    {
+      "start_time": "1033.550000",
+      "end_time": "1071.767000"
+    },
+    {
+      "start_time": "1071.767000",
+      "end_time": "1139.850000"
+    },
+    {
+      "start_time": "1139.850000",
+      "end_time": "1216.100000"
+    },
+    {
+      "start_time": "1216.100000",
+      "end_time": "1287.300000"
+    },
+    {
+      "start_time": "1287.300000",
+      "end_time": "1337.517000"
+    },
+    {
+      "start_time": "1337.517000",
+      "end_time": "1408.633000"
+    },
+    {
+      "start_time": "1408.633000",
+      "end_time": "1446.683000"
+    }
+  ]
+}

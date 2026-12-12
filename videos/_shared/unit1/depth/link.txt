@@ -1,0 +1,26 @@
+gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+0000000000000000 T main
+                 U puts
+
+/tmp/tmp.HLsiIZBbhg/a.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # f <main+0xf>
+			b: R_X86_64_PC32	.rodata-0x4
+   f:	48 89 c7             	mov    rdi,rax
+  12:	e8 00 00 00 00       	call   17 <main+0x17>
+			13: R_X86_64_PLT32	puts-0x4
+  17:	b8 00 00 00 00       	mov    eax,0x0
+  1c:	5d                   	pop    rbp
+  1d:	c3                   	ret
+
+/tmp/tmp.HLsiIZBbhg/a.o:     file format elf64-x86-64
+
+Contents of section .rodata:
+ 0000 47505500                             GPU.            

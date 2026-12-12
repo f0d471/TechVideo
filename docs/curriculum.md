@@ -3,19 +3,19 @@
 > **定位与技术栈坐标**：以**计算机体系结构（Computer Architecture）**为中轴，贯通**五层全栈垂直路径**：
 > 1. **AI 框架与算法层**（PyTorch `tensor.to("cuda")` / 算子串联）
 > 2. **CUDA C++ 编程模型层**（`__global__`、`<<<grid, block>>>`、`cudaMalloc` / `cudaMemcpy`）
-> 3. **编译与双指令集层**（`nvcc` 前端分流 $\to$ Host `x86/ARM` + Device `PTX/SASS`）
-> 4. **主机-设备系统互连层**（CPU 五级流水 `MEM` 访存 $\to$ MMIO 地址译码门铃 + PCIe DMA 突发搬运）
+> 3. **编译与目标指令集层**（本例主机 x86-64，设备 sm_89，区分 PTX、原生编码与 SASS）
+> 4. **主机与设备互连层**（指针可访问性、复制与同步、命令队列和 DMA 路径示意）
 > 5. **GPU 微架构与数字电路层**（GigaThread 调度器 $\to$ SM 流水线 / 寄存器堆 / SRAM / 显存控制器）
 >
-> **前置依赖声明**：零 CUDA 前置假设。观众只需掌握**基础 C/C++（`for` 循环、指针、函数）**与**本科计算机组成原理（CPU 五级流水线 `IF → ID → EX → MEM → WB` 与内存地址）**。不设单集时长上限，围绕单一核心母模型由第一性物理约束一步步推导长出全部软硬件抽象，严禁凭空跳出未解释名词。
+> **前置依赖**　第一单元从数组、循环、函数和指针出发，不要求先学 CUDA 或某种流水线。
 >
-> **美术与工艺基准**：以第 1 集 [videos/gpu-ep01-what-is-gpu/](../videos/gpu-ep01-what-is-gpu/) 为统一基准——暖调档案纸墨画布（`#F3F1EC` / `#0C0E12`）、`0px` 凌厉直角、固定左上角 `34px` 报头、`1808px` 满幅单焦点舞台、白底黑字 `0px` 字幕条、按抽象层级精准选配的一手原图（编译管线、微架构框图、Nsight 时序波形、二维时空矩阵与论文级解析坐标图），去 AI 味直白陈述文案与体系结构科学定量闭环。
+> **当前制作记录**　[第一单元](unit1-architecture.md) · [第二单元](unit2-architecture.md) · [目录与版本关系](repository-map.md)。纸墨背景、封装与工程示意共享空间，技术标签和字幕可重复强化重点。EP01–09 的 ID 与 Studio 合成及实际工程目录一致。
 
 ---
 
 ## 一、系列叙事原则：第一性原理纵向穿透四步法
 
-1. **真实任务与物理死胡同（Anchor & Physical Wall）**：死死锚定观众已懂的单一母模型（C++ 代码或 CPU 五级流水线与总线），让旧模型亲自撞上性能、带宽或译码死胡同，逼出新抽象层诞生的必要性。
+1. **先呈现可复现的现象**　先展示源代码和运行结果，再拆解产生结果的机制，最后归纳可迁移的原则。
 2. **AI Infra / 软件演化（Minimal Language & API Extension）**：从零行基础写起，展示开发者最少需要补充哪些关键字、寄存器内置变量或运行时接口来绕开硬件限制。
 3. **体系结构与数字 IC 硬件落地（Microarchitecture, Assembly & Signal Trace）**：沿着软件指令或访存请求向下穿透，打开硬件黑盒与真实汇编（流水线级间寄存器、写使能谓词、MMIO 地址比较器、DMA 状态机、调度器、SRAM Bank、交叉开关、脉动阵列等），严禁多段文字框 PPT 化。
 4. **科学图表定量闭环（Analytical & Empirical Closure）**：使用论文级解析坐标图、二维 Core×Cycle 时空矩阵或 Nsight Systems 多轨时序图给出精确定量结论（禁用慢速玩具进度条伪装实测）。
@@ -41,26 +41,28 @@
 
 ## 三、总课程表（6 个单元 · 21 集）
 
-> **设计逻辑**：第一单元（Ep 01–04）零假设打穿全局认知与 CUDA 第一课（硬件分工 → 演进与全局架构 → 从 C++ 到核函数与汇编 → 从 CPU 五级流水看透 MMIO 与 DMA）；第二、三单元（Ep 05–13）深入 SIMT 核心内部与五级存储层次；第四、五单元（Ep 14–16）覆盖图形专用硬件与驱动命令环；第六单元（Ep 17–21）直击 Roofline、Warp Shuffle、Tensor Core、TMA GEMM 与多卡 NVLink 集合通信。
+> **设计逻辑**：第一单元（Ep 01–04）零假设打穿全局认知与 CUDA 第一课（硬件分工 → 演进与全局架构 → 从 C++ 到核函数与汇编 → 设备内存与数据回传）；第二、三单元（Ep 05–13）深入 SIMT 核心内部与五级存储层次；第四、五单元（Ep 14–16）覆盖图形专用硬件与驱动命令环；第六单元（Ep 17–21）直击 Roofline、Warp Shuffle、Tensor Core、TMA GEMM 与多卡 NVLink 集合通信。
 
 ### 第一单元：GPU 是什么？从零建立全局与 CUDA 基础（Ep 01 – 04）
 
 | 集号 | 剧集 ID | 标题 | 核心问题、软件契约与硬件对象 | 主要公开参考资料 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Ep 01** | `gpu-ep01-what-is-gpu`（已成片 · 基准） | **GPU 到底是什么？为什么有了 CPU 还要造一块 GPU** | 5 行 C 串行依赖 vs 256 像素照片替换；CUDA Guide Fig.1 硅片面积占比；单块入门核函数与 `for` 循环对照；Hill & Marty (2008) 波拉克定律解析曲线定量权衡；H100 SM 调度器与 5 组片上常驻多线程延迟隐藏 | CUDA Guide Ch.1、PMPP Ch.1、Hill & Marty (2008)、NVIDIA H100 SM 原图 |
-| **Ep 02** | `gpu-ep02-gpu-evolution-map` | **GPU 的前世今生：从画像素的显卡到通用并行处理器** | 固定管线（NV10）→ 分离可编程（G70/G71）→ 统一着色器与原生通用计算（G80 / Fermi）；二维 32 Core × 30 Cycle 时空占用矩阵揭露 33.3% 气泡；AD102 全芯片方位地图；Fermi/Ada SM 内部数据通路（取指/调度/寄存器/标量与 Tensor 阵列）及桌面/数据中心/移动端架构参数矩阵 | Lindholm (2008)、Nickolls & Dally (2010)、Fermi & Ada 白皮书、Arm GPU Training、PMPP Ch.1 |
-| **Ep 03** | `gpu-ep03-c-to-cuda` | **从 C++ 到第一段 CUDA 程序：编译分流、核函数与线程坐标** | 五层全栈地图定位；`hello.cpp` → `hello.cu`；CPU vs GPU `ID` 译码级不兼容逼出 `__global__` / `__device__` / `__host__` 与 `nvcc` 双路线编译打包；`hello_gpu<<<1,4>>>()` 缺少 `cudaDeviceSynchronize()` 无输出的同步陷阱；C++ `for` 循环时间域到单块 `threadIdx.x` 特殊寄存器空间展开；多块拼装 `blockIdx.x * blockDim.x + threadIdx.x`、向上取整 `(N+B-1)/B` 与 `if (i < N)` 写使能谓词；逐行拆解 `cuobjdump` 真实 PTX/SASS 指令（`S2R` / `IMAD` / `ISETP` / `@!P0 STG`）；传入 CPU `malloc` 指针触发 `cudaErrorIllegalAddress` 报错收尾 | CUDA Guide Ch.2 & 4、CUDA Best Practices (`CUDA-components`)、NVCC Docs、PMPP Ch.2 |
-| **Ep 04** | `gpu-ep04-host-device-flow` | **数据怎样跨过主板进显卡：从五级流水看透 Host、Device、MMIO 与 DMA** | 从 Ep 03 `IllegalAddress` 出发，抱定 CPU 五级流水线（`IF→ID→EX→MEM→WB`）+ 系统总线：PCIe `25 GB/s` vs 显存 `1,000 GB/s`（`40×`）物理墙逼出独立 VRAM；C 栈帧与二级指针 `&d_A` 回写显存地址；`MEM` 级访存与地址区间比较器揭示 MMIO 门铃寄存器与异步发射本质（对照 `sync-vs-async`）；CPU PIO 卡死对比 GPU DMA 拷贝引擎突发搬运（`cudaMemcpy` H2D/D2H + Fence + `cudaFree`）；完整 36 行 `vecAdd.cu` 与 Nsight Systems 四轨并发时序图；`K = 1..100` 算子串联论文级标度曲线（PyTorch 常驻原理 `29.3×` 加速） | CUDA Guide Ch.2 (`heterogeneous-programming`)、Best Practices (`sync-vs-async`, `timeline-comparison`)、PMPP Ch.2、计组 5 级流水与总线模型 |
+| **Ep 01** | `unit1-01` | **谁能先动手？** | 累加、归约与逐项加法。用同一批数据推导延迟、吞吐、并行上限、访存和线程束。 | CUDA Programming Guide、Best Practices Guide §4.1.3.1 |
+| **Ep 02** | `unit1-02` | **一幅画，怎样变成一道题？** | 从覆盖、插值和深度测试到统一着色、纹理计算、核函数、网格与 SM。 | Vulkan、GPU Gems 2 第 31 章、Fermi 白皮书 |
+| **Ep 03** | `unit1-03` | **一行加法的旅程** | x86-64 指令逐位译码、设备反汇编、函数限定符、nvcc、打印同步、线程坐标与越界退出。 | Intel SDM、CUDA Binary Utilities、[实验](../videos/unit1-03/model/refs/full/) |
+| **Ep 04** | `unit1-04` | **第十个数** | 显式分配、指针与复制、同步和数据可见性、控制与数据通路、八步驻留实验。 | CUDA Runtime API、[实机记录](../videos/unit1-04/model/refs/measured.txt) |
 
 ### 第二单元：并行执行模型与 SIMT 核心内部（Ep 05 – 09）
 
+[成片与证据](unit2-architecture.md)　源目录按集号使用 unit2-05 至 unit2-09，共享动画和实测记录在 videos/_shared/unit2。EP10 起为选题规划。
+
 | 集号 | 剧集 ID | 标题 | 核心问题、软件契约与硬件对象 | 主要公开参考资料 |
 | :--- | :--- | :--- | :--- | :--- |
-| **Ep 05** | `gpu-ep05-grid-block-sm` | **成千上万个线程怎么管：Grid、Block 与 SM 的硬件派发** | 软件三级索引（Thread / Block / Grid）与硬件实体（Core / SM / GPU）的精确映射；GigaThread Engine 全局分发器如何按寄存器与共享内存预算把 Block 派发到空闲 SM | CUDA Guide Ch.2、PMPP Ch.3–4、Fermi 白皮书 |
-| **Ep 06** | `gpu-ep06-simd-simt-warp` | **一条指令驱动 32 条线程：标量、SIMD、SIMT 与 Warp** | 为什么 GPU 不给每条线程配独立取指译码器；32 线程组成 Warp 共享前端与 PC，用硬件数据通路对比标量核、CPU SIMD 向量单元与 GPU SIMT 阵列 | ETH Mutlu Lec 29–30、Aamodt Ch.2、Vortex RTL |
-| **Ep 07** | `gpu-ep07-warp-scheduler` | **如何用多线程掩盖访存延迟：Warp 调度器、记分牌与驻留率** | 零开销上下文切换（常驻 Warp 状态全在片上寄存器堆）；Warp Scheduler、Scoreboard 依赖检查与多 Warp 交错发射流水线；驻留率（Occupancy）与硬件资源上限 | PMPP Ch.4、Aamodt Ch.3、Vortex `VX_issue` |
-| **Ep 08** | `gpu-ep08-branch-divergence` | **线程遇到 `if-else` 怎么办：活跃掩码与重汇聚机制** | SIMT 分支发散的吞吐代价；Active Mask（执行掩码）、经典 SIMT Reconvergence Stack 与 Volta 之后独立线程调度（ITS）微架构 | Aamodt Ch.3、PMPP Ch.4、Volta / Ada 白皮书 |
-| **Ep 09** | `gpu-ep09-regfile-collector` | **SM 计算核心内部：分体寄存器堆、操作数收集器与执行单元** | 为什么单颗 SM 能装下 65,536 个 32 位寄存器；多 Bank 单端口寄存器堆、Operand Collector 拼装操作数与仲裁冲突，送入 INT32 / FP32 / SFU 执行管线 | Aamodt Ch.3、Vortex `VX_execute` |
+| **Ep 05** | `unit2-05` | **成千上万个线程怎么管：Grid、Block 与 SM 的硬件派发** | 区分工作坐标与采样位置，实测块分布，结合 Fermi 的 GigaThread 和资源预算解释完整块的驻留条件 | CUDA Guide Ch.2、PMPP Ch.3–4、Fermi 白皮书 |
+| **Ep 06** | `unit2-06` | **一条指令驱动 32 条线程：标量、SIMD、SIMT 与 Warp** | 从标量和 SIMD 过渡到 SIMT，实测束内位置与交换。区分成组执行与每线程的独立进度 | ETH Mutlu Lec 29–30、Aamodt Ch.2、Vortex RTL |
+| **Ep 07** | `unit2-07` | **如何用多线程掩盖访存延迟：Warp 调度器、记分牌与驻留率** | 常驻线程束之间的选择、记分牌依赖检查、下游背压和交接条件，区分理论驻留率与实际发射 | PMPP Ch.4、Aamodt Ch.3、Vortex `VX_issue` |
+| **Ep 08** | `unit2-08` | **线程遇到 `if-else` 怎么办：活跃掩码与重汇聚机制** | SIMT 分支发散的吞吐代价；Active Mask（执行掩码）、经典 SIMT Reconvergence Stack 与 Volta 之后独立线程调度（ITS）微架构 | Aamodt Ch.3、PMPP Ch.4、Volta / Ada 白皮书 |
+| **Ep 09** | `unit2-09` | **SM 计算核心内部：分体寄存器堆、操作数收集器与执行单元** | 为什么单颗 SM 能装下 65,536 个 32 位寄存器；以 Vortex 的分体存储与独立读写端口为例，检查操作数收集、仲裁和重试，再对照 Ada 的运算资源分类 | Aamodt Ch.3、Vortex `VX_execute` |
 
 ### 第三单元：存储层次与片上片外数据搬运（Ep 10 – 13）
 

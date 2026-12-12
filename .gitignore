@@ -3,7 +3,6 @@ out/
 models/
 .cache/
 .agents/
-.claude/
 tools/env.local.json
 tools/__pycache__/
 videos/_shared/sfx/*.wav
@@ -12,3 +11,4 @@ videos/*/audio/*.mp3
 videos/*/audio/cache.json
 videos/*/renders/
 videos/*/build/captions.srt
+videos/_shared/media/

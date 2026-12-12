@@ -1,0 +1,2 @@
+add_cpu(10,20)=30
+RAX=0x000000000000001e, arithmetic flags mask=0x004

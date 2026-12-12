@@ -1,0 +1,37 @@
+++ mktemp -d
++ work=/tmp/tmp.qKqlcXtyGw
++ nvcc --version
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Jun_09_02:43:40_PM_PDT_2026
+Cuda compilation tools, release 13.3, V13.3.73
+Build cuda_13.3.r13.3/compiler.38244171_0
++ cuobjdump --version
+cuobjdump: NVIDIA (R) fat binary listing tool
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Fri_Nov__7_07:23:37_PM_PST_2025
+Cuda compilation tools, release 13.1, V13.1.80
+Build cuda_13.1.r13.1/compiler.36836380_0
++ nvidia-smi --query-gpu=name,driver_version --format=csv
+name, driver_version
+NVIDIA GeForce RTX 4060 Laptop GPU, 616.87
++ nvcc -O2 -arch=sm_89 hello.cu -o /tmp/tmp.qKqlcXtyGw/hello
++ cuobjdump -lelf /tmp/tmp.qKqlcXtyGw/hello
++ cuobjdump -lptx /tmp/tmp.qKqlcXtyGw/hello
++ /tmp/tmp.qKqlcXtyGw/hello
++ /tmp/tmp.qKqlcXtyGw/hello sync
++ nvcc -O2 -arch=sm_89 vector.cu -o /tmp/tmp.qKqlcXtyGw/vector
++ cuobjdump -sass -fun vecAdd /tmp/tmp.qKqlcXtyGw/vector
+cuobjdump warning : Function listed in --function 'vecAdd' not found
++ cuobjdump -ptx /tmp/tmp.qKqlcXtyGw/vector
++ /tmp/tmp.qKqlcXtyGw/vector
++ cat direct.txt sync.txt result.txt
+Hello from CPU
+Hello from CPU
+GPU 0
+GPU 1
+GPU 2
+GPU 3
+pageableMemoryAccess=0 maxThreadsPerBlock=1024
+n=8 B=8 C = 30 33 36 39 42 45 48 51 FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFF
+n=10 B=4 C = 30 33 36 39 42 45 48 51 54 57 FFFFFFFF FFFFFFFF

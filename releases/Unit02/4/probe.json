@@ -1,0 +1,69 @@
+{
+  "file": "out/Unit02/08-分支之后，谁还在执行.mp4",
+  "sha": "c273f7973b3e5432ac4ac69b03209292e45d5698fd9297df0c565196117ef470",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "609.250000",
+      "nb_frames": "36555"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "609.250000",
+      "nb_frames": "28560"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "609.250000",
+      "nb_frames": "9"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "69.750000"
+    },
+    {
+      "start_time": "69.750000",
+      "end_time": "139.750000"
+    },
+    {
+      "start_time": "139.750000",
+      "end_time": "205.150000"
+    },
+    {
+      "start_time": "205.150000",
+      "end_time": "273.483000"
+    },
+    {
+      "start_time": "273.483000",
+      "end_time": "339.550000"
+    },
+    {
+      "start_time": "339.550000",
+      "end_time": "409.033000"
+    },
+    {
+      "start_time": "409.033000",
+      "end_time": "482.333000"
+    },
+    {
+      "start_time": "482.333000",
+      "end_time": "547.650000"
+    },
+    {
+      "start_time": "547.650000",
+      "end_time": "609.250000"
+    }
+  ]
+}

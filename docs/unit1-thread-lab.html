@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<title>第十列归谁算？ · 第一单元动态分镜</title>
+<style>
+body{margin:0;background:#222a2c;color:#faf7ed;font:18px "Microsoft YaHei",sans-serif}main{max-width:1440px;margin:auto}svg{display:block;background:radial-gradient(ellipse at 62% 32%,#fffdf5,#ebe6da);width:100%}text{fill:#263638;text-anchor:middle} .mono{font: bold 28px Consolas,monospace}nav{display:flex;gap:10px;align-items:center;padding:12px;flex-wrap:wrap}button,select{background:#fff9e8;padding:7px 14px;border:0;font:inherit;cursor:pointer}input{flex:1;min-width:110px}small{display:block;padding:0 14px 12px;color:#ccd1cb}a{color:inherit}
+</style><main>
+<svg viewBox="0 0 1440 810" id="scene"></svg>
+<nav><button id="play">播放</button><button id="prev">上一步</button><button id="next">下一步</button><input type="range" id="time" min="0" step=".01" value="0" aria-label="时间"><span id="clock"></span>每块线程数<select id="size"><option>4</option><option>5</option><option>6</option></select></nav>
+<small>教学分镜 · 连线表示下标对应关系，弧线不表示硬件布线或调度顺序。数据取自 <a href="../videos/unit1-04/model/refs/observe.cu">observe.cu 第 6–26 行</a>，每块 5、6 个线程是供比较的推演。<a href="https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html">CUDA Programming Guide §1.2</a></small>
+</main><script>
+const $=id=>document.getElementById(id), blue='#235e83',red='#af4135',green='#266c52',ink='#263638',gray='#687475'
+function story(w){
+ const b=Math.floor(9/w),j=9%w,n=Math.ceil(10/w)
+ return [
+ [0,'十列数，怎么算？','今天咱们给十个人算总分。上面是笔试成绩，下面是面试成绩。','每人一列，最左边那列的编号是 0。'],
+ [8,'第十个人要等第一个人吗？','你看最右边这个人，笔试 19 分，面试 38 分，加起来是 57 分。','哪怕左边九个人的成绩都还没送来，他的总分也照样能算。'],
+ [18,'同一行代码，换一个人再算一遍','既然谁也不用等谁，咱们就把算总分的办法写一次。','轮到谁，就把 i 换成谁的编号。'],
+ [26,'每一份计算都有自己的 i','在 CUDA 里，可以让同一段代码跑很多份。每一份执行，咱们就叫它一个线程。','这里你算你的第 0 列，我算我的第 9 列。咱俩用的公式一样，手里的 i 却不同。'],
+ [39,'如果还得找出最高分呢？','假如还要评出每个班的最高分，光看自己的成绩就不够了。','可以让一组线程先把各自的总分写到共享内存里，等大家都写完，再由其中一个找出最高分。'],
+ [53,'这样的一组线程叫线程块','算个人总分用不着互相等。咱们先借这个例子，看看分组以后怎么认人。','为了让你看清编号，每块只放 '+w+' 个线程。凑够十份工作，一共得开 '+n+' 个块。'],
+ [65,'只认组内编号，哪几列会漏掉？','麻烦来了。每个块都从零开始编号。假如拿这个号直接当列号，','每个块的第一个线程都会去找第 0 列。右边那几列呢？根本没人管。'],
+ [77,'先找到这一块从哪儿开始','所以还得看看自己在哪一块。块号也从零算起。','第 '+b+' 号块前面有 '+b+' 个整块，每块 '+w+' 个位置。跳过这 '+b*w+' 个位置，就到了这一块的开头。'],
+ [88,'再往右数 '+j+' 格','这时再看块内编号。块内第 '+j+' 号线程往右数 '+j+' 格，刚好落在第 9 列。','你看，还是刚才那两门成绩，19 加 38，得到 57。'],
+ [98,n*w>10?'多出来的位置怎么办？':'这次刚好分完了','列号得小于十，才有这个人的成绩。',n*w>10?'剩下的线程也启动了，可一检查列号，就会跳过这一行加法。':'每列都有人算，也没有多余的线程。换成每块四个试试看。'],
+ [108,'换个分法，第十个人的总分会变吗？','试着换一下每块的线程数。你能先猜出，谁会接手第 9 列吗？','分组变了，找人的办法没变。只要找到同一列，算出来的总分就一样。']
+ ]}
+function render(t,w){
+ const rows=story(w),k=rows.findLastIndex(r=>t>=r[0]),[start,title,a,b]=rows[k],u=t-start,
+ total=Math.ceil(10/w)*w,base=9-9%w,dx=118,X=i=>180+i*dx,T=i=>720+(i-(total-1)/2)*100+(Math.floor(i/w)-(total/w-1)/2)*36
+ const ease=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)}
+ let s=''
+ function txt(x,y,v,z=26,c=ink,attr=''){s+='<text x="'+x+'" y="'+y+'" font-size="'+z+'" style="fill:'+c+'" '+attr+'>'+String(v).replaceAll('<','&lt;')+'</text>'}
+ function path(d,c=gray,p=2,attr=''){s+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+p+'" '+attr+'/>'}
+ txt(720,76,title,46,ink,'font-weight="bold"')
+ for(let i=0;i<10;i++){
+ const x=X(i),focus=i===9&&k!==6&&k!==0||k===6&&i===0||k===7&&i===base
+ if(focus)s+='<rect x="'+(x-51)+'" y="108" width="102" height="216" fill="'+(k===6?'#f7d7ca':'#f4dc9c')+'"/>'
+ txt(x,141,i,23,gray)
+ const c=k===6&&i>=w?'#a29f96':blue
+ txt(x,196,10+i,39,c);txt(x,249,20+2*i,39,c)
+ path('M'+(x-42)+' 265h84',ink)
+ const done=i===9&&(k===1&&u>4||k>=2&&k<6||k===8&&u>4)||k>=9&&u>(i/7)
+ txt(x,311,done?30+3*i:'·',38,done?green:gray)
+ }
+ ;['列号','笔试','面试','总分'].forEach((l,i)=>txt(76,141+i*55,l,24))
+ if(k<2)txt(720,499,k===0?'每个人只用自己的两门成绩':u>4?'19  +  38  =  57':'19  +  38',52,ink)
+ else if(k<5){
+ txt(720,413,'C[i] = A[i] + B[i]',41,ink,'font-family="Consolas"')
+ for(let i=0;i<10;i++){
+ let p=ease((u-(i===9?0:i*.35))*.9)
+ if(k===2&&i!==9&&i!==0)continue
+ if(k===4)p=1
+ s+='<g opacity="'+p+'" transform="translate('+X(i)+' '+(525+24*(1-p))+')">'
+ path('M-45 -32v64h90v-64',blue,3);txt(0,10,'i='+i,29,blue);s+='</g>'
+ }
+ if(k===4){
+ const count=Math.min(10,Math.floor(Math.max(0,u-6)*2))
+ for(let i=0;i<10;i++)txt(X(i),602,i<count?30+i*3:'·',28,i===9&&u>12?green:blue)
+ txt(720,656,count<10?'同一块里的十个线程把总分写进共享内存':u>12?'比较完这十个数，最高分是 57':'全组到齐，才开始比较',26)
+ }else txt(720,621,k===2?'i 决定读哪两个数，也决定把答案写到哪里':k===3?'十份执行可以分批进行':'线程可以分组，组内可以合作',28)
+ }else{
+ for(let b=0;b<total/w;b++){
+ const x=T(b*w)-45,d=(w-1)*100+90
+ path('M'+x+' 476v62h'+d+'v-62',b*w===base?blue:gray,3)
+ txt(x+d/2,575,'块 '+b,25)
+ }
+ for(let i=0;i<total;i++){
+ const x=T(i),j=i%w,bad=k===6&&j===0,skip=i>=10&&k>=9,hot=k===7?i===base:i===9
+ const c=skip||bad?red:hot?blue:gray
+ txt(x,514,skip?'× '+j:j,30,c)
+ const show=k===6?bad:k===7?i===base:k===8?i===9:k>=9&&i<10
+ if(show){
+ const to=X(bad?0:i),p=ease((u-(bad?i/w*.42:k>=9?i*.12:0))/1.5)
+ path('M'+x+' 476 C'+x+' 385 '+to+' 420 '+to+' 330',c,hot||bad?4:1.7,'pathLength="1" stroke-dasharray="1" stroke-dashoffset="'+(1-p)+'"')
+ }
+ }
+ if(k===7||k===8)path('M'+(X(0)-52)+' 342v18h'+(base*dx-14)+'v-18',blue,3)
+ txt(720,637,k===5?'每个块里的编号都从 0 开始':k===6?'同一个 0，指向了同一列':k===7?Math.floor(9/w)+' × '+w+' = '+base:'i = '+Math.floor(9/w)+' × '+w+' + '+9%w+' = 9'+(k>=9?'　　条件  i < 10　✓':''),32,k===6?red:blue)
+ }
+ const line=u<((rows[k+1]?.[0]??119)-start)*.5?a:b
+ let lines=[line];if(line.length>29){let pos=Array.from(line, (v,i)=>'。，？'.includes(v)?i:-1).filter(i=>i>6&&i<line.length-5).sort((a,b)=>Math.abs(a-line.length/2)-Math.abs(b-line.length/2))[0]??21;lines=[line.slice(0,pos+1),line.slice(pos+1)]}
+ lines.forEach((v,i)=>txt(720,lines.length===1?740:718+i*46,v,31))
+ $('scene').innerHTML=s;$('time').value=t;$('clock').textContent=Math.floor(t)+' / 119 秒'
+}
+let t=0,origin=0,running=false
+function draw(){render(t,+$('size').value)}
+function seek(v){t=Math.max(0,Math.min(119,v));origin=performance.now()-t*1000;draw()}
+function tick(){if(!running)return;t=Math.min(119,(performance.now()-origin)/1000);draw();if(t>=119)stopPlay();else requestAnimationFrame(tick)}
+function stopPlay(){running=false;$('play').textContent='播放'}
+$('play').onclick=()=>{if(running)return stopPlay();seek(t===119?0:t);running=true;$('play').textContent='暂停';tick()}
+$('time').max=119;$('time').oninput=e=>seek(+e.target.value)
+$('size').onchange=()=>seek(t<53?108:t)
+$('next').onclick=()=>seek(story(4).find(r=>r[0]>t)?.[0]??119)
+$('prev').onclick=()=>seek(story(4).findLast(r=>r[0]<t-.2)?.[0]??0)
+seek(Number(location.hash.slice(1))||0)
+</script></html>

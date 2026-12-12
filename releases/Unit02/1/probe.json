@@ -1,0 +1,69 @@
+{
+  "file": "out/Unit02/05-块号决定在哪执行吗.mp4",
+  "sha": "6d4f989cd1951fbc53eb066c822519f11c802c0f675181c41314ef69e69afa01",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "628.250000",
+      "nb_frames": "37695"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "628.250000",
+      "nb_frames": "29451"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "628.250000",
+      "nb_frames": "9"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "68.167000"
+    },
+    {
+      "start_time": "68.167000",
+      "end_time": "138.750000"
+    },
+    {
+      "start_time": "138.750000",
+      "end_time": "207.217000"
+    },
+    {
+      "start_time": "207.217000",
+      "end_time": "277.400000"
+    },
+    {
+      "start_time": "277.400000",
+      "end_time": "349.300000"
+    },
+    {
+      "start_time": "349.300000",
+      "end_time": "416.450000"
+    },
+    {
+      "start_time": "416.450000",
+      "end_time": "485.750000"
+    },
+    {
+      "start_time": "485.750000",
+      "end_time": "557.683000"
+    },
+    {
+      "start_time": "557.683000",
+      "end_time": "628.250000"
+    }
+  ]
+}

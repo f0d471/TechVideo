@@ -1,0 +1,142 @@
+[
+  {
+    "id": "nv-cuda-components",
+    "file": "CUDA-components.png",
+    "figLabel": "Fig. 01",
+    "title": "CUDA Toolkit 与驱动组件分层",
+    "citation": "NVIDIA CUDA C++ Best Practices Guide (Ch. 2, CUDA Components)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-best-practices-guide/_images/CUDA-components.png"
+  },
+  {
+    "id": "nvcc-compilation-flow",
+    "file": "cuda-compilation-from-cu-to-executable.png",
+    "figLabel": "Fig. 02",
+    "title": "NVCC 官方双分支编译轨迹",
+    "citation": "NVIDIA CUDA Compiler Driver NVCC (Compilation Trajectory)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-compiler-driver-nvcc/_images/cuda-compilation-from-cu-to-executable.png"
+  },
+  {
+    "id": "nv-grid-of-blocks",
+    "file": "grid-of-thread-blocks.png",
+    "figLabel": "Fig. 03",
+    "title": "Grid of Thread Blocks 层次框图",
+    "citation": "NVIDIA CUDA C++ Programming Guide (Ch. 2, Thread Hierarchy)",
+    "license": "fair-use",
+    "licenseDetail": "Academic Ref · NVIDIA Docs",
+    "url": "https://docs.nvidia.com/cuda/archive/12.3.0/cuda-c-programming-guide/_images/grid-of-thread-blocks.png"
+  },
+  {
+    "id": "picazo-grey-studio-window-shadow",
+    "file": "grey-studio-window-shadow.webp",
+    "figLabel": "Backdrop",
+    "title": "浅灰窗光摄影棚",
+    "citation": "Picazo · Grey studio with a window shadow",
+    "author": "Picazo",
+    "license": "licensed-stock",
+    "licenseDetail": "Picazo free backgrounds license · personal and commercial design use, attribution optional",
+    "url": "https://picazo.io/backgrounds/studio/grey-studio-window-shadow"
+  },
+  {
+    "id": "01b-x86-add",
+    "file": "01b-v2/objdump.txt",
+    "figLabel": "01B Ref",
+    "title": "x86-64 ADD 与 ModRM",
+    "citation": "Intel 64 and IA-32 SDM · Vol. 1/2",
+    "author": "Intel",
+    "license": "fair-use",
+    "licenseDetail": "Official reference and locally generated experimental evidence",
+    "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html"
+  },
+  {
+    "id": "01b-nvidia-add",
+    "file": "01b-v2/nvdisasm.txt",
+    "figLabel": "01B Ref",
+    "title": "NVIDIA Ada sm_89 IADD3",
+    "citation": "NVIDIA CUDA Binary Utilities · Ada instruction set, nvdisasm and cuobjdump",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Official reference and locally generated experimental evidence",
+    "url": "https://docs.nvidia.com/cuda/cuda-binary-utilities/"
+  },
+  {
+    "id": "01b-isa-arm",
+    "file": "01b-v2/architecture-notes.md",
+    "figLabel": "01B Ref",
+    "title": "ISA 与微架构",
+    "citation": "Arm ISA Glossary",
+    "author": "Arm",
+    "license": "fair-use",
+    "licenseDetail": "Official reference and locally generated experimental evidence",
+    "url": "https://www.arm.com/glossary/isa"
+  },
+  {
+    "id": "01b-ptx-isa",
+    "file": "01b-v2/architecture-notes.md",
+    "figLabel": "01B Ref",
+    "title": "NVIDIA PTX 虚拟 ISA",
+    "citation": "NVIDIA Parallel Thread Execution ISA · Introduction",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Official reference and locally generated experimental evidence",
+    "url": "https://docs.nvidia.com/cuda/parallel-thread-execution/"
+  },
+  {
+    "id": "cuda-host-device",
+    "file": "full/hello.cu",
+    "figLabel": "EP03",
+    "title": "函数目标、启动配置和线程坐标",
+    "citation": "CUDA Programming Guide 2.1",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Reference only. Code, command logs and diagrams produced locally.",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/intro-to-cuda-cpp.html"
+  },
+  {
+    "id": "cuda-trajectory",
+    "file": "full/hello-images.txt",
+    "figLabel": "EP03",
+    "title": "设备映像与主机编译",
+    "citation": "NVCC §3 Compilation Trajectory",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Reference only. Code, command logs and diagrams produced locally.",
+    "url": "https://docs.nvidia.com/cuda/cuda-compiler-driver-nvcc/index.html"
+  },
+  {
+    "id": "cuda-output",
+    "file": "full/sync.txt",
+    "figLabel": "EP03",
+    "title": "printf 缓冲区与同步",
+    "citation": "CUDA C++ Programming Guide §7.34.2",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Reference only. Code, command logs and diagrams produced locally.",
+    "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html#limitations"
+  },
+  {
+    "id": "cuda-vector",
+    "file": "full/vector.sass.txt",
+    "figLabel": "EP03",
+    "title": "sm_89 向量加法反汇编",
+    "citation": "CUDA Binary Utilities · cuobjdump",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Reference only. Code, command logs and diagrams produced locally.",
+    "url": "https://docs.nvidia.com/cuda/cuda-binary-utilities/"
+  },
+  {
+    "id": "cuda-attributes",
+    "file": "full/result.txt",
+    "figLabel": "EP03",
+    "title": "系统内存的可访问性",
+    "citation": "CUDA Programming Guide 2.6",
+    "author": "NVIDIA",
+    "license": "fair-use",
+    "licenseDetail": "Reference only. Code, command logs and diagrams produced locally.",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html"
+  }
+]

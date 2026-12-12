@@ -1,0 +1,5 @@
+Hello from CPU
+GPU 0
+GPU 1
+GPU 2
+GPU 3

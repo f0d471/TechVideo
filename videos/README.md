@@ -1,9 +1,17 @@
-# Episodes
+# 九集视频工程
 
-| ID | Title | Status |
-| --- | --- | --- |
-| `gpu-ep01-what-is-gpu` | GPU 到底是什么？为什么有了 CPU 还要造一块 GPU | Mastered · Series Benchmark (1080p60 · 283.2s · 16,990 frames · -14.0 LUFS) |
-| `gpu-ep02-gpu-evolution-map` | GPU 的前世今生：从画像素的显卡到通用并行处理器 | Mastered (1080p60 · 432.4s · 25,945 frames · -14.0 LUFS) |
-| `gpu-ep03-c-to-cuda` | 从 C++ 到第一段 CUDA 程序：编译分流、核函数与线程坐标 | Mastered · Single-Focus v2 (1080p60 · 420.2s · 25,212 frames · -14.0 LUFS) |
-| `gpu-ep04-host-device-flow` | 数据怎样跨过主板进显卡：从五级流水看透 Host、Device、MMIO 与 DMA | Mastered · Single-Focus v2 (1080p60 · 443.9s · 26,631 frames · -14.0 LUFS) |
-| `gpu-bank-swizzle` | GPU 共享内存 Bank 冲突与 XOR 异或编址 | Legacy Demo · Audio v2 Remastered (1080p60 · 222.2s) |
+[仓库地图](../docs/repository-map.md) · [逐章讲稿入口](../docs/coverage.md) · [第一单元](../docs/unit1-architecture.md) · [第二单元](../docs/unit2-architecture.md)
+
+每一行对应一个 Studio 合成，后缀 -model 对应同集图版。
+
+| ID | 标题 | 章节 | 帧数 |
+| --- | --- | ---: | ---: |
+| [unit1-01](unit1-01/script.json) | 谁能先动手？ | 30 | 84476 |
+| [unit1-02](unit1-02/script.json) | 一幅画，怎样变成一道题？ | 29 | 84066 |
+| [unit1-03](unit1-03/script.json) | 一行加法的旅程 | 36 | 87997 |
+| [unit1-04](unit1-04/script.json) | 第十个数 | 31 | 86801 |
+| [unit2-05](unit2-05/script.json) | 块号决定在哪执行吗？ | 9 | 37695 |
+| [unit2-06](unit2-06/script.json) | 一条指令，三十二份状态 | 9 | 36426 |
+| [unit2-07](unit2-07/script.json) | 谁来填满等待的时间？ | 9 | 37394 |
+| [unit2-08](unit2-08/script.json) | 分支之后，谁还在执行？ | 9 | 36555 |
+| [unit2-09](unit2-09/script.json) | 加法器怎样拿到两个数？ | 9 | 38232 |

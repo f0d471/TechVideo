@@ -7,3 +7,15 @@
 *.mp4 binary
 *.wav binary
 *.mp3 binary
+
+# Preserve exact compiler and simulator output including column padding.
+videos/_shared/unit1/depth/events.txt -text -whitespace
+videos/_shared/unit1/depth/link.txt -text -whitespace
+videos/_shared/unit2/refs/*.sass -text -whitespace
+videos/unit1-03/model/refs/01b-v2/cubin-elf.txt -text -whitespace
+videos/unit1-03/model/refs/01b-v2/cuobjdump.txt -text -whitespace
+videos/unit1-03/model/refs/full/vector.ptx.txt -text -whitespace
+videos/unit1-03/model/refs/full/vector.sass.txt -text -whitespace
+videos/unit1-04/model/refs/observed.sass.txt -text -whitespace
+*.cubin binary
+*.webp binary

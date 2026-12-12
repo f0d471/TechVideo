@@ -7,6 +7,7 @@ export type SourceLicense =
   | 'cc-by-sa'
   | 'apache-2.0'
   | 'mit'
+  | 'licensed-stock'
   | 'fair-use';
 
 export type FigureSource = {
@@ -35,6 +36,7 @@ export const VALID_LICENSES: readonly SourceLicense[] = [
   'cc-by-sa',
   'apache-2.0',
   'mit',
+  'licensed-stock',
   'fair-use',
 ];
 
@@ -45,6 +47,7 @@ const DEFAULT_LICENSE_BADGE: Record<SourceLicense, string> = {
   'cc-by-sa': 'CC BY-SA',
   'apache-2.0': 'Apache-2.0',
   mit: 'MIT',
+  'licensed-stock': 'Stock License',
   'fair-use': 'Academic Ref',
 };
 

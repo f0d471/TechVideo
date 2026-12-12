@@ -1,0 +1,18 @@
+{
+  "lens": "mechanism",
+  "vertex": "mechanism",
+  "camera": "detail",
+  "halfplane": "mechanism",
+  "increment": "detail",
+  "perspective": "detail",
+  "texel": "mechanism",
+  "depthtest": "detail",
+  "imbalance": "mechanism",
+  "unified": "mechanism",
+  "gather": "detail",
+  "sm": "mechanism",
+  "partition": "detail",
+  "matrix": "detail",
+  "packing": "mechanism",
+  "capacity": "detail"
+}

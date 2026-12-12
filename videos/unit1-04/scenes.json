@@ -1,0 +1,18 @@
+{
+  "location": "mechanism",
+  "wait": "mechanism",
+  "ordering": "mechanism",
+  "streams2": "detail",
+  "devices": "mechanism",
+  "control": "mechanism",
+  "ring": "mechanism",
+  "bytes": "detail",
+  "read_control": "detail",
+  "emit": "detail",
+  "volume": "mechanism",
+  "pins": "mechanism",
+  "three": "detail",
+  "sweep": "detail",
+  "atlas": "mechanism",
+  "traffic": "mechanism"
+}

@@ -1,0 +1,69 @@
+{
+  "file": "out/Unit02/07-谁来填满等待的时间.mp4",
+  "sha": "b381d3a6cdd4090b510024cc09bb8e722b1c15c8752cbf0902d707058e58b9ad",
+  "programs": [],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "60/1",
+      "start_time": "0.000000",
+      "duration": "623.234000",
+      "nb_frames": "37394"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "623.233000",
+      "nb_frames": "29216"
+    },
+    {
+      "codec_name": "bin_data",
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "623.234000",
+      "nb_frames": "9"
+    }
+  ],
+  "chapters": [
+    {
+      "start_time": "0.000000",
+      "end_time": "66.750000"
+    },
+    {
+      "start_time": "66.750000",
+      "end_time": "138.433000"
+    },
+    {
+      "start_time": "138.433000",
+      "end_time": "204.417000"
+    },
+    {
+      "start_time": "204.417000",
+      "end_time": "279.133000"
+    },
+    {
+      "start_time": "279.133000",
+      "end_time": "347.550000"
+    },
+    {
+      "start_time": "347.550000",
+      "end_time": "418.867000"
+    },
+    {
+      "start_time": "418.867000",
+      "end_time": "488.867000"
+    },
+    {
+      "start_time": "488.867000",
+      "end_time": "559.617000"
+    },
+    {
+      "start_time": "559.617000",
+      "end_time": "623.233000"
+    }
+  ]
+}
