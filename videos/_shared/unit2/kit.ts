@@ -1,4 +1,4 @@
-import {c,rect,screen,text,center,line,ink,gray,blue,green,clay,gold,ivory,bench,tile,arrow,label,dot} from '../unit1/ink';
+import {c,rect,screen,text,center,line,ink,gray,blue,green,clay,gold,ivory,bench,tile,arrow,label} from '../unit1/ink';
 import {seq} from './sim';
 import type {Scene} from '../unit1/model';
 export * from '../unit1/ink';

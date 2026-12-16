@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {books,lessons} from '../videos/_shared/unit1/reading.mjs';
 const raw=process.env.TECHVIDEO_GPU_ARCHIVE||'../Raw/AI_Infra/GPU_Architecture';
 const sum=b=>createHash('sha256').update(b).digest('hex');
-export function inventory(unit){
+export function inventory(unit,{legacy=false}={}){
  const list=new Set(['tools/provenance.mjs','tools/catalog.mjs','tools/release.mjs','tools/unit.mjs','tools/build_audio.py','tools/lexicon.json','package-lock.json','tools/render.mjs','tools/sound.mjs','tools/prepare.mjs','tools/join.mjs','videos/_shared/unit1/export.ts','videos/_shared/unit1/ink.ts','videos/_shared/unit1/model.ts','videos/_shared/unit1/draw.ts','videos/unit1-03/model/refs/grey-studio-window-shadow.webp']);
  for(const d of ['videos/_shared/unit'+unit,...fs.globSync('videos/unit'+unit+'-*')]){
   for(const file of fs.globSync(d+'/**/*',{withFileTypes:false})){
@@ -13,9 +13,11 @@ export function inventory(unit){
   }
  }
  for(const f of fs.globSync('videos/unit1-02/model/refs/*.png'))list.add(f.replaceAll('\\','/'));
+ if(!legacy)for(const f of ['videos/_shared/caption.ts','config/editorial/language.json','tools/editorial.mjs','tools/lineage.mjs','tools/shots.mjs','tools/encoding.mjs','src/core/workload.ts'])list.add(f);
  const archive=new Set();
  if(unit===1){
   list.add('tools/sources.mjs');
+  for(const k of ['cuda','hill','eth'])archive.add(books[k]);
   for(const p of lessons.flatMap(l=>l.proof)){
    if(p.book)archive.add(books[p.book]);
    if(p.file?.startsWith('vortex/'))archive.add('05_open_rtl/'+p.file);

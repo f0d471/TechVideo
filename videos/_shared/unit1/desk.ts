@@ -1,3 +1,4 @@
+import {drawCaption} from '../caption';
 import {c,init,ground,finish,rect,line,text,center,screen,blue,ink,clay,ivory,gold,gray,green,arrow} from './ink';
 import {smooth,type Scene} from './model';
 type Evidence={title:string,file:string,code?:string,picture?:string,img?:HTMLImageElement,n?:number};
@@ -123,7 +124,7 @@ function diagram(k:number,q:number,t:number){
  ['芯片','集群','分区','寄存器','共享'],[],['源函数','-O0','-O2','实测'],['源码','设备','打包','查询','映像'],['条件','比较','退出','复查'],['初始化','同步','回传','推算'],[],['指南','换址','计时','预测','核算']
  ][k];
  const step=w/stages.length;
- stages.forEach((v,i)=>{
+ stages.forEach((_v,i)=>{
  const a=x+i*step;
  if(i)line(a-step*.5,666,a+step*.5,666,'#7b8990',2);
  });
@@ -163,9 +164,6 @@ export function desk(ctx:CanvasRenderingContext2D,bg:HTMLImageElement,s:Scene,l:
 
  text(['论文模型 · 理想均分','开源实现 · 非 NVIDIA RTL','接口逻辑推演','跨代对照','逻辑框图 · 非芯片版图','行主序 · 零起点','x86-64 · GCC 15.2','手册 13.5  /  实验 13.3.73','sm_89 · vecAdd','独立分配 · 同步回传','开源实现 · 状态推演','RTX 4060 Laptop · WSL'][l.k],1822,902,25,gray,'right',646);
  finish();
- if(s.cap){
-  const v=s.cap.text;c.font='500 38px "Inter","Noto Sans SC"';const w=Math.min(1740,c.measureText(v).width+70);
-  rect(960-w/2,975,w,75,'#102330f5');rect(960-w/2,975,6,75,gold);center(v,960,1011,38,ivory,w-44);
- }
+ drawCaption(c,s.cap?.text);
  c.restore();
 }

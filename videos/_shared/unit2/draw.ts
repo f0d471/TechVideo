@@ -1,5 +1,6 @@
+import {drawCaption} from '../caption';
 import {state,smooth} from '../unit1/model';
-import {init,c,ground,finish,rect,title,center,ivory,ink,blue,gold} from './kit';
+import {init,c,ground,finish,title} from './kit';
 import {dispatch} from './dispatch';
 import {warpView} from './warp';
 import {issue} from './issue';
@@ -14,8 +15,7 @@ export function unit2(ctx:CanvasRenderingContext2D,bg:HTMLImageElement,m:VideoMa
  c.save();c.globalAlpha=.62+.38*smooth((f-s.start)/28);c.translate(0,12*(1-smooth((f-s.start)/33)));
  [dispatch,warpView,issue,branch,operand][s.ep-5]({...s,u,r});c.restore();
  finish();
- if(s.cap){const v=s.cap.text;c.font='500 38px Inter,"Noto Sans SC"';const w=Math.min(1740,c.measureText(v).width+70);
- rect(960-w/2,975,w,75,'#102330f5');rect(960-w/2,975,6,75,gold);center(v,960,1011,38,ivory,w-44)}
+ drawCaption(c,s.cap?.text);
  c.restore()
 }
 export function frames2(m:VideoManifest){

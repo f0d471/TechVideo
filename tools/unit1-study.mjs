@@ -6,7 +6,7 @@ const data=originals(dest);
 for(const topic of data){
  const ep=topic.ep,folder='unit1-0'+ep;
  const manifest=edition(ep);
- const part=manifest.segments.find(s=>s.id==='read_'+topic.cue);
+ const part=manifest.segments.find(s=>s.id===(topic.segId??('read_'+topic.cue)));
  if(!part)throw Error(topic.cue);
  topic.from=part.startFrame/manifest.fps;
  topic.to=(part.startFrame+part.durationFrames)/manifest.fps;

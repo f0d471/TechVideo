@@ -1,7 +1,7 @@
 import {type Scene,seq} from '../model';
-import {c,line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,screen,bench,poly,grad} from '../ink';
-import {colors,script,stack} from './draw';
-import {depthWeight,memorySegments,ringOffset} from './sim';
+import {c,line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,poly} from '../ink';
+import {colors,script} from './draw';
+import {depthWeight} from './sim';
 export function optics(s:Scene){
 const {q,t,id}=s;
 if(id==='camera'||id==='perspective'){

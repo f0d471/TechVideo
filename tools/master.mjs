@@ -5,7 +5,7 @@ import crypto from 'node:crypto';
 import {spawnSync} from 'node:child_process';
 import {buildDir, findBin, loadManifest, outDir, sh} from './common.mjs';
 
-export const masterEpisode = (id) => {
+export const masterEpisode = async (id) => {
   const ffmpeg = findBin('ffmpeg');
   const ffprobe = findBin('ffprobe');
   const raw = path.join(outDir(id), 'raw.mp4');
@@ -65,7 +65,9 @@ export const masterEpisode = (id) => {
     {encoding: 'utf8'},
   ).stdout.trim();
 
-  const sha = crypto.createHash('sha256').update(fs.readFileSync(fin)).digest('hex');
+  const digest = crypto.createHash('sha256');
+  for await (const chunk of fs.createReadStream(fin)) digest.update(chunk);
+  const sha = digest.digest('hex');
   const report = [
     `master    ${fin}`,
     `sha256    ${sha}`,

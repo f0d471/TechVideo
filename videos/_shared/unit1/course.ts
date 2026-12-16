@@ -1,5 +1,5 @@
-import {seq,smooth,type Scene} from './model';
-import {c,ink,green,blue,gray,ivory,clay,gold,line,rect,center,text,arrow,dot,tile,poly,label,halftone} from './ink';
+import {seq,type Scene} from './model';
+import {c,ink,green,blue,gray,ivory,clay,line,rect,center,text,arrow,tile,poly,label} from './ink';
 import {postscript} from './postscript';
 import {optics} from './optics';
 import {transfer} from './transfer';

@@ -1,0 +1,178 @@
+{
+  "question": {
+    "why": "CPU 与 GPU 如何处理同一幅画",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "introduce": {
+      "CPU": "中央处理器",
+      "GPU": "图形处理器"
+    }
+  },
+  "books": {
+    "why": "三份原件分别回答什么问题",
+    "source": "S10 S01 S04",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "route": {
+    "why": "程序如何影响硬件选择",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "point": {
+    "why": "相邻像素的独立性",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "数据依赖",
+    "definition": "如果一次计算需要使用另一次计算产生的结果，这两次计算之间就存在数据依赖",
+    "introduce": {
+      "数据并行": "同时执行相同的操作，每个单元处理不同的数据"
+    }
+  },
+  "sum": {
+    "why": "循环中总和的读写顺序",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "循环携带依赖",
+    "definition": "一次循环使用了之前循环产生的数据"
+  },
+  "tree": {
+    "why": "归约如何缩短依赖路径",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "归约",
+    "definition": "把多个输入逐步合并成一个结果，称为归约"
+  },
+  "race": {
+    "why": "单次延迟和持续吞吐量",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "吞吐率",
+    "definition": "单位时间内完成的工作量叫作吞吐率",
+    "introduce": {
+      "延迟": "从输入就绪到得到结果所需的时间",
+      "一拍": "一个周期简称一拍"
+    }
+  },
+  "chain": {
+    "why": "串行累加限制并行度",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "cpu": {
+    "why": "缓存和调度如何减少等待",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "缓存",
+    "definition": "缓存是一块容量较小、访问速度较快的存储器",
+    "introduce": {
+      "乱序执行": "提前执行这条加法",
+      "缓存命中": "直接从缓存中读取它"
+    }
+  },
+  "figure": {
+    "why": "多条数据通路如何共享控制",
+    "source": "S10 §3.1 · S04 p6",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "budget": {
+    "why": "核心数量与速度的取舍",
+    "source": "S01",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "fraction": {
+    "why": "并行比例影响总时间",
+    "source": "S01",
+    "subject": [
+      "核心"
+    ],
+    "term": "并行部分",
+    "definition": "并行部分占原来执行时间"
+  },
+  "cross": {
+    "why": "两种面积方案的临界条件",
+    "source": "S01",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "wait": {
+    "why": "等待期间如何执行其他计算",
+    "source": "S04",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "延迟隐藏",
+    "definition": "调度其他已经具备输入的工作"
+  },
+  "supply": {
+    "why": "读写量限制像素处理速度",
+    "source": "S10 · 读写字节模型",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "带宽",
+    "definition": "单位时间内能够传输的数据量叫作带宽"
+  },
+  "limit": {
+    "why": "固定准备时间决定加速上限",
+    "source": "S01",
+    "subject": [
+      "CPU",
+      "GPU"
+    ],
+    "term": "阿姆达尔定律",
+    "definition": "阿姆达尔定律描述了程序中一部分工作加速后，整个程序能快多少"
+  },
+  "transfer": {
+    "why": "批量和数据位置如何影响选择",
+    "source": "S04",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  },
+  "answer": {
+    "why": "图像处理与图像生成",
+    "source": "S10",
+    "subject": [
+      "CPU",
+      "GPU"
+    ]
+  }
+}

@@ -3,103 +3,31 @@
     "ep": 1,
     "k": 0,
     "j": 0,
-    "frame": 29949,
-    "heading": "每幅图花掉多少面积？",
-    "ref": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf · PDF 3"
-  },
-  {
-    "ep": 1,
-    "k": 0,
-    "j": 1,
-    "frame": 30809,
-    "heading": "四倍面积换来多少速度？",
-    "ref": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf · PDF 3"
-  },
-  {
-    "ep": 1,
-    "k": 0,
-    "j": 2,
-    "frame": 31587,
-    "heading": "八成工作可以分开做",
-    "ref": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf · PDF 3"
-  },
-  {
-    "ep": 1,
-    "k": 0,
-    "j": 3,
-    "frame": 32573,
-    "heading": "把并行比例改成 96%",
+    "frame": 28971,
+    "heading": "同样一块面积，为什么不全做大核？",
     "ref": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf · PDF 3"
   },
   {
     "ep": 1,
     "k": 1,
     "j": 0,
-    "frame": 65114,
-    "heading": "驻留以后还缺什么？",
+    "frame": 65452,
+    "heading": "读请求已经发出，哪条加法能动？",
     "ref": "02_nvidia_cuda_docs/CUDA_C_Programming_Guide.pdf · PDF 162"
   },
   {
     "ep": 1,
-    "k": 1,
-    "j": 1,
-    "frame": 66057,
-    "heading": "把未完成的写入记下来",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard_table.sv L133-140"
-  },
-  {
-    "ep": 1,
-    "k": 1,
-    "j": 2,
-    "frame": 66878,
-    "heading": "什么时候允许释放？",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard_table.sv L79,108-111"
-  },
-  {
-    "ep": 1,
-    "k": 1,
-    "j": 3,
-    "frame": 67754,
-    "heading": "时钟边沿保存下一状态",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard_table.sv L303-310"
-  },
-  {
-    "ep": 1,
     "k": 2,
     "j": 0,
-    "frame": 72421,
-    "heading": "操作数齐了就能走吗？",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard_table.sv L268-275"
-  },
-  {
-    "ep": 1,
-    "k": 2,
-    "j": 1,
-    "frame": 73269,
-    "heading": "谁能参加仲裁？",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard.sv L169-172"
-  },
-  {
-    "ep": 1,
-    "k": 2,
-    "j": 2,
-    "frame": 73996,
-    "heading": "选中了，出口却堵着",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard.sv L223-227"
-  },
-  {
-    "ep": 1,
-    "k": 2,
-    "j": 3,
-    "frame": 74704,
-    "heading": "怎样数真正的交接？",
-    "ref": "vortex/hw/rtl/core/VX_scoreboard.sv L232"
+    "frame": 70395,
+    "heading": "就绪、选中和真正发射差在哪一步？",
+    "ref": "vortex/hw/rtl/core/VX_scoreboard.sv"
   },
   {
     "ep": 2,
     "k": 3,
     "j": 0,
-    "frame": 127149,
+    "frame": 124818,
     "heading": "哪些工作可以互借资源？",
     "ref": "01_nvidia_whitepapers/NVIDIA_Fermi_GF100_Whitepaper.pdf · PDF 4"
   },
@@ -107,7 +35,7 @@
     "ep": 2,
     "k": 3,
     "j": 1,
-    "frame": 128012,
+    "frame": 125681,
     "heading": "统一之后还剩什么？",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 8"
   },
@@ -115,7 +43,7 @@
     "ep": 2,
     "k": 3,
     "j": 2,
-    "frame": 128698,
+    "frame": 126367,
     "heading": "改写着色程序",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 8"
   },
@@ -123,7 +51,7 @@
     "ep": 2,
     "k": 3,
     "j": 3,
-    "frame": 129456,
+    "frame": 127125,
     "heading": "如果只放大三角形呢？",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 8"
   },
@@ -131,7 +59,7 @@
     "ep": 2,
     "k": 4,
     "j": 0,
-    "frame": 142901,
+    "frame": 140570,
     "heading": "先找到中央的二级缓存",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 7"
   },
@@ -139,7 +67,7 @@
     "ep": 2,
     "k": 4,
     "j": 1,
-    "frame": 143723,
+    "frame": 141392,
     "heading": "从一个集群往里数",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 8"
   },
@@ -147,7 +75,7 @@
     "ep": 2,
     "k": 4,
     "j": 2,
-    "frame": 144572,
+    "frame": 142241,
     "heading": "取数、计算、写回",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 11"
   },
@@ -155,7 +83,7 @@
     "ep": 2,
     "k": 4,
     "j": 3,
-    "frame": 145574,
+    "frame": 143243,
     "heading": "一个分区能存多少字节？",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 11"
   },
@@ -163,7 +91,7 @@
     "ep": 2,
     "k": 4,
     "j": 4,
-    "frame": 146345,
+    "frame": 144014,
     "heading": "分清两笔容量预算",
     "ref": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf · PDF 11"
   },
@@ -171,7 +99,7 @@
     "ep": 2,
     "k": 5,
     "j": 0,
-    "frame": 156061,
+    "frame": 153730,
     "heading": "从右边箭头开始读",
     "ref": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf · PDF 34"
   },
@@ -179,7 +107,7 @@
     "ep": 2,
     "k": 5,
     "j": 1,
-    "frame": 156890,
+    "frame": 154559,
     "heading": "先算列，再算行",
     "ref": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf · PDF 34"
   },
@@ -187,7 +115,7 @@
     "ep": 2,
     "k": 5,
     "j": 2,
-    "frame": 157716,
+    "frame": 155385,
     "heading": "左下角为什么写着 25？",
     "ref": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf · PDF 34"
   },
@@ -195,7 +123,7 @@
     "ep": 2,
     "k": 5,
     "j": 3,
-    "frame": 158516,
+    "frame": 156185,
     "heading": "每行实际占 40 字节",
     "ref": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf · PDF 34"
   },
@@ -203,7 +131,7 @@
     "ep": 3,
     "k": 6,
     "j": 0,
-    "frame": 188789,
+    "frame": 186458,
     "heading": "只约定返回值",
     "ref": "unit1-03/model/refs/01b-v2/add.c L1-3"
   },
@@ -211,7 +139,7 @@
     "ep": 3,
     "k": 6,
     "j": 1,
-    "frame": 189456,
+    "frame": 187125,
     "heading": "从加法往上追两行",
     "ref": "unit1-03/model/refs/01b-v2/objdump.txt L11-15"
   },
@@ -219,7 +147,7 @@
     "ep": 3,
     "k": 6,
     "j": 2,
-    "frame": 190446,
+    "frame": 188115,
     "heading": "开优化，ADD 去了哪里？",
     "ref": "unit1-03/model/refs/01b-v2/objdump-O2.txt L7-10"
   },
@@ -227,7 +155,7 @@
     "ep": 3,
     "k": 6,
     "j": 3,
-    "frame": 191264,
+    "frame": 188933,
     "heading": "结果相同，能随便替换吗？",
     "ref": "unit1-03/model/refs/01b-v2/cpu-run.txt L1-2"
   },
@@ -235,7 +163,7 @@
     "ep": 3,
     "k": 7,
     "j": 0,
-    "frame": 206937,
+    "frame": 204606,
     "heading": "一条命令生成一个文件",
     "ref": "unit1-03/model/refs/full/hello.cu L2-7"
   },
@@ -243,7 +171,7 @@
     "ep": 3,
     "k": 7,
     "j": 1,
-    "frame": 207732,
+    "frame": 205401,
     "heading": "沿图右侧查设备代码",
     "ref": "02_nvidia_cuda_docs/CUDA_Compiler_Driver_NVCC.pdf · PDF 20"
   },
@@ -251,7 +179,7 @@
     "ep": 3,
     "k": 7,
     "j": 2,
-    "frame": 208569,
+    "frame": 206238,
     "heading": "沿返回的线找主机代码",
     "ref": "02_nvidia_cuda_docs/CUDA_Compiler_Driver_NVCC.pdf · PDF 20"
   },
@@ -259,7 +187,7 @@
     "ep": 3,
     "k": 7,
     "j": 3,
-    "frame": 209235,
+    "frame": 206904,
     "heading": "向同一个文件查两次",
     "ref": "unit1-03/model/refs/full/run.sh L7-9"
   },
@@ -267,7 +195,7 @@
     "ep": 3,
     "k": 7,
     "j": 4,
-    "frame": 209914,
+    "frame": 207583,
     "heading": "列表能证明什么？",
     "ref": "unit1-03/model/refs/full/hello-images.txt L1-3"
   },
@@ -275,7 +203,7 @@
     "ep": 3,
     "k": 8,
     "j": 0,
-    "frame": 241542,
+    "frame": 239211,
     "heading": "换个角度检查边界",
     "ref": "unit1-03/model/refs/full/vector.cu L3-5"
   },
@@ -283,7 +211,7 @@
     "ep": 3,
     "k": 8,
     "j": 1,
-    "frame": 242323,
+    "frame": 239992,
     "heading": "把条件反过来写",
     "ref": "unit1-03/model/refs/full/vector.ptx.txt L53-59"
   },
@@ -291,7 +219,7 @@
     "ep": 3,
     "k": 8,
     "j": 2,
-    "frame": 243115,
+    "frame": 240784,
     "heading": "检查原生指令的先后",
     "ref": "unit1-03/model/refs/full/vector.sass.txt L28,30,32,42,44,48,50"
   },
@@ -299,7 +227,7 @@
     "ep": 3,
     "k": 8,
     "j": 3,
-    "frame": 244047,
+    "frame": 241716,
     "heading": "如果只保护写操作呢？",
     "ref": "unit1-03/model/refs/full/vector.cu L3-5"
   },
@@ -307,7 +235,7 @@
     "ep": 4,
     "k": 9,
     "j": 0,
-    "frame": 275679,
+    "frame": 273348,
     "heading": "第十格的旧值从哪来？",
     "ref": "unit1-04/model/refs/observe.cu L14,18-21,24"
   },
@@ -315,7 +243,7 @@
     "ep": 4,
     "k": 9,
     "j": 1,
-    "frame": 276521,
+    "frame": 274190,
     "heading": "打印的表达式是哪一个？",
     "ref": "unit1-04/model/refs/observe.cu L21-25"
   },
@@ -323,7 +251,7 @@
     "ep": 4,
     "k": 9,
     "j": 2,
-    "frame": 277229,
+    "frame": 274898,
     "heading": "把两次打印并排读",
     "ref": "unit1-04/model/refs/measured.txt L9-11"
   },
@@ -331,7 +259,7 @@
     "ep": 4,
     "k": 9,
     "j": 3,
-    "frame": 277887,
+    "frame": 275556,
     "heading": "少传四字节会怎样？",
     "ref": "unit1-04/model/refs/observe.cu L23-25"
   },
@@ -339,7 +267,7 @@
     "ep": 4,
     "k": 10,
     "j": 0,
-    "frame": 302815,
+    "frame": 300484,
     "heading": "通知硬件之前先写什么？",
     "ref": "vortex/sw/runtime/common/device.cpp L922-924,932,935,937"
   },
@@ -347,7 +275,7 @@
     "ep": 4,
     "k": 10,
     "j": 1,
-    "frame": 303609,
+    "frame": 301278,
     "heading": "为什么软件写了两次？",
     "ref": "vortex/sw/runtime/common/device.cpp L71-72,935,937"
   },
@@ -355,7 +283,7 @@
     "ep": 4,
     "k": 10,
     "j": 2,
-    "frame": 304444,
+    "frame": 302113,
     "heading": "只写低半，观察取命令端",
     "ref": "vortex/hw/rtl/cp/VX_cp_axil_regfile.sv L372,403,427-428"
   },
@@ -363,7 +291,7 @@
     "ep": 4,
     "k": 10,
     "j": 3,
-    "frame": 305089,
+    "frame": 302758,
     "heading": "写高半才一起提交",
     "ref": "vortex/hw/rtl/cp/VX_cp_axil_regfile.sv L427-431,483"
   },
@@ -371,7 +299,7 @@
     "ep": 4,
     "k": 10,
     "j": 4,
-    "frame": 305940,
+    "frame": 303609,
     "heading": "有新命令，接下来呢？",
     "ref": "vortex/hw/rtl/cp/VX_cp_fetch.sv L128-136"
   },
@@ -379,7 +307,7 @@
     "ep": 4,
     "k": 10,
     "j": 5,
-    "frame": 306413,
+    "frame": 304082,
     "heading": "读地址被接收之后",
     "ref": "vortex/hw/rtl/cp/VX_cp_fetch.sv L133-140"
   },
@@ -387,7 +315,7 @@
     "ep": 4,
     "k": 11,
     "j": 0,
-    "frame": 320845,
+    "frame": 318514,
     "heading": "谁要用中间结果？",
     "ref": "02_nvidia_cuda_docs/CUDA_C_Best_Practices_Guide.pdf · PDF 37"
   },
@@ -395,7 +323,7 @@
     "ep": 4,
     "k": 11,
     "j": 1,
-    "frame": 321675,
+    "frame": 319344,
     "heading": "交换指针省掉了什么？",
     "ref": "unit1-04/model/refs/observe.cu L39-46"
   },
@@ -403,7 +331,7 @@
     "ep": 4,
     "k": 11,
     "j": 2,
-    "frame": 322417,
+    "frame": 320086,
     "heading": "计时器包住了哪些操作？",
     "ref": "unit1-04/model/refs/observe.cu L35-38,45-49"
   },
@@ -411,7 +339,7 @@
     "ep": 4,
     "k": 11,
     "j": 3,
-    "frame": 323293,
+    "frame": 320962,
     "heading": "拿第三种方案检验理解",
     "ref": "unit1-04/model/refs/measured.txt L12-17,32-34"
   },
@@ -419,7 +347,7 @@
     "ep": 4,
     "k": 11,
     "j": 4,
-    "frame": 323954,
+    "frame": 321623,
     "heading": "把不变的输入单独记账",
     "ref": "unit1-04/model/refs/observe.cu L39-45"
   }

@@ -1,7 +1,7 @@
 import {type Scene,seq} from '../model';
-import {c,line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,screen,bench,poly,grad} from '../ink';
-import {colors,script,stack} from './draw';
-import {depthWeight,memorySegments,ringOffset} from './sim';
+import {line,arrow,rect,text,center,tile,green,blue,clay,ink,gray,label} from '../ink';
+import {colors,script} from './draw';
+import {memorySegments} from './sim';
 export function program(s:Scene){
 const {q,t,id}=s;
 if(id==='symbol'){
@@ -61,7 +61,7 @@ if(id==='stride'){
  for(const j of seq(32)){
  const x=153+(j%8)*209,y=316+Math.floor(j/8)*128;
  for(let k=0;k<8;k++){
- const addr=j*8+k;const active=ids.some((v,i)=>v===j&&i<32*t&&(q>=2?0:(i+q)%8)===k);
+ const active=ids.some((v,i)=>v===j&&i<32*t&&(q>=2?0:(i+q)%8)===k);
  rect(x+k*22,y,20,61,active?blue:'#c4c7bd')}
  center(j,x+87,y+83,25,ids.includes(j)?clay:gray)}
  center('32 × 4 B    /    '+new Set(ids).size+' 段 × 32 B',960,835,42);

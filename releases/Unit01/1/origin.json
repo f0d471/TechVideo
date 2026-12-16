@@ -1,0 +1,130 @@
+{
+  "id": "unit1-01",
+  "mode": "built",
+  "sha": "9d6cc04e42652fe2264de78e6842b2845d6512c55eaa4ab5bad9fe81c61fc6c0",
+  "renderer": "332f1e2161db367462731cc51ca8e07f488ad241383e561cd57d31941b357601",
+  "encoder": "delivery",
+  "shots": [
+    {
+      "segment": "cold_open",
+      "id": "adc7390def867bdd4723aa5df3a8dbe34f12929c4672903eadd1fb45031fbae7",
+      "a": 0,
+      "b": 192
+    },
+    {
+      "segment": "sources_wall",
+      "id": "e3d70b1d5c3095a2f37823ef47458ff89a0361bd49fe3595be4a746a1a6c7318",
+      "a": 192,
+      "b": 2967
+    },
+    {
+      "segment": "mindmap_overview",
+      "id": "1277aeb4d0c3090b44dd9a5fb627663d2c874d5380e5817da660af0cd17c7e74",
+      "a": 2967,
+      "b": 5648
+    },
+    {
+      "segment": "n01_serial_circuit",
+      "id": "5ced9810ee81af2b3e491dc8eea4695b4ebaa973d74e0a0c935c933e345bedc8",
+      "a": 5648,
+      "b": 9901
+    },
+    {
+      "segment": "n02_tree_rounding",
+      "id": "1b201237a912096a485febdbc9686aba3da84557a14b4048942026d48964552e",
+      "a": 9901,
+      "b": 15156
+    },
+    {
+      "segment": "n03_data_parallel",
+      "id": "d78fb08014bd669c676b3368becc36a464fa52838aa87b23aae871ecb3cf7123",
+      "a": 15156,
+      "b": 19754
+    },
+    {
+      "segment": "n04_latency_throughput",
+      "id": "397e47f6530f4129663fa19daad93dbc89c0c6baf42a6bd1f98ede47bf13cb23",
+      "a": 19754,
+      "b": 24163
+    },
+    {
+      "segment": "n05_pipeline",
+      "id": "086082f1fd41c5306518705e3d0f3b1bd17c2446aa115172fbdd6672931481ed",
+      "a": 24163,
+      "b": 28480
+    },
+    {
+      "segment": "n06_area_budget",
+      "id": "3d6863c52866a66530a08a89a6ba719962adbd98430d36cec1df1e0a5a1953f3",
+      "a": 28480,
+      "b": 33541
+    },
+    {
+      "segment": "n07_crossover_dynamic",
+      "id": "dc817fd9ea3a8450abec638d97eaba53bfc65d7b89fb4970f2ab6306f673a643",
+      "a": 33541,
+      "b": 38309
+    },
+    {
+      "segment": "n08_cpu_cache_ooo",
+      "id": "c1326b3b5d7c42024c4d41ecff3c80a15775ae17e22fcac04a071f10afd74f23",
+      "a": 38309,
+      "b": 42880
+    },
+    {
+      "segment": "n09_spmd_threads",
+      "id": "14d10f24be2a89088a968396954d0559af841049a05c2e9263f15a3c3ef8e49b",
+      "a": 42880,
+      "b": 46946
+    },
+    {
+      "segment": "n10_block_sync",
+      "id": "14d8acb7b4133358534ab21d952ba780ce9b937c2113d7daa101b2090244bd05",
+      "a": 46946,
+      "b": 51071
+    },
+    {
+      "segment": "n11_grid_twopass",
+      "id": "debee3ed62f4a42f91648671bc1adace333068a1716ca2ccccf3989c5dfd03bd",
+      "a": 51071,
+      "b": 55614
+    },
+    {
+      "segment": "n12_warp_alignment",
+      "id": "448b517240be32f170ad45a9e39371ee0f028490c82f34961e58c7395b5ba2a8",
+      "a": 55614,
+      "b": 60154
+    },
+    {
+      "segment": "n13_fgmt_hiding",
+      "id": "f783baf2dbe76181de5ce15d32b1cee6bfe93327ef75f1efbb172e2b20560bf1",
+      "a": 60154,
+      "b": 65041
+    },
+    {
+      "segment": "n14_scoreboard",
+      "id": "ba62c17a5b0640657bedcc39965c7845a636768c18d564b439830cc3f430f15a",
+      "a": 65041,
+      "b": 69990
+    },
+    {
+      "segment": "n15_arbitration_ilp",
+      "id": "7a622ed406473ab6637e14857b168079e8a72fcaa9c636144b66bc94c911c439",
+      "a": 69990,
+      "b": 74539
+    },
+    {
+      "segment": "n16_limits_hetero",
+      "id": "3f3d0e04023211f26298b46e6d3f4135bbc1bd9cb764a31801b026f6e92532d7",
+      "a": 74539,
+      "b": 79597
+    },
+    {
+      "segment": "epilogue_map",
+      "id": "f6034cdabc1d2c598b917254581d66630818d1155a179685b53cb6de9a609dbc",
+      "a": 79597,
+      "b": 82145
+    }
+  ],
+  "inputs": "f8bf90f2abbab2eb065974f8ea8d28251125da76acb25e1c0c34ac44251bccf1"
+}

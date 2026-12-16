@@ -6,7 +6,7 @@
 
 | ID | 标题 | 章节 | 帧数 |
 | --- | --- | ---: | ---: |
-| [unit1-01](unit1-01/script.json) | 谁能先动手？ | 30 | 84476 |
+| [unit1-01](unit1-01/script.json) | 为什么会有 GPU？ | 20 | 84972 |
 | [unit1-02](unit1-02/script.json) | 一幅画，怎样变成一道题？ | 29 | 84066 |
 | [unit1-03](unit1-03/script.json) | 一行加法的旅程 | 36 | 87997 |
 | [unit1-04](unit1-04/script.json) | 第十个数 | 31 | 86801 |

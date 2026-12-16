@@ -1,3 +1,4 @@
+import {checkOrigin} from './lineage.mjs';
 import {inventory} from './provenance.mjs';
 // Local, read-only. The published media and source banks are ignored by Git.
 import fs from 'node:fs';
@@ -23,12 +24,36 @@ async function verify(file, sha, frames, chapters) {
   assert.deepEqual(probe.chapters.map(c=>Math.round(+c.start_time*60)),chapters,file);
   console.log(file, frames, chapters.length, sha.slice(0,12));
 }
+const snapshot=process.argv.find(x=>x.startsWith('--snapshot='))?.slice(11);
+if(snapshot)assert.match(snapshot,/^[12]:[0-9a-f]{40}$/);
+const changes=[];
 for (const version of [1,2]) {
   process.env.TV_UNIT = String(version);
   const {episodes,edition,records:cache,out,second} = await import('./catalog.mjs?audit='+version);
   const pinned=read(cache+'/inputs.json');
-  const current=inventory(version);
-  for(const key of new Set([...Object.keys(current),...Object.keys(pinned)]))assert.equal(current[key],pinned[key],key);
+  const sourceFile=cache+'/snapshots/pre-editorial.json';
+  const saved=process.argv.includes('--archived-inputs')&&fs.existsSync(sourceFile)?read(sourceFile):null;
+  const history=saved?.inputs===createHash('sha256').update(JSON.stringify(pinned)).digest('hex')?saved:null;
+  const current=inventory(version,{legacy:!pinned['tools/lineage.mjs']});
+  for(const key of new Set([...Object.keys(current),...Object.keys(pinned)])){
+    if(current[key]===pinned[key])continue;
+    const drift='Unit0'+version+' '+key;
+    if(history&&Object.hasOwn(history.sources,key)&&pinned[key]){
+      assert.equal(createHash('sha256').update(history.sources[key]).digest('hex'),pinned[key],drift);
+      console.warn('Verified archived input:',drift);
+      continue;
+    }
+    if(history&&!Object.hasOwn(pinned,key)&&history.introduced.includes(key)){
+      console.warn('Introduced after publication:',drift);
+      continue;
+    }
+    if(snapshot?.startsWith(version+':')&&/^(tools|videos)\/[a-zA-Z0-9_./-]+\.(mjs|ts|tsx|py)$/.test(key)&&current[key]&&pinned[key]){
+      const rev=snapshot.split(':')[1];
+      const file=execFileSync('git',['-c','safe.directory='+process.cwd().replaceAll('\\','/'),'show',rev+':'+key],{encoding:'utf8'});
+      assert.ok([file,file.replaceAll('\r\n','\n'),file.replace(/\r?\n/g,'\r\n')].some(t=>createHash('sha256').update(t).digest('hex')===pinned[key]),drift);
+      console.warn('Verified historical source; working file changed:',drift,rev);
+    }else changes.push(drift);
+  }
   const captions = [], chapters = [];
   const expected=episodes.map(i=>read(cache+'/'+i+'/probe.json').file);
   const movies=fs.readdirSync(out).filter(f=>f.endsWith('.mp4')).map(f=>out+'/'+f);
@@ -40,6 +65,7 @@ for (const version of [1,2]) {
   assert.equal(films.length,episodes.length);
   let offset = 0;
   for (const ep of episodes) {
+    checkOrigin(cache,ep,pinned);
     const m = edition(ep);
     const root = cache+'/'+ep;
     const {file,sha} = read(root+'/probe.json');
@@ -75,3 +101,5 @@ for (const version of [1,2]) {
   const full = second?'第二单元-从线程块到执行单元.mp4':'第一单元-从零看懂GPU体系结构.mp4';
   await verify(out+'/'+full,read(cache+'/unit.json').sha,offset,chapters);
 }
+
+assert.deepEqual(changes,[],'Production inputs changed: '+changes.join(', '));

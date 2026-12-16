@@ -1,8 +1,8 @@
 import {seq,smooth,spoken,type Scene} from './model';
 import {GPU_ADD,GPU_ADD_BYTES,X86_ADD,X86_FIELDS} from '../../unit1-03/model/isa';
 import {TRACE,simulateMultiBlockGrid,HELLO_OUTPUT} from '../../unit1-03/model/sim';
-import {bench,ink,green,blue,gray,ivory,clay,gold,line,rect,halftone,center,text,arrow,dot,tile,screen,label} from './ink';
-import {deck,vector,stages,focus,pair} from './objects';
+import {ink,green,blue,gray,ivory,clay,gold,line,rect,center,text,arrow,tile,screen,label} from './ink';
+import {deck,vector,stages,pair} from './objects';
 function decode(s:Scene){
  const {q,t}=s;
  const bits=X86_ADD.bytes.map(x=>x.toString(2).padStart(8,'0')).join('');
@@ -41,7 +41,7 @@ function decode(s:Scene){
  label('x86-64   /   本例无前缀，32 位操作数',q>=7?'更新 CF、PF、AF、ZF、SF、OF':'GCC -O0    ·    objdump -Mintel')
 }
 export function instruction(s:Scene){
- const {id,q,t,p}=s;
+ const {id,q,t}=s;
  if(id==='seg1_cpp_to_nvcc'){
   const assembler=q===5&&(spoken(s,'汇编器再把'));
   if(q<4)deck(s,['#include <cstdio>','void hello_cpu() {','  printf("Hello from CPU\\n");','}','int main() {','  hello_cpu();','  return 0;','}'],q<2?5:2,'hello.cpp','从一次函数调用开始','C++   /   源码摘录');

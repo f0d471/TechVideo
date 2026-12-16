@@ -14,7 +14,9 @@ for(let ep=1;ep<=4;ep++){
  assert.equal(s.startFrame,m.cues[s.id]);
  count++;sub+=s.captions?.length||0;
  if(notes.some(row=>row[0]===s.id)){
- const times=Object.entries(m.cues).filter(([key])=>key===s.id||key.startsWith(s.id+'_mark')).map(x=>x[1]);
+ const end=s.startFrame+s.durationFrames;
+ const inner=Object.values(m.cues).filter(f=>f>s.startFrame&&f<end).sort((a,b)=>a-b);
+ const times=[s.startFrame,...new Set(inner)];
  assert.equal(times.length,1+Object.keys(JSON.parse(fs.readFileSync('videos/'+m.id+'/script.json')).segments.find(v=>v.id===s.id).cues??{}).length);
  location.set(s.id,{ep,start:s.startFrame+offset,local:s.startFrame,title:s.title,times});
  }
@@ -37,7 +39,8 @@ if(process.argv.includes('--frames')){
  for(const [id] of notes){
  const {ep,times}=location.get(id);
  const src=JSON.parse(fs.readFileSync(cache+'/'+ep+'/probe.json')).file;
- const time=times[id==='read_control'?3:id==='linker'?3:id==='isa_decode'?6:2]/60+4;
+ const idx=id==='read_control'?3:id==='linker'?3:id==='isa_decode'?6:Math.min(2,times.length-1);
+ const time=times[idx]/60+4;
  execFileSync('ffmpeg',['-loglevel','error','-ss',String(time),'-i',src,'-frames:v','1','-q:v','2','-y',dir+'/'+String(++i).padStart(2,'0')+'.jpg']);
  }
  execFileSync('ffmpeg',['-loglevel','error','-start_number','1','-i',dir+'/%02d.jpg','-vf','scale=480:270,tile=5x6','-frames:v','1','-q:v','2','-y',out+'/新增镜头.jpg']);

@@ -1,0 +1,721 @@
+{
+  "01/sources_wall": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "question.ts · 1920 × 1080 灰度逐点提亮与平均值，示意图缩采样"
+  },
+  "01/mindmap_overview": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "src/core/workload.ts · 输入 10 到 19，逐点加十与前缀和"
+  },
+  "01/n01_serial_circuit": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "question.ts feedback · 加法器、选择器、上升沿采样与保持，教学模型"
+  },
+  "01/n02_tree_rounding": {
+    "kind": "模型",
+    "sources": [
+      "S17"
+    ],
+    "locator": "ep01.ts case 1 · binary32 在 2²⁴ 处向上间距 2，Math.fround 复核。S17 为延伸阅读"
+  },
+  "01/n03_data_parallel": {
+    "kind": "原图",
+    "sources": [
+      "S10"
+    ],
+    "locator": "§3.1 PDF 21 · 不同元素独立时可同时执行"
+  },
+  "01/n04_latency_throughput": {
+    "kind": "原图",
+    "sources": [
+      "S10"
+    ],
+    "locator": "Fig.1 PDF 22 · 资源取舍示意，不能用色块面积反推核数"
+  },
+  "01/n05_pipeline": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "ep01.ts case 4 · 等长四段、无停顿模型；寄存器开销另计"
+  },
+  "01/n06_area_budget": {
+    "kind": "原图",
+    "sources": [
+      "S01"
+    ],
+    "locator": "论文图 1 PDF 3 · 对称组织的模型预算"
+  },
+  "01/n07_crossover_dynamic": {
+    "kind": "原图",
+    "sources": [
+      "S01"
+    ],
+    "locator": "PDF 3 曲线 · 8/9 交点取决于课内速度假设"
+  },
+  "01/n08_cpu_cache_ooo": {
+    "kind": "原图",
+    "sources": [
+      "S04"
+    ],
+    "locator": "Lec20b PDF 22 · 缓存与乱序的面积权衡"
+  },
+  "01/n09_spmd_threads": {
+    "kind": "原图",
+    "sources": [
+      "S04"
+    ],
+    "locator": "Lec20b PDF 25 · 相同程序、不同编号和私有状态"
+  },
+  "01/n10_block_sync": {
+    "kind": "原图",
+    "sources": [
+      "S10"
+    ],
+    "locator": "§3.3 PDF 22 · 块内共享与同步，另核对屏障参与条件"
+  },
+  "01/n11_grid_twopass": {
+    "kind": "原图",
+    "sources": [
+      "S10"
+    ],
+    "locator": "PDF 24 · 独立块和分阶段归约"
+  },
+  "01/n12_warp_alignment": {
+    "kind": "原图",
+    "sources": [
+      "S04"
+    ],
+    "locator": "Lec20b PDF 14 · 分组和尾束，32 对应该目标"
+  },
+  "01/n13_fgmt_hiding": {
+    "kind": "原图",
+    "sources": [
+      "S04"
+    ],
+    "locator": "Lec20b PDF 14 · 以就绪工作填补等待，单次访问延迟仍在"
+  },
+  "01/n14_scoreboard": {
+    "kind": "源码",
+    "sources": [
+      "S10"
+    ],
+    "locator": "PDF 162、VX_scoreboard_table.sv 展示 L76–79、105–111、133–140、303–310"
+  },
+  "01/n15_arbitration_ilp": {
+    "kind": "源码",
+    "sources": [
+      "S10"
+    ],
+    "locator": "VX_scoreboard.sv L168–172、223–232 · 候选与成功交接分开计数"
+  },
+  "01/n16_limits_hetero": {
+    "kind": "推导",
+    "sources": [
+      "S04",
+      "S11"
+    ],
+    "locator": "Lec20b PDF 24、Best Practices §4.1.3 · 每项 12 B 为逻辑读写量"
+  },
+  "01/epilogue_map": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "workload.ts · 十个点的均值 14.5，回到逐点计算与归约"
+  },
+  "02/triangle": {
+    "kind": "推导",
+    "sources": [
+      "S36"
+    ],
+    "locator": "顶点、采样点和覆盖，参看 Rasterization"
+  },
+  "02/lens": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "graphics.ts · 相似三角形与透视除法"
+  },
+  "02/vertex": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "graphics.ts · 三个顶点的投影和屏幕变换"
+  },
+  "02/halfplane": {
+    "kind": "推导",
+    "sources": [
+      "S36"
+    ],
+    "locator": "有向边函数的符号；边界归属另定"
+  },
+  "02/edge": {
+    "kind": "推导",
+    "sources": [
+      "S36"
+    ],
+    "locator": "model.ts sampleWeights · 三个半平面求交"
+  },
+  "02/paint": {
+    "kind": "推导",
+    "sources": [
+      "S36"
+    ],
+    "locator": "model.ts sampleWeights · 重心权重和为一"
+  },
+  "02/texel": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "graphics.ts · 纹理坐标示例，采样器规范待定位"
+  },
+  "02/fragment": {
+    "kind": "推导",
+    "sources": [
+      "S37",
+      "S38"
+    ],
+    "locator": "片元测试与颜色混合顺序"
+  },
+  "02/fixed": {
+    "kind": "导读",
+    "sources": [
+      "S36",
+      "S37"
+    ],
+    "locator": "光栅化和片元操作的接口分工"
+  },
+  "02/imbalance": {
+    "kind": "模型",
+    "sources": [
+      "S08"
+    ],
+    "locator": "固定顶点和片元资源的负载失衡示例，非实测"
+  },
+  "02/unified": {
+    "kind": "导读",
+    "sources": [
+      "S08"
+    ],
+    "locator": "Fermi 统一着色资源，原图见相邻 read_unified"
+  },
+  "02/texture": {
+    "kind": "导读",
+    "sources": [],
+    "locator": "GPU Gems 2 第 31 章 §31.1.3 · 纹理存储输入"
+  },
+  "02/borrow": {
+    "kind": "导读",
+    "sources": [],
+    "locator": "GPU Gems 2 第 31 章 §31.3 · 片元输出位置约束"
+  },
+  "02/cuda": {
+    "kind": "导读",
+    "sources": [
+      "S10"
+    ],
+    "locator": "线程层级 · 从坐标到数组下标"
+  },
+  "02/sm": {
+    "kind": "导读",
+    "sources": [
+      "S10",
+      "S06"
+    ],
+    "locator": "§8.2.3、Ada 图 5 · 块的驻留约束"
+  },
+  "02/packing": {
+    "kind": "模型",
+    "sources": [
+      "S10"
+    ],
+    "locator": "§8.2.3 · 96 个单位的教学预算，非设备规格"
+  },
+  "02/maps": {
+    "kind": "导览",
+    "sources": [
+      "S36",
+      "S10"
+    ],
+    "locator": "采样位置和计算下标的映射对照"
+  },
+  "03/seg1_cpp_to_nvcc": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "model/sim.ts · MAIN_BYTES、MAIN_OBJDUMP_INTEL 与 decodeX86"
+  },
+  "03/isa_decoder_wall": {
+    "kind": "导读",
+    "sources": [
+      "S16"
+    ],
+    "locator": "目标架构决定原生执行边界，见 01b-v2/architecture-notes.md"
+  },
+  "03/isa_bytes": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "01b-v2/observe-x86.c、objdump.txt · 01 D0 是一种合法编码"
+  },
+  "03/hex": {
+    "kind": "推导",
+    "sources": [],
+    "locator": "model/isa.ts · 每位十六进制对应四位二进制"
+  },
+  "03/isa_gpu_add": {
+    "kind": "实验",
+    "sources": [
+      "S16"
+    ],
+    "locator": "01b-v2/nvdisasm.txt、cuobjdump.txt 与 add.sm89.cubin 同一目标"
+  },
+  "03/isa_contract": {
+    "kind": "导读",
+    "sources": [],
+    "locator": "01b-v2/architecture-notes.md · Intel SDM 卷 2 ADD 和 ModR/M"
+  },
+  "03/isa_microarch": {
+    "kind": "推导",
+    "sources": [],
+    "locator": "model/isa.ts · 共同指令语义和实现自由度，微架构对照原文待定位"
+  },
+  "03/isa_native": {
+    "kind": "推导",
+    "sources": [
+      "S16"
+    ],
+    "locator": "01b-v2 CPU 与 sm_89 输出对照，仅讨论原生执行"
+  },
+  "03/isa_cuda": {
+    "kind": "导览",
+    "sources": [
+      "S10"
+    ],
+    "locator": "函数执行空间限定符"
+  },
+  "03/seg1_cuda_tail": {
+    "kind": "源码",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/hello.cu · 函数声明与执行位置"
+  },
+  "03/nvcc_split_flow": {
+    "kind": "实验",
+    "sources": [
+      "S12"
+    ],
+    "locator": "full/hello-images.txt · 编译流程与设备映像"
+  },
+  "03/seg2_hello_sync_trap": {
+    "kind": "实验",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/direct.txt、sync.txt · 两次终端输出"
+  },
+  "03/trap_no_sync": {
+    "kind": "实验",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/hello.cu · 启动、等待和打印，结果限本次运行"
+  },
+  "03/fix_sync": {
+    "kind": "实验",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/sync.txt · 完成等待与输出次序分开"
+  },
+  "03/seg3_for_to_threadidx": {
+    "kind": "模型",
+    "sources": [
+      "S10"
+    ],
+    "locator": "CUDA Thread Hierarchy · 循环变量对应工作索引"
+  },
+  "03/gpu_space_unroll": {
+    "kind": "推导",
+    "sources": [
+      "S10"
+    ],
+    "locator": "model/sim.ts simulateMultiBlockGrid · 展开逻辑工作"
+  },
+  "03/seg4_multiblock_and_bounds": {
+    "kind": "推导",
+    "sources": [
+      "S10"
+    ],
+    "locator": "model/sim.ts · 向上取整和边界"
+  },
+  "03/global_idx_ruler": {
+    "kind": "推导",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/vector.cu · blockIdx.x × blockDim.x + threadIdx.x"
+  },
+  "03/bounds_we_gate": {
+    "kind": "实验",
+    "sources": [
+      "S16"
+    ],
+    "locator": "full/vector.sass.txt · 谓词与越界退出"
+  },
+  "03/seg5_ptx_and_sass": {
+    "kind": "实验",
+    "sources": [
+      "S13",
+      "S16"
+    ],
+    "locator": "full/vector.ptx.txt 和 vector.sass.txt · 虚拟与原生指令"
+  },
+  "03/sass_pred_stg": {
+    "kind": "实验",
+    "sources": [
+      "S16"
+    ],
+    "locator": "full/vector.sass.txt · EXIT 和 STG.E"
+  },
+  "03/seg6_malloc_crash_bridge": {
+    "kind": "导读",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/vector.cu · 设备指针与地址可达性"
+  },
+  "03/memory_copy": {
+    "kind": "实验",
+    "sources": [
+      "S10"
+    ],
+    "locator": "full/vector.cu、result.txt · 分配到回读"
+  },
+  "04/mystery": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "measured.txt · 第十格哨兵和 57"
+  },
+  "04/reserve": {
+    "kind": "源码",
+    "sources": [],
+    "locator": "observe.cu · 分配容量与有效长度"
+  },
+  "04/location": {
+    "kind": "推导",
+    "sources": [],
+    "locator": "observe.cu · 元素宽度和指针宽度"
+  },
+  "04/address": {
+    "kind": "源码",
+    "sources": [
+      "S10"
+    ],
+    "locator": "observe.cu · cudaMalloc 写回地址"
+  },
+  "04/route": {
+    "kind": "源码",
+    "sources": [
+      "S10"
+    ],
+    "locator": "observe.cu · cudaMemcpy 输入方向"
+  },
+  "04/access": {
+    "kind": "导读",
+    "sources": [
+      "S26"
+    ],
+    "locator": "CUDA Unified Memory · 数值与可访问性"
+  },
+  "04/first": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "measured.txt · n=8 的输出与哨兵"
+  },
+  "04/second": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "observed.sass.txt、measured.txt · n=10 输出"
+  },
+  "04/wait": {
+    "kind": "实验",
+    "sources": [
+      "S27"
+    ],
+    "locator": "measured.txt · after synchronize before copy"
+  },
+  "04/copy": {
+    "kind": "实验",
+    "sources": [
+      "S27"
+    ],
+    "locator": "measured.txt · after copy 与保护区"
+  },
+  "04/ordering": {
+    "kind": "推导",
+    "sources": [
+      "S27"
+    ],
+    "locator": "depth/kernel.cu、events.txt · 跨流事件依赖"
+  },
+  "04/bus": {
+    "kind": "导读",
+    "sources": [
+      "S32"
+    ],
+    "locator": "Linux DMA HOWTO · 地址域和搬运示意，非具体驱动跟踪"
+  },
+  "04/devices": {
+    "kind": "导读",
+    "sources": [
+      "S26"
+    ],
+    "locator": "CUDA Unified Memory · 物理存储与编程接口"
+  },
+  "04/control": {
+    "kind": "源码",
+    "sources": [],
+    "locator": "Vortex device.cpp L922–938 · 环形队列通知"
+  },
+  "04/ring": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "depth/sim.ts ringOffset · 八格逻辑模型与字节指针分栏"
+  },
+  "04/scale": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "observe.cu、timings.json · 输入规模"
+  },
+  "04/volume": {
+    "kind": "推导",
+    "sources": [],
+    "locator": "observe.cu · 八次更新的逻辑字节量"
+  },
+  "04/pins": {
+    "kind": "导读",
+    "sources": [
+      "S11"
+    ],
+    "locator": "§10.1 · 页锁定缓冲区与传输"
+  },
+  "04/measure": {
+    "kind": "实验",
+    "sources": [],
+    "locator": "timings.json · 本设备交替计时"
+  },
+  "04/atlas": {
+    "kind": "原图",
+    "sources": [
+      "S06"
+    ],
+    "locator": "AD102 图 1 · 芯片功能域，不推断实测时序"
+  },
+  "04/traffic": {
+    "kind": "模型",
+    "sources": [],
+    "locator": "postscript.ts · 假设带宽与串行耗时估算"
+  },
+  "04/close": {
+    "kind": "导览",
+    "sources": [],
+    "locator": "measured.txt · 下一使用者决定回传时机"
+  },
+  "03/splitidx": {
+    "kind": "推导",
+    "sources": [
+      "S10"
+    ],
+    "locator": "Thread Hierarchy · 块号、块宽与局部编号"
+  },
+  "02/perspective": {
+    "kind": "核查入口",
+    "sources": [
+      "S36"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/depthtest": {
+    "kind": "核查入口",
+    "sources": [
+      "S37",
+      "S38"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/partition": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/matrix": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/capacity": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/read_sm": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/read_maps": {
+    "kind": "核查入口",
+    "sources": [
+      "S04"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "02/read_unified": {
+    "kind": "核查入口",
+    "sources": [
+      "S08",
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/targets": {
+    "kind": "核查入口",
+    "sources": [
+      "S12"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/linker": {
+    "kind": "核查入口",
+    "sources": [
+      "S12"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/read_nvcc_split_flow": {
+    "kind": "核查入口",
+    "sources": [
+      "S12"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/walk": {
+    "kind": "核查入口",
+    "sources": [
+      "S16"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/stride": {
+    "kind": "核查入口",
+    "sources": [
+      "S11"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "04/streams2": {
+    "kind": "核查入口",
+    "sources": [
+      "S10",
+      "S27"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "04/read_measure": {
+    "kind": "核查入口",
+    "sources": [
+      "S11"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "05/where": {
+    "kind": "核查入口",
+    "sources": [
+      "S06",
+      "S13"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "05/sm": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "05/map": {
+    "kind": "核查入口",
+    "sources": [
+      "S13"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "06/packed": {
+    "kind": "核查入口",
+    "sources": [
+      "S02"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "06/shuffle": {
+    "kind": "核查入口",
+    "sources": [
+      "S10"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "07/resident": {
+    "kind": "核查入口",
+    "sources": [
+      "S10"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "08/volta": {
+    "kind": "核查入口",
+    "sources": [
+      "S09"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "08/sync": {
+    "kind": "核查入口",
+    "sources": [
+      "S10"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "09/capacity": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "09/execute": {
+    "kind": "核查入口",
+    "sources": [
+      "S06"
+    ],
+    "locator": "见同栏原件或推演记录"
+  },
+  "03/read_sass_pred_stg": {
+    "kind": "核查入口",
+    "sources": [
+      "S13"
+    ],
+    "locator": "见同栏原件与实测"
+  },
+  "04/read_wait": {
+    "kind": "核查入口",
+    "sources": [
+      "S11"
+    ],
+    "locator": "见同栏原件与实测"
+  }
+}

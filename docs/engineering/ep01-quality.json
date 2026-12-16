@@ -1,0 +1,362 @@
+[
+  {
+    "segment": "cold_open",
+    "frame": 0,
+    "source": 0,
+    "ssim": 0.99974
+  },
+  {
+    "segment": "cold_open",
+    "frame": 96,
+    "source": 96,
+    "ssim": 0.999875
+  },
+  {
+    "segment": "cold_open",
+    "frame": 191,
+    "source": 191,
+    "ssim": 0.999875
+  },
+  {
+    "segment": "sources_wall",
+    "frame": 192,
+    "source": 192,
+    "ssim": 0.992757
+  },
+  {
+    "segment": "sources_wall",
+    "frame": 1579,
+    "source": 1519,
+    "ssim": 0.998888
+  },
+  {
+    "segment": "sources_wall",
+    "frame": 2966,
+    "source": 2919,
+    "ssim": 0.998756
+  },
+  {
+    "segment": "mindmap_overview",
+    "frame": 2967,
+    "source": 2967,
+    "ssim": 0.992156
+  },
+  {
+    "segment": "mindmap_overview",
+    "frame": 4307,
+    "source": 4240,
+    "ssim": 0.998162
+  },
+  {
+    "segment": "mindmap_overview",
+    "frame": 5647,
+    "source": 5597,
+    "ssim": 0.998053
+  },
+  {
+    "segment": "n01_serial_circuit",
+    "frame": 5648,
+    "source": 5648,
+    "ssim": 0.992539
+  },
+  {
+    "segment": "n01_serial_circuit",
+    "frame": 7774,
+    "source": 7711,
+    "ssim": 0.997928
+  },
+  {
+    "segment": "n01_serial_circuit",
+    "frame": 9900,
+    "source": 9850,
+    "ssim": 0.997875
+  },
+  {
+    "segment": "n02_tree_rounding",
+    "frame": 9901,
+    "source": 9901,
+    "ssim": 0.992595
+  },
+  {
+    "segment": "n02_tree_rounding",
+    "frame": 12528,
+    "source": 12340,
+    "ssim": 0.997566
+  },
+  {
+    "segment": "n02_tree_rounding",
+    "frame": 15155,
+    "source": 15105,
+    "ssim": 0.997994
+  },
+  {
+    "segment": "n03_data_parallel",
+    "frame": 15156,
+    "source": 15156,
+    "ssim": 0.992695
+  },
+  {
+    "segment": "n03_data_parallel",
+    "frame": 17455,
+    "source": 17333,
+    "ssim": 0.997548
+  },
+  {
+    "segment": "n03_data_parallel",
+    "frame": 19753,
+    "source": 19703,
+    "ssim": 0.998008
+  },
+  {
+    "segment": "n04_latency_throughput",
+    "frame": 19754,
+    "source": 19754,
+    "ssim": 0.99288
+  },
+  {
+    "segment": "n04_latency_throughput",
+    "frame": 21958,
+    "source": 21894,
+    "ssim": 0.996789
+  },
+  {
+    "segment": "n04_latency_throughput",
+    "frame": 24162,
+    "source": 24112,
+    "ssim": 0.997954
+  },
+  {
+    "segment": "n05_pipeline",
+    "frame": 24163,
+    "source": 24163,
+    "ssim": 0.992622
+  },
+  {
+    "segment": "n05_pipeline",
+    "frame": 26321,
+    "source": 26316,
+    "ssim": 0.997798
+  },
+  {
+    "segment": "n05_pipeline",
+    "frame": 28479,
+    "source": 28429,
+    "ssim": 0.997785
+  },
+  {
+    "segment": "n06_area_budget",
+    "frame": 28480,
+    "source": 28480,
+    "ssim": 0.992891
+  },
+  {
+    "segment": "n06_area_budget",
+    "frame": 31010,
+    "source": 30937,
+    "ssim": 0.997435
+  },
+  {
+    "segment": "n06_area_budget",
+    "frame": 33540,
+    "source": 33490,
+    "ssim": 0.997876
+  },
+  {
+    "segment": "n07_crossover_dynamic",
+    "frame": 33541,
+    "source": 33541,
+    "ssim": 0.992786
+  },
+  {
+    "segment": "n07_crossover_dynamic",
+    "frame": 35925,
+    "source": 35855,
+    "ssim": 0.998333
+  },
+  {
+    "segment": "n07_crossover_dynamic",
+    "frame": 38308,
+    "source": 38258,
+    "ssim": 0.997907
+  },
+  {
+    "segment": "n08_cpu_cache_ooo",
+    "frame": 38309,
+    "source": 38309,
+    "ssim": 0.99288
+  },
+  {
+    "segment": "n08_cpu_cache_ooo",
+    "frame": 40594,
+    "source": 40513,
+    "ssim": 0.997527
+  },
+  {
+    "segment": "n08_cpu_cache_ooo",
+    "frame": 42879,
+    "source": 42829,
+    "ssim": 0.997838
+  },
+  {
+    "segment": "n09_spmd_threads",
+    "frame": 42880,
+    "source": 42880,
+    "ssim": 0.992885
+  },
+  {
+    "segment": "n09_spmd_threads",
+    "frame": 44913,
+    "source": 44549,
+    "ssim": 0.997346
+  },
+  {
+    "segment": "n09_spmd_threads",
+    "frame": 46945,
+    "source": 46895,
+    "ssim": 0.997906
+  },
+  {
+    "segment": "n10_block_sync",
+    "frame": 46946,
+    "source": 46946,
+    "ssim": 0.992583
+  },
+  {
+    "segment": "n10_block_sync",
+    "frame": 49008,
+    "source": 48960,
+    "ssim": 0.997664
+  },
+  {
+    "segment": "n10_block_sync",
+    "frame": 51070,
+    "source": 51020,
+    "ssim": 0.997981
+  },
+  {
+    "segment": "n11_grid_twopass",
+    "frame": 51071,
+    "source": 51071,
+    "ssim": 0.992692
+  },
+  {
+    "segment": "n11_grid_twopass",
+    "frame": 53342,
+    "source": 53228,
+    "ssim": 0.997519
+  },
+  {
+    "segment": "n11_grid_twopass",
+    "frame": 55613,
+    "source": 55563,
+    "ssim": 0.997868
+  },
+  {
+    "segment": "n12_warp_alignment",
+    "frame": 55614,
+    "source": 55614,
+    "ssim": 0.992799
+  },
+  {
+    "segment": "n12_warp_alignment",
+    "frame": 57884,
+    "source": 57866,
+    "ssim": 0.997425
+  },
+  {
+    "segment": "n12_warp_alignment",
+    "frame": 60153,
+    "source": 60103,
+    "ssim": 0.997744
+  },
+  {
+    "segment": "n13_fgmt_hiding",
+    "frame": 60154,
+    "source": 60154,
+    "ssim": 0.992529
+  },
+  {
+    "segment": "n13_fgmt_hiding",
+    "frame": 62597,
+    "source": 62576,
+    "ssim": 0.997459
+  },
+  {
+    "segment": "n13_fgmt_hiding",
+    "frame": 65040,
+    "source": 64990,
+    "ssim": 0.997745
+  },
+  {
+    "segment": "n14_scoreboard",
+    "frame": 65041,
+    "source": 65041,
+    "ssim": 0.992891
+  },
+  {
+    "segment": "n14_scoreboard",
+    "frame": 67515,
+    "source": 67086,
+    "ssim": 0.996699
+  },
+  {
+    "segment": "n14_scoreboard",
+    "frame": 69989,
+    "source": 69939,
+    "ssim": 0.997738
+  },
+  {
+    "segment": "n15_arbitration_ilp",
+    "frame": 69990,
+    "source": 69990,
+    "ssim": 0.992713
+  },
+  {
+    "segment": "n15_arbitration_ilp",
+    "frame": 72264,
+    "source": 72262,
+    "ssim": 0.993488
+  },
+  {
+    "segment": "n15_arbitration_ilp",
+    "frame": 74538,
+    "source": 74488,
+    "ssim": 0.997835
+  },
+  {
+    "segment": "n16_limits_hetero",
+    "frame": 74539,
+    "source": 74539,
+    "ssim": 0.992437
+  },
+  {
+    "segment": "n16_limits_hetero",
+    "frame": 77068,
+    "source": 77032,
+    "ssim": 0.997582
+  },
+  {
+    "segment": "n16_limits_hetero",
+    "frame": 79596,
+    "source": 79546,
+    "ssim": 0.997835
+  },
+  {
+    "segment": "epilogue_map",
+    "frame": 79597,
+    "source": 79597,
+    "ssim": 0.99222
+  },
+  {
+    "segment": "epilogue_map",
+    "frame": 80871,
+    "source": 80750,
+    "ssim": 0.998144
+  },
+  {
+    "segment": "epilogue_map",
+    "frame": 82144,
+    "source": 82091,
+    "ssim": 0.997187
+  }
+]

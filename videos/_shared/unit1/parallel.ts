@@ -1,5 +1,5 @@
-import {spoken,seq,slots,sumTree,clamp,smooth,type Scene} from './model';
-import {ink,green,blue,gold,ivory,gray,clay,rect,text,line,center,tile,bench,arrow,label,poly,halftone} from './ink';
+import {spoken,seq,slots,sumTree,smooth,type Scene} from './model';
+import {ink,green,blue,gold,ivory,gray,clay,text,line,center,tile,bench,arrow,label,halftone} from './ink';
 import {vector,focus,pair} from './objects';
 export function parallel(s:Scene){
  const {id,q,t,p}=s;

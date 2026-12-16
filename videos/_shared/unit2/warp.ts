@@ -1,6 +1,6 @@
-import {type Frame,c,ink,ivory,green,blue,clay,gold,gray,screen,rect,text,center,tile,line,label,arrow,poly,dot,bench,grad,seq,paper,asm,lines,note,colors,code,chip,photo,lattice,bits,signal,warp,reductions,mask,collect,two,schedule} from './kit';
+import {type Frame,ink,ivory,green,blue,clay,gray,text,center,tile,line,label,arrow,poly,dot,seq,paper,asm,note,colors,code,photo,warp,reductions} from './kit';
 export function warpView(s:Frame){
-const {id,q,u,r,t}=s;
+const {id,q,u,r}=s;
 if(id==='one'||id==='simt'){
  const sim=id==='simt';
  const indices=sim?[0,1,2,9]:[0,1,2,3];

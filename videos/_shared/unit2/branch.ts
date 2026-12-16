@@ -1,6 +1,6 @@
-import {type Frame,c,ink,ivory,green,blue,clay,gold,gray,screen,rect,text,center,tile,line,label,arrow,poly,dot,bench,grad,seq,paper,asm,lines,note,colors,code,chip,photo,lattice,bits,signal,warp,reductions,mask,collect,two,schedule} from './kit';
+import {type Frame,ink,ivory,green,blue,clay,gray,rect,text,center,tile,line,label,arrow,dot,seq,paper,asm,lines,note,colors,photo,bits,mask} from './kit';
 export function branch(s:Frame){
-const {id,q,u,r,t}=s;
+const {id,q,u}=s;
 if(id==='mask'){
  for(const i of seq(8)){
  const x=222+i*211;

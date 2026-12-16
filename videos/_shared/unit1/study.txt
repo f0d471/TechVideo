@@ -1,11 +1,11 @@
-tick|同步电路推导 · sim.ts|使能为零时，总分和索引为什么都要停？|总分保持而索引前进会跳过尚未接收的输入。连续两拍相同的数据也可能代表两份有效输入。
-rounding|IEEE 754 binary32 · Math.fround 复核|为什么 2²⁴ 再加 1 会回到原数？|向上相邻数差 2，精确和位于中点，按最近偶数规则舍入。每步精度和顺序是例子的条件。
-pipe|四段等时教学模型|每拍接收一份，二十份什么时候结束？|无停顿、第一拍开始，4 + 19 = 23 拍。没有把具体 CPU 或 GPU 的级数代入。
-crossover|Hill & Marty 2008 · 图 1、对称及非对称模型|可并行比例 90% 时选哪种同构方案？|十六小核 0.15625 秒，四大核 0.1625 秒。保持工作量和面积固定。
-dynamic|Hill & Marty · Dynamic Multicore Chips|动态组合耗时 0.15 秒，还能承担多少额外开销？|与固定异构方案比较，最多约 7.14 毫秒。理想均分，未测实体芯片。
-twopass|CUDA Programming Guide · Thread Hierarchy|普通块内屏障能等另一个块吗？|不能。用全局数组保留局部最大值，在同流下一次启动中归约。
-warp96|CUDA Best Practices · Thread and Block Heuristics|每块 48 人为什么占了四束？|96 人分两块，每块独立占两束，32 个位置空闲。此比例不等于实测计算利用率。
-independent|CUDA Guide §8.2.3 · 依赖示意|等待 R5 时哪条指令可以提前？|不读写冲突状态的独立乘法可以提前。还须满足资源、异常与内存语义要求。
+n01_serial_circuit|同步电路推导 · sim.ts|使能为零时，总分和索引为什么都要停？|总分保持而索引前进会跳过尚未接收的输入。连续两拍相同的数据也可能代表两份有效输入。
+n02_tree_rounding|IEEE 754 binary32 · Math.fround 复核|为什么 2²⁴ 再加 1 会回到原数？|向上相邻数差 2，精确和位于中点，按最近偶数规则舍入。每步精度和顺序是例子的条件。
+n05_pipeline|四段等时教学模型|每拍接收一份，二十份什么时候结束？|无停顿、第一拍开始，4 + 19 = 23 拍。没有把具体 CPU 或 GPU 的级数代入。
+n07_crossover_dynamic|Hill & Marty 2008 · 图 1、对称及动态多核模型|可并行比例 90% 时选哪种同构方案？动态组合最多能承担多少额外开销？|90% 并行时 16 小核 0.15625 s 快于 4 大核 0.1625 s；80% 并行时动态组合相比固定异构最多承担约 7.14 ms 开销。
+n11_grid_twopass|CUDA Programming Guide §3.3 · Thread Hierarchy|普通块内屏障能等另一个块吗？|不能。用全局数组保留局部最大值，在同流下一次启动中归约。
+n12_warp_alignment|CUDA Best Practices · Thread and Block Heuristics|每块 48 人为什么占了四束？|96 人分两块，每块独立占两束，32 个位置空闲。此比例不等于实测计算利用率。
+n14_scoreboard|CUDA Guide §8.2.3 + Vortex VX_scoreboard_table.sv|写回只到了一部分，能立即把忙位清掉吗？|Vortex 实现要求 wb_valid 与 wb_eop 同时成立，并配合写回使能与目的掩码清位。
+n15_arbitration_ilp|Vortex VX_scoreboard.sv + CUDA Guide §8.2.3 · ILP|等待 R5 时哪条指令可以提前？|不读写冲突状态的独立乘法可以提前。还须满足下游接收 ready_out、资源、异常与内存语义要求。
 camera|解析几何 · 相机与投影|平移为什么不改变方向向量？|把方向写成两点之差，平移量相减抵消。齐次坐标用零表达这个性质。
 increment|有向面积推导 · 非产品电路|边函数 4y−2x 如何向右走三格？|减 6。对一般有向边，横向增量为负的纵向分量，纵向增量为横向分量。
 perspective|Vulkan Rasterization · perspective interpolation|屏幕位置 ¾ 对应的纹理坐标是多少？|端点 w 取 1 和 3，权重除以 w 后均为 ¼，归一化得到 ½。

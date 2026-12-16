@@ -1,7 +1,7 @@
 import {type Scene,seq} from '../model';
-import {c,line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,screen,bench,poly,grad} from '../ink';
-import {colors,script,stack} from './draw';
-import {depthWeight,memorySegments,ringOffset} from './sim';
+import {line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,gray,label} from '../ink';
+import {colors,script} from './draw';
+import {ringOffset} from './sim';
 import {samples} from './series';
 export function system(s:Scene){
 const {q,t,id}=s;

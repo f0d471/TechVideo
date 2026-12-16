@@ -15,7 +15,7 @@ const page=(title,book,n,crop)=>({title,book,n,crop});
 const image=(title,file,book,n)=>({title,file,book,n,image:true});
 const ada='unit1-02/model/refs/';
 export const lessons=[
-{ep:1,cue:'latency',title:'同样一块面积，为什么不全做大核？',type:'论文推演',
+{ep:1,cue:'latency',segId:'n06_area_budget',srcCue:'n06_src',title:'同样一块面积，为什么不全做大核？',type:'论文推演',
  proof:[page('Hill & Marty · Amdahl’s Law in the Multicore Era · 2008 · 图 1，刊页 35','hill',3,[.06,.08,.88,.26]),page('核面积与性能假设 · 刊页 34','hill',2)],
  steps:[
  '先读图 1 的三种摆法。每个小核占一个单位预算，论文称它为 BCE。左图放 16 个小核，中图放 4 个各占 4 单位的大核。右图把一个大核和 12 个小核放在一起。三幅图的资源总额都是 16。',
@@ -23,12 +23,12 @@ export const lessons=[
  '设程序在基准小核上耗时为 1，八成可并行。左图用时 0.2 + 0.8/16 = 0.25。中图用时 0.2/2 + 0.8/8 = 0.20。右图若能同时用上大小核，约为 0.2/2 + 0.8/14 = 0.157。串行部分也要付时间，所以只比较峰值会选错。'],
  bound:'这是带假设的面积预算模型。没有测量商品 CPU 或 GPU 的面积、功耗与速度。真实程序还会受内存、调度和通信限制。',
  ask:'若可并行比例提高到 96%，前两种方案谁更快？',answer:'左图 0.04 + 0.96/16 = 0.10，中图 0.04/2 + 0.96/8 = 0.14。改变软件的并行比例，硬件取舍也会变。'},
-{ep:1,cue:'warps',title:'读请求已经发出，哪条加法能动？',type:'编程手册 · RTL',
+{ep:1,cue:'warps',segId:'n14_scoreboard',srcCue:'n14_src',title:'读请求已经发出，哪条加法能动？',type:'编程手册 · RTL',
  proof:[page('CUDA Programming Guide 13.4 · §8.2.3 · PDF 162','cuda',162),code('Vortex · 保留与释放目的寄存器',rtl+'core/VX_scoreboard_table.sv',[[76,79],[105,113],[130,142],[271,275],[303,310]])],
  steps:['把程序缩到两条指令。第一条从内存加载到 r5，第二条要读 r5 做加法。即使加法器空闲，如果现在就把旧 r5 交给它，算出的答案仍可能错。','翻到手册里讨论驻留线程束和发射的段落。驻留表示已经分到所需资源。就绪还要求下一条指令具备执行条件。再切到开源实现，找 inuse_regs。它的一位用于跟踪相应寄存器是否还有未完成的写入。','沿第 130–142 行读，暂存级握手且有写回时把目的位标忙。第 79、108–113 行处理完成的写回，按掩码释放。下一状态在时钟边沿保存。等待者才有机会解除依赖。'],
  bound:'Vortex 是 RISC-V SIMT 处理器。这里借它解释一种可见的实现，NVIDIA 手册没有承诺同一套寄存器位图或相同的时序。',
  ask:'写回只到了一部分，能立即把这个位清掉吗？',answer:'本实现要求 wb_valid 与 wb_eop 同时成立，普通寄存器还要有对应的写回使能和目的掩码。不能只看数据总线上有没有数。'},
-{ep:1,cue:'hide',title:'就绪、选中和真正发射差在哪一步？',type:'RTL 读码',
+{ep:1,cue:'hide',segId:'n15_arbitration_ilp',srcCue:'n15_src',title:'就绪、选中和真正发射差在哪一步？',type:'RTL 读码',
  proof:[code('Vortex · 发射候选与握手',rtl+'core/VX_scoreboard.sv',[[168,172],[223,232]]),code('Vortex · 执行单元拥塞也会影响就绪',rtl+'core/VX_scoreboard_table.sv',[[268,275],[297,310]])],
  steps:['把镜头里三行工作画成三行信号。第一组在等数据，第二组输入已齐，第三组也已齐。第二组和第三组同时具备条件，仍可能只有一个发射入口。','看第 172 行。有效指令、操作数就绪、执行资源与让出条件共同决定谁可以参加仲裁。不要把 operands_ready 单独当作已发射。再看第 224 行，选中信息还要与下游接收条件一起作用。','第 232 行给出 issue_fire。若 valid_out_w 为 1 而 ready_out_w 为 0，本拍没有完成这个接口的交接。等待别的组时，能有工作被真正接走，才填得上空档。'],
  bound:'只讨论这一份源码中的接口状态。片中排程图没有按该 RTL 跑周期仿真。',

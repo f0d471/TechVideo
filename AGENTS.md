@@ -1,42 +1,59 @@
 # TechVideo 制作规范
 
-通用高质感 2D/3D 技术科普视频生成工作站。底层融合 **可执行硬件/系统对象建模引擎 (`model/`)** + **Remotion 4 (60fps 无损序列帧)** + **Three.js / React Three Fiber** + **Blender 无头物理渲染桥接** + **ELKjs 自动正交拓扑布局** + **整段语音与 faster-whisper 词级毫秒对齐引擎** + **程序化声音设计 (SFX)**。
+[项目定位](docs/vision.md) · [文档导航](docs/README.md) · [课程地图](docs/curriculum.md) · [制作流程](docs/workflow.md) · [质量验收](docs/quality/acceptance.md)
 
 ## 当前生产入口
 
-以计算机体系结构为中心，从软件行为、编译结果和可观察现象讲到硬件实现。说明部件的存储、计算、计数、选择或控制属性。对真实实现、实验观察、逻辑模型和教学简化分别标明边界。不得用推演替代实测。每集维护唯一讲稿和时轴。只保留现行交付物。
+先读[增量生产规范](docs/engineering/pipeline.md)，运行 npm run doctor。局部修改先走 TV_SHOT，正式发布前运行 npm run health 与媒体审计。历史成片复用必须记录原始来源，不手写 inputs.json 跳过检查。
+
+以计算机体系结构为中心。开场点题，展示原件分工和问题导图，再从观众正在解决的任务开始，让一个可观察的差异引出问题。明确下一步缺少哪条知识，再读能回答它的原图、论文、手册或 RTL。沿同一份数据走通计算、存储与控制，回到开场验证答案。实测、模型和原件分别标识。
 
 [目录与命令](docs/repository-map.md) · [现行集号](videos/README.md) · [证据索引](docs/coverage.md)
 
-EP01–09 采用共享对象模型。下文独立单集的 model、objects、ModelSheet 对应单元共享模型、绘图函数和 Series.tsx。全单元的图版和正片共用计算过程。修改配音须按同样标准听审。当前单元批处理使用 tools/unit.mjs，以下 tv.mjs 命令用于通用独立工程。
+## 讲授与审片
+
+动笔前读[中文标准](docs/teaching/language.md)、[术语](docs/teaching/terminology.md)、[叙事复核](docs/teaching/narrative-review.md)和[画面信息](docs/visual/information-design.md)。第一段直接点题。正文以研究对象作主语，正文小标题用概念名。概念进入推导前先说明名称与功能。模型用完立即解释它对实际硬件的意义。同步维护每集 editorial.json。配音前运行 npm run editorial -- <id>，逐项处理告警和反例，按[讲稿审查](docs/quality/narration-review.md)、[画面审查](docs/quality/visual-review.md)复核。旧稿指纹仅用于复现历史，禁止改指纹绕过检查。
+
+## 审阅分支与原件复核
+
+EP02–04 重制使用 [独立审阅流程](docs/production/Unit01-review.md)。确定本集要解释的差异，先写分支、原件、算例和交接，再编写逐段讲稿。调整知识范围时注明后续课程的主讲职责。同步维护 tools/series-design.mjs 和逐段 editorial.json。原始记录、模型、重新运行所得记录分开。词级对齐后重新生成设计书及全文，对照样本和字幕检查画面。禁止把历史时轴直接套给重写的段落。
+
+## 按任务选择入口
+
+- 操作前查 Git 和未提交改动。EP01 为受保护标杆，除非用户明确要求重制该集，不能覆盖讲稿、画面、配音、成片或发布哈希。新集脚手架只能写入新的集号。
+- 研究先读[证据方法](docs/research/methodology.md)和[原始资料](docs/knowledge/sources.md)。片内区分接口保证、具体实现、受控实测和推导。每份原图登记出处和许可。课程规划和实际讲稿分开维护。
+- 写讲稿先读[认知设计](docs/teaching/design.md)、[文案](docs/teaching/narration.md)与[衔接](docs/knowledge/bridges.md)。先建立功能直觉，允许必要的自然连接与有意义的语音字幕强化。
+- 做画面先读[视觉规范](docs/visual/visual-bible.md)和[动画](docs/visual/animation.md)。按课程表的核心问题、推导和交接点设计，旧片的节点数量不约束新片；导图定位、原资料、直觉推演、核心矛盾可以在同一连续镜头内完成。
+- [工程分流](docs/engineering/production.md)以 npm run unit 为统一入口。EP01–09 共用 Canvas、Series.tsx 和 export.ts。EP10 起按总纲注册独立 Remotion 工程。下文独立工程的 model、objects 和 ModelSheet 在共享单元分别对应数值模型、共用绘制函数与图版。两类路径执行同等的证据和音画审查。
 
 ## 核心架构与视觉原则
 
 1. **先对象建模，后叙事成片（Object-First Deterministic Modeling）**：
-   技术视频的本质是**几个确定对象的状态演化故事**，严禁在不同镜头里把同一个概念画成前后不一的示意卡通框。每集动工前必须先在 `videos/<id>/model/` 完成三件事：
+   技术视频的本质是**几个确定对象的状态演化故事**，严禁在不同镜头里把同一个概念画成前后不一的示意卡通框。每集动工前必须先在单元共享目录或 `videos/<id>/model/` 完成三件事：
    - **真实结构与第一性原理锚定（`MODEL.md` & `refs/`）**：每集先明确观众前置依赖与贯穿全集增长的**唯一核心母模型**（如 C++ 代码、CPU 五级流水线与总线），再从顶会论文、核心架构专利、官方手册与经典教材提取对应抽象层级的真实结构框图，明确出处分级（A 官方文档 / B 专利论文 / C 教材实现 / D 主动简化）；
    - **可执行仿真与单测（`sim.ts` & `sim.test.mjs`）**：把对象的状态、映射与物理不变量写成纯函数与 `node:test` 断言，片中一切坐标、拍数、地址均由仿真器算出；
    - **唯一标准画法、反 PPT 与图版定稿（`objects.tsx` & `ModelSheet.tsx`）**：严格以硬件电路/流水线级/内存格/汇编连线/二维时空占用矩阵/论文级坐标图表建模（**严禁以多段中文文字框充当 PPT 卡片，严禁以慢速玩具进度条伪装性能实测**），通过 `node tools/tv.mjs model <id>` 自动清理过期旧图并导出全套对象标准图版（`out/<id>/model/*.png`），正片 `scenes/*.tsx` 必须直接调用同一套对象组件做状态转移。
-2. **瑞士建筑制图级电影感视觉规范（Anti-AI Swiss Editorial & Sharp Geometry）**：
-   - **凌厉直角（Zero Radius）**：全片容器、文献图版、芯片模块、时序条、像素网格与字幕条一律采用 **`0px` 直角（CSS `borderRadius: 0` / SVG `rx={0}`）**，严禁大圆角塑料卡片（`12px–28px`）、胶囊徽章（`borderRadius: 999`）与弥散悬浮阴影（Drop Shadow）。
-   - **纸墨质感与克制工程色（Archival Paper & Carbon Ink）**：默认 `daylight` 采用暖调档案纸底（`#F3F1EC` / `#FAF9F6`）配深碳墨黑（`#0C0E12`）、静态预烘焙 35mm 胶片颗粒与四角光学裁切标线；`HeroHeading` 默认固定锁定左上角页眉（`34px` 主标题 + 右侧短注，释放 `1808px` 全幅大舞台），字幕条采用白底黑字 `0px` 直角档案条（带 `3px` 左侧色标），靠 `1px` 细实线与 `2px` 顶部结构线建立秩序，严禁高饱和彩虹糖果色堆砌。
-   - **按抽象层级精准配图与科学定量基准**：全芯片版图（如 `CUDA Guide Fig.1`、`AD102`）仅在需要建立晶体管面积占比或全芯片宏观方位时各用一次；编译流、线程网格、SM 内部数据通路、同步/异步执行与拷贝计算时序必须按层级选用对应的官方编译管线图、真实 PTX/SASS 汇编、白皮书内部通路框图、Nsight 多轨时序波形与论文级解析坐标图（通过 `<FigurePlate spotlights={...} imageAspect={...}>` 精确标定重点）。定量性能对比严格使用体系结构统一基准（等面积 Pollack 定律、二维 Core×Cycle 时空矩阵、Roofline 算术强度、算子常驻标度律）。
-   - **单焦点时序展开（Single-Focus Motion）**：每个 `StageBeat` 只保留唯一核心视觉主体，采用干脆的平面滑切减速曲线（`cubic-bezier(0.16, 1, 0.3, 1)`，无果冻缩放回弹）。
+2. **瑞士建筑制图级视觉规范与结构化导航（Anti-AI Swiss Editorial & Mindmap Navigation）**：
+   - **片头**。标题后直接做一次可观察的操作。资料墙与导图随问题出现。禁止为了报幕打断推导。
+   - **证据与讲解**。先指出具体困惑，再将资料定位、状态推演和适用条件联系起来。四种画面职责可以同屏，也可用连续动作完成。
+   - **凌厉直角（Zero Radius）**：全片容器、文献图版、芯片模块、时序条、像素网格、思维导图节点卡一律采用 **`0px` 直角（CSS `borderRadius: 0` / SVG `rx={0}`）**，严禁大圆角塑料卡片（`12px–28px`）、胶囊徽章（`borderRadius: 999`）与弥散悬浮阴影（Drop Shadow）。
+   - **纸墨质感与克制工程色（Archival Paper & Carbon Ink）**：正文沿用暖调档案纸底（`#f4f0e6`）+ 窗格斜影与静态胶片颗粒，配深墨蓝（`#152938`）、制图蓝（`#175882`）、陶土红（`#b65532`）、松绿（`#14705e`）、琥珀金（`#f1ba50`），浅色画布字幕采用透明底黑字，禁用色条与固定总结栏，严禁高饱和彩虹糖果色堆砌与无意义 3D 芯片封装壳（禁用 `a.chip()` / `pair()` / `focus()` / `SiliconPackage` 装饰画面）。
+   - **单焦点时序展开（Single-Focus Motion）**：每拍只保留唯一核心视觉主体，思维导图在「全局总览」与「当前主干放大」之间平滑联动，确保大字号清晰易读。
 3. **去 AI 味直接叙述文案铁律（Direct Declarative Copywriting）**：
    - **严禁 AI 对举与设问自答套话**：旁白与画面文字一律禁止出现 `不是……而是……`、`不再……而是……`、`不追求……而是追求……`、`与其说……不如说……`、`不仅……而且……`；禁止密集堆砌 `虽然/但是/然而/却/反观/恰恰/明明/岂不是/局势翻转` 等戏剧化连接词；禁止使用 `本质上`、`底层逻辑`、`答案藏在`、`拉满`、`交卷` 等空洞拔高词与设问自答句式（直接用主谓宾因果陈述，不用“为什么……？因为……”），同时禁用生活化俗套比喻（如 `好比……`）。
    - **主谓宾事实直陈**：主语直接落到具体硬件部件、代码行与时钟数据上，用动作动词和确定数值陈述事实；两组方案对比时直接并列各自结构与耗时，不靠转折词煽情。
-4. **声画双轨解耦、词级对齐与原生音频质检门禁（Audio Dual-Track & Native Audio QA）**：`script.json` 按自然段落（`segments`）围绕已建模对象的状态变化组织文案，保持屏幕字幕 `text` 书面标准严谨，同时按需通过段落可选字段 `say` 与全局词典 `tools/lexicon.json`（多音字、硬件型号、缩略词分隔、冒号停顿转换）优化语音合成韵律；亦支持直接放入真人/音色克隆录音（`audio/<seg_id>.manual.wav`）。`build_audio.py` 使用 `-65dB peak + 60ms` 无损呼吸边界修剪音频（杜绝句尾吃字），由本地 `faster-whisper` 提取词级毫秒时间戳，严格校验并映射语义锚点（`cues`），同时生成 `build/audio_qa.json` 自动检查首尾截断与识别覆盖率。**硬性门禁**：每次新生成或修改配音后，交付 `tv.mjs render/master` 前必须对变更的 `videos/<id>/audio/*.wav` 直接调用多模态 `read_file` 进行原生听审（为防止未压缩 PCM 波形塞满主对话上下文，每次 `read_file` 分批最多读取 1～2 个 `.wav`，或按集委派只读子代理分批听审），确认零吞字、零多音字口误与零破词粘连。
+4. **录音与对齐**。script.json 的 text 提供完整字幕，say 和词典处理发音。音轨变动后重新对齐并核对 QA。变更 WAV 在正式出片前逐段实际复听，记录工具或人工听审人、术语、断句与截断结果。不能复听时明确记为待审。仅在授权范围内向在线服务提交旁白。
 5. **声音设计内置**：通过 `tools/synth_sfx.mjs` 生成 48kHz 程序化微音效（`tick`、`latch`、`pulse`、`whoosh`、`reveal`、`subdrop`、`ambient`），在舞台中由 `SoundStage` 声明式触发。
 6. **审片定位与成片解耦（Review Burn-in vs. Clean Master）**：审片定位属于**工程管线约束**而非默认成片风格。`<StageBeat>` 会自动向 `VideoShell` 注册全片节拍页码（严禁镜头内手写硬编码页码）；`tv.mjs review` 与 `tv.mjs stills` 默认在**右上角播放器安全区**（避开播放器底部控制条与居中字幕）烧录审片定位码（`P07/14 · 01:51.75 · F06705` 及当前锚点），而 `tv.mjs render` / `tv.mjs make` 强制输出纯净母版（`reviewHud: false`）。若讲义类题材确需静态页码，可通过 `defineVideo(..., { pageNumber: true })` 显式开启极简静态页码（仅切页变化，不逐帧跳动）。
 7. **前后台词汇隔离约束（Frontstage Hygiene）**：对象编号（如 `OBJECT ①/④`、`模型对象`）、节拍序号（`Beat 3`）、仿真内部字段以及工作站方法论术语（如 `Object-First`、`硬件对象推演`、`Canonical Object`）仅允许出现在后台文档（`MODEL.md`）、对象图版（`ModelSheet.tsx`）与代码注释中，**严禁泄露到面向观众的正片画面（`Video.tsx` / `scenes/*.tsx`）**；正片眉标（`kicker`）与图题必须使用面向观众的真实领域/硬件名词与权威出处，优先使用与正文一致的中文加必要英文专有名词。
 8. **一手原图文献装裱与版权台账约束（Primary-Source Figures & Licensing）**：允许在关键认知节点通过 `src/core/figure.tsx` 的 `<FigurePlate>` 将一手原图（USPTO 公有领域专利线稿、CC0/CC-BY-SA 真实芯片裸片显微照 Die Shot、CC-BY 顶会论文配图或经典厂商官方文档引证图）引入正片以建立“论文感与真实硬件质感”，随后平滑衔接确定性矢量仿真。凡进入正片的外部原图，**必须在 `videos/<id>/model/refs/sources.json` 登记来源 URL、作者署名与许可类型**（优先绿灯宽松许可：`public-domain` / `cc0` / `cc-by` / `cc-by-sa` / `apache-2.0` / `mit`；极少数经典厂商图可按 `fair-use` 学术引证卡标注出处），严禁无出处网络截图混入正片。
 
-9. **教学顺序（现象 → 机制 → 抽象 → 应用）**：先给出可观察的真实问题或行为，再沿同一个具体对象拆解因果机制。用已经解释过的行为引出术语与通用规律，最后说明它对软件编程或硬件设计的实际影响。
+9. **自足性检查**。每次加入基础知识前写清楚“为了回答哪个问题，必须先理解什么”。删除节点报数和流程播报，保留原件的具体内容。结尾换一个输入，检查推导能否迁移。
 10. **语音、字幕与画面文字协同**：旁白解释因果；字幕完整呈现旁白；画面文字强调关键概念、定义和数据。同一术语或句子允许同时出现在三处，尤其适合解释字段、公式和定义。审片时检查文字遮挡、信息层次、无教学意义的堆叠与同屏焦点。
 
 ## 制作与核对
 
-在根目录运行 npm run typecheck、npm test、npm run audit:releases。改动镜头后对照实帧，检查文字遮挡、前后段衔接和音画同步。知识点或资料变更后更新对应来源台账及自测，并运行 node tools/coverage.mjs。
+在根目录运行 npm run typecheck、npm test、npm run audit:releases。改动镜头后对照实帧，检查文字遮挡、前后段衔接和音画同步。知识点或资料变更后更新对应来源台账及自测，并运行 npm run docs:build 和 npm run docs:local。生成文件不要手改。
 
 ## 独立单集工具
 

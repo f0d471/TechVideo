@@ -1,12 +1,13 @@
+import {drawCaption} from '../caption';
 import scenes1 from '../../unit1-01/scenes.json';
 import scenes2 from '../../unit1-02/scenes.json';
 import scenes3 from '../../unit1-03/scenes.json';
 import scenes4 from '../../unit1-04/scenes.json';
 const layouts:Record<string,string>[]=[{},scenes1,scenes2,scenes3,scenes4];
-import {state,smooth,seq,type Scene} from './model';
+import {state,smooth} from './model';
 import {deepView} from './depth/draw';
 import {courseView} from './course';
-import {c,init,ground,finish,title,rect,center,ink,ivory,blue,grad} from './ink';
+import {c,init,ground,finish,title} from './ink';
 import {opening,units} from './objects';
 import {parallel} from './parallel';
 import {graphics} from './graphics';
@@ -27,13 +28,7 @@ export function draw(ctx:CanvasRenderingContext2D,bg:HTMLImageElement,m:VideoMan
    c.restore();
  }
  finish();
- if(s.cap){
-   const str=s.cap.text;
-   c.font='500 38px "Inter","Noto Sans SC"';
-   const w=Math.min(1740,Math.ceil(c.measureText(str).width)+70);
-   rect(960-w/2,975,w,75,'#102330f5');rect(960-w/2,975,6,75,'#dda956');
-   center(str,960,1011,38,ivory,w-44);
- }
+ drawCaption(c,s.cap?.text);
  c.restore()
 }
 // Ink animation exposes on threes. Between movements only the subtitle and hard cue boundaries change.
@@ -45,6 +40,7 @@ export function frames(m:VideoManifest){
    for(const [i,start] of s.marks.entries()){
     const len=(s.marks[i+1]??b)-start;
     let span=i?Math.min(88,len*.6):Math.min(220,b-a);
+    if(seg.id==='n01_serial_circuit'&&i===2)out.add(start+Math.ceil(len*.48));
     if(seg.id==='seg1_cpp_to_nvcc'&&i===5)span=len;
     if(['chain','schedule','race','copy'].includes(seg.id))span=Math.max(span,len*.9);
     for(let j=0;j<=span&&j<len;j+=3)out.add(start+j);

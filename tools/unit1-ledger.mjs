@@ -21,18 +21,27 @@ for(const ep of episodes){
    assert.ok(local.includes(cap.startFrame),s.id+' subtitle '+cap.startFrame);
    subtitles.push((subtitles.length+1)+'\n'+stamp(offset+cap.startFrame)+' --> '+stamp(offset+cap.endFrame)+'\n'+cap.text+'\n');
   }
-  if(!s.id.startsWith('read_'))continue;
-  const k=lessons.findIndex(l=>'read_'+l.cue===s.id);
+  const k=lessons.findIndex(l=>l.ep===ep&&(l.segId??('read_'+l.cue))===s.id);
+  if(k<0)continue;
   const lesson=lessons[k];
   places.push('## '+displayTime(offset+start)+'　'+lesson.title+'\n\n第 '+ep+' 集 '+stamp(start).slice(3,8)+'　·　'+lesson.type+'\n');
-  for(const [j,[i,range,heading,,,words]] of cuts[k].entries()){
-   const update=s.id==='read_control';
-   const mark=j?movie.cues[s.id+(update?'_mark':'_')+j]:s.startFrame;
+  if(lesson.segId){
+   const mark=movie.cues[lesson.srcCue]??start;
    assert.ok(local.includes(mark));
-   const proof=lesson.proof[i];
-   const ref=proof.book?books[proof.book]+' · PDF '+proof.n:proof.file+' L'+range;
-   places.push('**'+displayTime(offset+mark)+'　'+heading+'**\n\n'+words+'\n\n取材于 `'+ref+'`。\n');
-   frames.push({ep,k,j,frame:offset+mark,heading,ref});
+   const proof=lesson.proof[0];
+   const ref=proof.book?books[proof.book]+' · PDF '+proof.n:proof.file;
+   places.push('**'+displayTime(offset+mark)+'　原资料精读**\n\n取材于 `'+ref+'`。\n');
+   frames.push({ep,k,j:0,frame:offset+mark,heading:lesson.title,ref});
+  }else{
+   for(const [j,[i,range,heading,,,words]] of cuts[k].entries()){
+    const update=s.id==='read_control';
+    const mark=j?movie.cues[s.id+(update?'_mark':'_')+j]:s.startFrame;
+    assert.ok(local.includes(mark));
+    const proof=lesson.proof[i];
+    const ref=proof.book?books[proof.book]+' · PDF '+proof.n:proof.file+' L'+range;
+    places.push('**'+displayTime(offset+mark)+'　'+heading+'**\n\n'+words+'\n\n取材于 `'+ref+'`。\n');
+    frames.push({ep,k,j,frame:offset+mark,heading,ref});
+   }
   }
   places.push('适用范围　'+lesson.bound+'\n\n自测　'+lesson.ask+'\n\n核对　'+lesson.answer+'\n');
  }

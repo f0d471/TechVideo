@@ -1,0 +1,209 @@
+{
+  "start3": {
+    "why": "从同一数组分出编译与执行两个问题",
+    "source": "01b-v2/add.c / observe.cu",
+    "subject": [
+      "上一集"
+    ]
+  },
+  "sources": {
+    "why": "对照规范、编译文件和运行结果",
+    "source": "Intel SDM Vol.2 ADD / NVIDIA Binary Utilities / nvcc",
+    "subject": [
+      "英特尔的指令集手册给出了加法指令的编码表"
+    ]
+  },
+  "route3": {
+    "why": "区分编译时与运行时",
+    "source": "GCC · Overall Options / nvcc · Compilation Phases",
+    "subject": [
+      "程序从源码变成可运行的文件"
+    ]
+  },
+  "compile": {
+    "why": "解释各中间文件的用途",
+    "source": "GCC · Overall Options / 01b-v2/objdump.txt",
+    "subject": [
+      "源代码里"
+    ]
+  },
+  "symbol": {
+    "why": "用外部函数定位链接器修改的字节",
+    "source": "depth/symbol.c · nm / objdump -dr",
+    "subject": [
+      "链接器根据名字把调用和定义联系起来"
+    ]
+  },
+  "register": {
+    "why": "给出输入与写回状态",
+    "source": "Intel SDM Vol.1 · General-Purpose Registers",
+    "subject": [
+      "寄存器"
+    ],
+    "term": "寄存器",
+    "definition": "寄存器是处理器执行指令时可以使用的小块存储"
+  },
+  "isa_bytes": {
+    "why": "对应汇编助记符与真实字节",
+    "source": "01b-v2/objdump.txt · offset 14",
+    "subject": [
+      "机器码"
+    ],
+    "term": "机器码",
+    "definition": "机器码是处理器按规定格式读取的指令编码"
+  },
+  "hex": {
+    "why": "建立字节分组与位权",
+    "source": "Intel SDM Vol.1 · Fundamental Data Types",
+    "subject": [
+      "二进制的一位只有零和一两种取值"
+    ]
+  },
+  "isa_decode": {
+    "why": "按字段选取操作数并更新状态",
+    "source": "Intel SDM Vol.2 · ADD 01 /r / ModR/M Table",
+    "subject": [
+      "指令译码"
+    ],
+    "term": "指令译码",
+    "definition": "指令译码是处理器从编码中确定操作及其操作数的过程"
+  },
+  "change": {
+    "why": "分别控制数值和寄存器编号",
+    "source": "Intel SDM Vol.2 · ADD / ModR/M 表推导",
+    "subject": [
+      "让我们保留这两个指令字节"
+    ]
+  },
+  "flags": {
+    "why": "通过溢出区分保存位宽和数学结果",
+    "source": "Intel SDM Vol.2 · ADD Flags Affected",
+    "subject": [
+      "标志位是处理器记录运算状态的二进制位"
+    ]
+  },
+  "read_isa_decode": {
+    "why": "比较相同源码的两份输出",
+    "source": "01b-v2/add.c / objdump-O2.txt / cpu-run.txt",
+    "subject": [
+      "看实验里的源函数"
+    ]
+  },
+  "isa_gpu_add": {
+    "why": "拆开一条实际设备指令",
+    "source": "01b-v2/add.sm89.cubin / nvdisasm.txt / gpu-run.txt",
+    "subject": [
+      "同一个加法在英伟达显卡上有另一种编码"
+    ]
+  },
+  "isa_contract": {
+    "why": "从实例概括软件可依赖的行为",
+    "source": "Intel SDM / Arm ISA Glossary / NVIDIA Binary Utilities",
+    "subject": [
+      "指令集架构"
+    ],
+    "term": "指令集架构",
+    "definition": "指令集架构，简称 ISA，是软件与处理器之间的指令契约"
+  },
+  "isa_microarch": {
+    "why": "分开指令行为与实现",
+    "source": "Arm ISA Glossary / Intel SDM",
+    "subject": [
+      "微架构"
+    ],
+    "term": "微架构",
+    "definition": "微架构描述处理器内部怎样实现指令"
+  },
+  "isa_native": {
+    "why": "回答为何需要第二个编译目标",
+    "source": "Intel SDM / NVIDIA Binary Utilities",
+    "subject": [
+      "这台电脑的 CPU 使用 x86-64指令集"
+    ]
+  },
+  "qualify": {
+    "why": "区分发起调用和实际执行的位置",
+    "source": "CUDA C++ · Function Execution Space Specifiers",
+    "subject": [
+      "在 CUDA 程序中"
+    ]
+  },
+  "compiler": {
+    "why": "追踪同一份源码的两种产物",
+    "source": "nvcc · Compilation Trajectory",
+    "subject": [
+      "英伟达的编译驱动叫 nvcc"
+    ]
+  },
+  "read_nvcc_split_flow": {
+    "why": "用独立打印程序验证打包",
+    "source": "nvcc Fig.1 / depth/images.txt",
+    "subject": [
+      "为了检查编译文件"
+    ]
+  },
+  "targets": {
+    "why": "比较三种打包策略",
+    "source": "depth/images.txt / lab.sh",
+    "subject": [
+      "即时编译"
+    ],
+    "term": "即时编译",
+    "definition": "即时编译允许驱动在需要时，把程序携带的虚拟指令编译为当前设备使用的机器代码"
+  },
+  "linker": {
+    "why": "定位跨文件设备引用",
+    "source": "depth/link.sh / missing.log / nvcc Separate Compilation",
+    "subject": [
+      "设备链接"
+    ],
+    "term": "设备链接",
+    "definition": "设备链接把不同文件里的设备函数调用和定义联系起来"
+  },
+  "launch": {
+    "why": "区分主机提交与设备输出",
+    "source": "CUDA · Execution Configuration / printf",
+    "subject": [
+      "核函数启动"
+    ],
+    "term": "核函数启动",
+    "definition": "编译结束后，CPU 开始执行主机程序"
+  },
+  "index": {
+    "why": "由循环下标推导工作身份",
+    "source": "observe.cu · vecAdd / CUDA Thread Hierarchy",
+    "subject": [
+      "CPU 可以用循环处理数组"
+    ]
+  },
+  "bounds": {
+    "why": "说明分组产生的多余执行实例",
+    "source": "observe.cu · n=10 / observed.sass.txt",
+    "subject": [
+      "边界判断"
+    ],
+    "term": "边界判断",
+    "definition": "边界判断用来限制哪些线程可以访问数组"
+  },
+  "trace": {
+    "why": "在同一编译结果对照九号和十号",
+    "source": "observed.sass.txt · 0010–0050",
+    "subject": [
+      "谓词是指令使用的真假条件"
+    ]
+  },
+  "walk": {
+    "why": "追踪寄存器重用",
+    "source": "observed.sass.txt · 0060–00c0",
+    "subject": [
+      "地址用来指出数据在存储空间中的位置"
+    ]
+  },
+  "store": {
+    "why": "区别算术结果与设备存储写入",
+    "source": "observed.sass.txt · 00d0–00e0",
+    "subject": [
+      "现在把两次编译放在一起"
+    ]
+  }
+}

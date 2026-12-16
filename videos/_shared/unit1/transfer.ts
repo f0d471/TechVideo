@@ -1,5 +1,5 @@
-import {seq,smooth,type Scene} from './model';
-import {ink,green,blue,gray,ivory,clay,gold,line,rect,center,text,arrow,dot,tile,poly,label,bench} from './ink';
+import {seq,type Scene} from './model';
+import {ink,green,blue,gray,ivory,clay,gold,line,rect,center,text,arrow,tile,label} from './ink';
 export function transfer(s:Scene){
  const {id,q,t}=s;
  if(id==='hex'){

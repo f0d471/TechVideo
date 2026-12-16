@@ -7,13 +7,13 @@
   "segments": [
     {
       "id": "intro",
-      "title": "对象引入",
+      "title": "缓存命中",
       "pauseBeforeSec": 0.2,
       "pauseAfterSec": 0.4,
-      "text": "这里是第一段连贯旁白，围绕已建模的核心对象展开，并由词级对齐精确驱动状态演化。",
+      "text": "CPU 需要从一个地址读取数据。缓存保存近期访问的数据副本。如果缓存中已有这份数据，CPU 就可以直接读取副本，这称为缓存命中。",
       "cues": {
-        "hook": "核心对象",
-        "state_step": "状态演化"
+        "hook": "缓存保存",
+        "state_step": "如果缓存中"
       }
     }
   ]

@@ -1,0 +1,708 @@
+[
+  {
+    "id": "S01",
+    "episodes": [
+      "01",
+      "67"
+    ],
+    "file": "03_papers_and_patents/Hill_Marty_2008_Amdahls_Law_Multicore.pdf",
+    "section": "等面积预算和串行比例，图 1 的前提",
+    "url": null,
+    "sha256": "b3aff524be5ced9b1f9fb84e898b343fdd67942d46cd558929140927288c4e73",
+    "format": "pdf",
+    "title": "Hill Marty 2008 Amdahls Law Multicore",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S02",
+    "episodes": [
+      "01",
+      "06"
+    ],
+    "file": "04_university_lectures/ETH_Mutlu_Fall2025_Lec29a_SIMD.pdf",
+    "section": "向量通路和元素数",
+    "url": null,
+    "sha256": "c4cf49855dd96d5dd433fbc58b163fc1f22f5fa99b622557119d819a91d89d04",
+    "format": "pdf",
+    "title": "ETH Mutlu Fall2025 Lec29a SIMD",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S03",
+    "episodes": [
+      "01",
+      "05",
+      "07"
+    ],
+    "file": "04_university_lectures/ETH_Mutlu_Fall2025_Lec29b_GPU.pdf",
+    "section": "线程组织与等待",
+    "url": null,
+    "sha256": "c63a35e666528e57eb988519cdbc32e08025756c2eed697a2f58cdb061c6f2b8",
+    "format": "pdf",
+    "title": "ETH Mutlu Fall2025 Lec29b GPU",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S04",
+    "episodes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05"
+    ],
+    "file": "04_university_lectures/ETH_Mutlu_Spring2026_Lec20b_GPU_Programming.pdf",
+    "section": "工作映射与程序示例",
+    "url": null,
+    "sha256": "25ee041db5505734a076c2ccad3428cedc6ac75b2cce6115e8e18e7d336f3f28",
+    "format": "pdf",
+    "title": "ETH Mutlu Spring2026 Lec20b GPU Programming",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S05",
+    "episodes": [
+      "10",
+      "11",
+      "12",
+      "15"
+    ],
+    "file": "04_university_lectures/Caltech_CS179_2020_Lec04_GPU_Memory_Systems.pdf",
+    "section": "请求、缓存和访存布局",
+    "url": null,
+    "sha256": "6282f249745b86970808dcf427b04a5d1b3d70ea69e8176fe7ff6b1651fe7e89",
+    "format": "pdf",
+    "title": "Caltech CS179 2020 Lec04 GPU Memory Systems",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S06",
+    "episodes": [
+      "02",
+      "04",
+      "05",
+      "07",
+      "09",
+      "17"
+    ],
+    "file": "01_nvidia_whitepapers/NVIDIA_Ada_AD102_Whitepaper.pdf",
+    "section": "资源总量、SM 图和显存接口，区分全芯与具体 SKU",
+    "url": null,
+    "sha256": "7cbe859bf7e63e16921536042fef24788968667c967529427099e97be0805ed1",
+    "format": "pdf",
+    "title": "NVIDIA Ada AD102 Whitepaper",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S07",
+    "episodes": [
+      "12",
+      "17",
+      "58",
+      "60"
+    ],
+    "file": "01_nvidia_whitepapers/NVIDIA_Ampere_GA100_Whitepaper.pdf",
+    "section": "GA100 的 L2、HBM 与异步复制",
+    "url": null,
+    "sha256": "3a800ad7668ec37037fa5870a8e3bb681b75f19668b3d11492ab9b0da0d58815",
+    "format": "pdf",
+    "title": "NVIDIA Ampere GA100 Whitepaper",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S08",
+    "episodes": [
+      "02",
+      "05",
+      "41"
+    ],
+    "file": "01_nvidia_whitepapers/NVIDIA_Fermi_GF100_Whitepaper.pdf",
+    "section": "早期工作派发与图形计算组织",
+    "url": null,
+    "sha256": "dedf055c1dde1841671c6094a7a0ba910a82302fb8db06856eb7f5db4854a797",
+    "format": "pdf",
+    "title": "NVIDIA Fermi GF100 Whitepaper",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S09",
+    "episodes": [
+      "08",
+      "58"
+    ],
+    "file": "01_nvidia_whitepapers/NVIDIA_Volta_GV100_Whitepaper.pdf",
+    "section": "图 21 的线程进度及初代 Tensor Core",
+    "url": null,
+    "sha256": "86ab6ff6b0d8633fc196f709810f20e185769af0698ec9274034119bf3feec8d",
+    "format": "pdf",
+    "title": "NVIDIA Volta GV100 Whitepaper",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S10",
+    "episodes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "10",
+      "14",
+      "21",
+      "23",
+      "45",
+      "48"
+    ],
+    "file": "02_nvidia_cuda_docs/CUDA_C_Programming_Guide.pdf",
+    "section": "CUDA 13.4，线程、内存空间、协作与运行时接口",
+    "url": null,
+    "sha256": "d1e2b16bc6ed17df22e0fe0043fea6b095d982e7f7471d89121706ec5b10e71e",
+    "format": "pdf",
+    "title": "CUDA C Programming Guide",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S11",
+    "episodes": [
+      "01",
+      "03",
+      "04",
+      "11",
+      "14",
+      "15",
+      "34",
+      "37",
+      "38",
+      "50",
+      "54",
+      "67"
+    ],
+    "file": "02_nvidia_cuda_docs/CUDA_C_Best_Practices_Guide.pdf",
+    "section": "13.5，§4.1.3、§10.2.1、计时与优化循环",
+    "url": null,
+    "sha256": "0b9475582ca68e9e7012de555913e28174dac81534eb38ce21ff27abe9826298",
+    "format": "pdf",
+    "title": "CUDA C Best Practices Guide",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S12",
+    "episodes": [
+      "03",
+      "29",
+      "31",
+      "33"
+    ],
+    "file": "02_nvidia_cuda_docs/CUDA_Compiler_Driver_NVCC.pdf",
+    "section": "NVCC 13.5，设备链接、目标映像、ptxas 资源报告",
+    "url": null,
+    "sha256": "e864343d9a47cf244972fa655d0af25275f9367f74e0eb2556eb8f63b7c287cd",
+    "format": "pdf",
+    "title": "CUDA Compiler Driver NVCC",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S13",
+    "episodes": [
+      "03",
+      "05",
+      "06",
+      "08",
+      "10",
+      "20",
+      "22",
+      "30",
+      "58",
+      "60"
+    ],
+    "file": "02_nvidia_cuda_docs/PTX_ISA.pdf",
+    "section": "8.5，状态空间、内存模型、atom、mma。仅解释该版本所列目标",
+    "url": null,
+    "sha256": "212249b2ca4fc95c31c44eb584489d6edbbb8e9cbdd9e42e6a73a3308fab9936",
+    "format": "pdf",
+    "title": "PTX ISA",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S14",
+    "episodes": [
+      "15"
+    ],
+    "file": "03_papers_and_patents/US8108625B1_NVIDIA_Shared_Memory_Bank.pdf",
+    "section": "共享存储专利作为可选结构，不代表在售芯片实现",
+    "url": null,
+    "sha256": "1e25df4f8e2502b819d5363f84fc99eaecf2abeadebd860a364c94b8b905336d",
+    "format": "pdf",
+    "title": "US8108625B1 NVIDIA Shared Memory Bank",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S15",
+    "episodes": [
+      "53"
+    ],
+    "file": "03_papers_and_patents/Williams_Waterman_Patterson_2008_Roofline.pdf",
+    "section": "UCB/EECS-2008-134 技术报告，算术强度和上界",
+    "url": null,
+    "sha256": "c92f852eed1070b140302114339271dc1a4d6d665814ac9000be6ce06a7d6bcb",
+    "format": "pdf",
+    "title": "Williams Waterman Patterson 2008 Roofline",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S16",
+    "episodes": [
+      "03",
+      "08",
+      "09",
+      "30",
+      "33"
+    ],
+    "file": "06_course_references/CUDA_Binary_Utilities.pdf",
+    "section": "13.5，cuobjdump 与 nvdisasm 参数和指令分类",
+    "url": "https://docs.nvidia.com/cuda/pdf/CUDA_Binary_Utilities.pdf",
+    "sha256": "894b5544d61d89296b5c66f73277ccfc77772ab2900d50ca0c61dbb7d2cb4ed2",
+    "format": "pdf",
+    "title": "CUDA Binary Utilities",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S17",
+    "episodes": [
+      "01",
+      "26",
+      "57"
+    ],
+    "file": "06_course_references/Floating_Point_on_NVIDIA_GPU.pdf",
+    "section": "13.5，FMA、舍入、点积和误差",
+    "url": "https://docs.nvidia.com/cuda/pdf/Floating_Point_on_NVIDIA_GPU.pdf",
+    "sha256": "5bdd23f80cf14dddb863113a245613129ffea56ce3c0bf7240dd1c0912e98871",
+    "format": "pdf",
+    "title": "Floating Point on NVIDIA GPU",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S18",
+    "episodes": [
+      "11",
+      "12",
+      "27",
+      "31",
+      "32",
+      "50",
+      "52",
+      "53",
+      "54",
+      "59"
+    ],
+    "file": "06_course_references/ProfilingGuide.pdf",
+    "section": "Memory Chart、Warp State、重放和指标分母",
+    "url": "https://docs.nvidia.com/nsight-compute/ProfilingGuide/",
+    "sha256": "1eb730c1e9329808fa88a6cda9a0f786b5a282ddf2ee264a6c4232b486ed6b9a",
+    "format": "pdf",
+    "title": "ProfilingGuide",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S19",
+    "episodes": [
+      "57",
+      "58",
+      "60"
+    ],
+    "file": "06_course_references/Hopper_Tuning_Guide.pdf",
+    "section": "§1.4.1.2，TMA 的适用代际和资源条件",
+    "url": "https://docs.nvidia.com/cuda/hopper-tuning-guide/",
+    "sha256": "6b854aed5c754a7c6225c9f7279718c8ff28f17a304741e58902e3c47c2b05f5",
+    "format": "pdf",
+    "title": "Hopper Tuning Guide",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S20",
+    "episodes": [
+      "06",
+      "33"
+    ],
+    "file": "06_course_references/rdna4-instruction-set-architecture.pdf",
+    "section": "Wave32、Wave64 与操作数，跨厂商对照",
+    "url": "https://gpuopen.com/download/rdna4-instruction-set-architecture.pdf",
+    "sha256": "96dc97df3468a4e63a13095e2540ba13aaa75cf4635a29516b59760695e25e0c",
+    "format": "pdf",
+    "title": "rdna4-instruction-set-architecture",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S21",
+    "episodes": [
+      "62"
+    ],
+    "file": "06_course_references/FlashAttention-2205.14135.pdf",
+    "section": "算法 1，分块与在线归一化",
+    "url": "https://arxiv.org/abs/2205.14135",
+    "sha256": "ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "format": "pdf",
+    "title": "FlashAttention-2205.14135",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S22",
+    "episodes": [
+      "01",
+      "34",
+      "35",
+      "36",
+      "39",
+      "40",
+      "54"
+    ],
+    "file": "06_course_references/Stanford_CS149.html.txt",
+    "section": "2025 秋季课程表和作业入口，非全套讲义",
+    "url": "https://gfxcourses.stanford.edu/cs149/fall25/",
+    "sha256": "7a3176babc9c675a1e528d2e670686243c24f7949ff6606b4dfa5caaf20997ab",
+    "format": "web-text",
+    "title": "Stanford CS149",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S23",
+    "episodes": [
+      "19",
+      "21",
+      "50"
+    ],
+    "file": "06_course_references/ComputeSanitizer.html.txt",
+    "section": "memcheck、racecheck、synccheck 的适用范围",
+    "url": "https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/",
+    "sha256": "acf087903ada8211fb86a73eb11a5bbd90fcb840aed3d29332b10aa6be11c35e",
+    "format": "web-text",
+    "title": "ComputeSanitizer",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S24",
+    "episodes": [
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "file": "06_course_references/CUDA_Advanced_Kernels.html.txt",
+    "section": "作用域、协作与同步",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/advanced-kernel-programming.html",
+    "sha256": "8d60419ca9b83ffbdb23037d03308940d73ace4ee3a19d4ac355d1ba60b02c2f",
+    "format": "web-text",
+    "title": "CUDA Advanced Kernels",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S25",
+    "episodes": [
+      "19",
+      "20",
+      "22"
+    ],
+    "file": "06_course_references/CUDA_Memory_Model.html.txt",
+    "section": "CCCL 在线开发版，atomicity、thread scope 和同步示例，制作前对照目标版本",
+    "url": "https://nvidia.github.io/cccl/unstable/libcudacxx/extended_api/memory_model.html",
+    "sha256": "12df4100fb37a35ee8c09e616e94d90351a674d994e8bbd9790eb079428d9e32",
+    "format": "web-text",
+    "title": "CUDA Memory Model",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S26",
+    "episodes": [
+      "04",
+      "18",
+      "49"
+    ],
+    "file": "06_course_references/CUDA_Unified.html.txt",
+    "section": "数据迁移、访问能力与平台限制",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/unified-memory.html",
+    "sha256": "ccf0b678136ef086e6f374d78a91116ba4fb4fcad5f148e1e91c9c19cb462290",
+    "format": "web-text",
+    "title": "CUDA Unified",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S27",
+    "episodes": [
+      "04",
+      "47",
+      "48",
+      "51",
+      "65"
+    ],
+    "file": "06_course_references/CUDA_Async.html.txt",
+    "section": "跨流依赖、并发条件和事件",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/asynchronous-execution.html",
+    "sha256": "23ded881b4c59645c22a645208ee98c5b949370224f2493f0d90084757bea881",
+    "format": "web-text",
+    "title": "CUDA Async",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S28",
+    "episodes": [
+      "48",
+      "56"
+    ],
+    "file": "06_course_references/CUDA_Graphs.html.txt",
+    "section": "捕获、实例化与执行",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html",
+    "sha256": "2860eec1e7dcf3acac0f9a125355f137cf14b1e0004d5b2b76ebd225565f1f8d",
+    "format": "web-text",
+    "title": "CUDA Graphs",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S29",
+    "episodes": [
+      "49",
+      "63",
+      "64"
+    ],
+    "file": "06_course_references/CUDA_Multi_GPU.html.txt",
+    "section": "设备选择、对等访问与同步",
+    "url": "https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/multi-gpu-systems.html",
+    "sha256": "e5e75d71daddf5f970ec51772cd5bde6e399cb394a5365f05b65f25e31640bf3",
+    "format": "web-text",
+    "title": "CUDA Multi GPU",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S30",
+    "episodes": [
+      "59",
+      "60"
+    ],
+    "file": "06_course_references/CUTLASS_GEMM.html.txt",
+    "section": "分层分块、流水与尾处理",
+    "url": "https://docs.nvidia.com/cutlass/latest/media/docs/cpp/efficient_gemm.html",
+    "sha256": "cbc5508d1022206c6894217aec8eab2e68e4d0867e75863b7ae98d0ebe4baeb0",
+    "format": "web-text",
+    "title": "CUTLASS GEMM",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S31",
+    "episodes": [
+      "18",
+      "45",
+      "49"
+    ],
+    "file": "06_course_references/Linux_DRM_MM.html.txt",
+    "section": "GPU VA Manager，区分 Linux 通用框架与厂商驱动",
+    "url": "https://docs.kernel.org/gpu/drm-mm.html",
+    "sha256": "5b6a0b6b50b5afd67e5c7390795fdc38e119493cb649b47f8cfe49618aff7747",
+    "format": "web-text",
+    "title": "Linux DRM MM",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S32",
+    "episodes": [
+      "04",
+      "47"
+    ],
+    "file": "06_course_references/Linux_DMA.html.txt",
+    "section": "DMA 映射、地址域和方向",
+    "url": "https://docs.kernel.org/core-api/dma-api-howto.html",
+    "sha256": "ec847230e0f154b773260ee632372b9c5e568d91cd53e2fcbd73096a0e80d48b",
+    "format": "web-text",
+    "title": "Linux DMA",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S33",
+    "episodes": [
+      "45",
+      "46"
+    ],
+    "file": "06_course_references/NVIDIA_Kernel.html.txt",
+    "section": "开源内核模块 README，待固定源码版本与调用点",
+    "url": "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/main/README.md",
+    "sha256": "e4e81b12aa8ef428942978501aa39bfd398adaaaedbb8bb877d5b16d3790ee89",
+    "format": "web-text",
+    "title": "NVIDIA Kernel",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S34",
+    "episodes": [
+      "29",
+      "30",
+      "32"
+    ],
+    "file": "06_course_references/LLVM_NVPTX.html.txt",
+    "section": "LLVM NVPTX 后端与地址空间。不能据此推断 nvcc 内部算法",
+    "url": "https://llvm.org/docs/NVPTXUsage.html",
+    "sha256": "41f703831ef92397c2546d3568d3aeb7c71c5fdfdedbc397b9d0e1ced719fd5a",
+    "format": "web-text",
+    "title": "LLVM NVPTX",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S35",
+    "episodes": [
+      "16",
+      "17"
+    ],
+    "file": "06_course_references/Ramulator2.html.txt",
+    "section": "Ramulator 2.1 使用说明，未安装或实跑模拟器",
+    "url": "https://raw.githubusercontent.com/CMU-SAFARI/ramulator2/main/README.md",
+    "sha256": "f8cf3c90f559139dd82794e364675569049da50342628d93246b2187ab4b2640",
+    "format": "web-text",
+    "title": "Ramulator2",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S36",
+    "episodes": [
+      "02",
+      "41"
+    ],
+    "file": "06_course_references/Vulkan_Raster.html.txt",
+    "section": "光栅化规则、覆盖样本",
+    "url": "https://docs.vulkan.org/spec/latest/chapters/primsrast.html",
+    "sha256": "c812dbe6f90f40f0cc1a7f87c0cef77d589ea4446cc44029e67e319f862b246d",
+    "format": "web-text",
+    "title": "Vulkan Raster",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S37",
+    "episodes": [
+      "02",
+      "43"
+    ],
+    "file": "06_course_references/Vulkan_Fragments.html.txt",
+    "section": "片元测试与顺序限制",
+    "url": "https://docs.vulkan.org/spec/latest/chapters/fragops.html",
+    "sha256": "2416c308678de3b28ee3e74d2801ddf11dcf1e3b1714f4c82f7244efd74026f8",
+    "format": "web-text",
+    "title": "Vulkan Fragments",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S38",
+    "episodes": [
+      "02",
+      "43",
+      "44"
+    ],
+    "file": "06_course_references/Vulkan_Blend.html.txt",
+    "section": "颜色混合、附件读写",
+    "url": "https://docs.vulkan.org/spec/latest/chapters/framebuffer.html",
+    "sha256": "f2f8b45514ec8f7a23af5c41a990077b25a2562d80f49bdfd45d82df46aae198",
+    "format": "web-text",
+    "title": "Vulkan Blend",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S39",
+    "episodes": [
+      "35"
+    ],
+    "file": "06_course_references/GPU_Gems_Scan.html.txt",
+    "section": "第 39 章，前缀和推导。历史实现需按目标设备重测",
+    "url": "https://developer.nvidia.com/gpugems/gpugems3/part-vi-gpu-computing/chapter-39-parallel-prefix-sum-scan-cuda",
+    "sha256": "ca550f2c9e9ef8499323c308626205f82f3ca3942c42201bfdd0de81de463488",
+    "format": "web-text",
+    "title": "GPU Gems Scan",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S40",
+    "episodes": [
+      "39"
+    ],
+    "file": "06_course_references/cuSPARSE.html.txt",
+    "section": "12.6 CSR 格式，行偏移与列号约束",
+    "url": "https://docs.nvidia.com/cuda/cusparse/storage-formats.html",
+    "sha256": "b3f42405467e025557601acbd245f16468d2fa039ae1faa58762b32a89160cac",
+    "format": "web-text",
+    "title": "cuSPARSE",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S41",
+    "episodes": [
+      "48",
+      "55",
+      "56",
+      "57",
+      "61"
+    ],
+    "file": "06_course_references/PyTorch_CUDA.html.txt",
+    "section": "2.15 CUDA semantics，流、存储分配器、精度开关",
+    "url": "https://docs.pytorch.org/docs/2.15/notes/cuda.html",
+    "sha256": "7fb905f839ba01b14ac6b068007a935d63ed96026b052026b67c03aed38f8ee4",
+    "format": "web-text",
+    "title": "PyTorch CUDA",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S42",
+    "episodes": [
+      "66"
+    ],
+    "file": "06_course_references/PT_DDP.html.txt",
+    "section": "分桶、梯度与同步，按目标版本复核",
+    "url": "https://docs.pytorch.org/docs/2.15/notes/ddp.html",
+    "sha256": "48ab23e1ae6917549b80839303c9536c3dcfc3f2593baef91c17c2ea0852b03a",
+    "format": "web-text",
+    "title": "PT DDP",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S43",
+    "episodes": [
+      "59",
+      "61"
+    ],
+    "file": "06_course_references/Triton_Matmul.html.txt",
+    "section": "矩阵乘分块映射和自动调参",
+    "url": "https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html",
+    "sha256": "03c3af22e2dcc57e49862dbd1f3bfaef9fa49dca155faa904334f31bc86bb795",
+    "format": "web-text",
+    "title": "Triton Matmul",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S44",
+    "episodes": [
+      "63",
+      "64",
+      "65",
+      "66"
+    ],
+    "file": "06_course_references/NCCL_Collectives.html.txt",
+    "section": "集合操作的输入、输出与 rank 约束",
+    "url": "https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html",
+    "sha256": "0e7dcc34fa623b5564a97931643d48a591fba6a9df79c8c61831ca10ee963400",
+    "format": "web-text",
+    "title": "NCCL Collectives",
+    "usage": "研究索引，外发前按素材核查许可"
+  },
+  {
+    "id": "S45",
+    "episodes": [
+      "64",
+      "65",
+      "67"
+    ],
+    "file": "06_course_references/NCCL_Tests.html.txt",
+    "section": "algbw 与 busbw 的定义，不能代替物理链路计数器",
+    "url": "https://raw.githubusercontent.com/NVIDIA/nccl-tests/master/doc/PERFORMANCE.md",
+    "sha256": "544b1a4bfe9c822b2fb9a63435f9fb3c3a8f45d3cbbbb69c81ed701532e8e0e6",
+    "format": "web-text",
+    "title": "NCCL Tests",
+    "usage": "研究索引，外发前按素材核查许可"
+  }
+]

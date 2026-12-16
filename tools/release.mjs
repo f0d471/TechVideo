@@ -6,18 +6,27 @@ const ep=+process.argv[2];
 const id=edition(ep).id,root=batch+'/'+ep;
 const output=targetDir,m=edition(ep);
 if(JSON.parse(fs.readFileSync('videos/'+id+'/build/audio_qa.json')).warningCount)throw Error('QA failed');
-const name=second?['','块号决定在哪执行吗','一条指令，三十二份状态','谁来填满等待的时间','分支之后，谁还在执行','加法器怎样拿到两个数'][ep]:['','谁能先动手','一幅画怎样变成一道题','一行加法的旅程','第十个数'][ep];
+const name=second?['','块号决定在哪执行吗','一条指令，三十二份状态','谁来填满等待的时间','分支之后，谁还在执行','加法器怎样拿到两个数'][ep]:['','为什么会有GPU','一幅画怎样变成一道题','一行加法的旅程','第十个数'][ep];
 fs.mkdirSync(output,{recursive:true});
 const file=output+'/'+(second?'0'+(4+ep):'0'+ep)+'-'+name+'.mp4';
 run('ffmpeg',['-hide_banner','-loglevel','error','-y','-i',root+'/picture.mp4','-i',root+'/mix.m4a','-f','ffmetadata','-i',root+'/chapters.txt','-map','0:v','-map','1:a','-map_chapters','2','-metadata','title='+name,'-metadata','artist=TechVideo','-c','copy','-movflags','+faststart',root+'/check.mp4']);
 const info=JSON.parse(run('ffprobe',['-v','error','-show_entries','stream=codec_name,duration,nb_frames,r_frame_rate,width,height,start_time,sample_rate:chapter=start_time,end_time','-of','json',root+'/check.mp4']));
 const [v,a]=info.streams;
 if(v.nb_frames!=m.totalFrames||v.width!==1920||v.height!==1080||v.r_frame_rate!=='60/1'||+v.start_time||+a.start_time||Math.abs(a.duration-v.duration)>.002||info.chapters.length!==m.segments.length)throw Error(JSON.stringify(info));
+const pts=run('ffprobe',['-v','error','-select_streams','v:0','-show_entries','packet=pts','-of','csv=p=0',root+'/check.mp4'],{maxBuffer:10e6}).toString().trim().split(/\r?\n/).map(Number).sort((a,b)=>a-b);
+if(pts.length!==m.totalFrames||pts.some((x,i)=>x!==1500*i))throw Error('Nonuniform presentation timestamps in '+id);
 const result=spawnSync('ffmpeg',['-hide_banner','-nostats','-xerror','-i',root+'/check.mp4','-filter_complex','[0:v]blackdetect=d=0.03:pix_th=0.10[v];[0:a]ebur128=peak=true:framelog=verbose[a]','-map','[v]','-map','[a]','-f','null','-'],{stdio:['ignore','pipe','pipe'],encoding:'utf8'});
 fs.writeFileSync(root+'/check.log',result.stderr);
 if(result.status||result.stderr.includes('black_start:')) throw Error(result.stderr.slice(-1500));
 console.log(result.stderr.slice(-420));
 const sha=createHash('sha256').update(fs.readFileSync(root+'/check.mp4')).digest('hex');
+const streams={};
+for(const name of ['picture.mp4','mix.pcm','chapters.txt','film/schedule.json','film/performance.json']){
+ const h=createHash('sha256');
+ for await(const chunk of fs.createReadStream(root+'/'+name))h.update(chunk);
+ streams[name]=h.digest('hex');
+}
+fs.writeFileSync(root+'/streams.json',JSON.stringify(streams));
 fs.renameSync(root+'/check.mp4',file);
 fs.writeFileSync(root+'/probe.json',JSON.stringify({file,sha,...info},null,2));
 console.log(file,sha,v.duration,a.duration,info.chapters.length);

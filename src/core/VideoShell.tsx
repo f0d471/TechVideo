@@ -72,16 +72,12 @@ const StreamCaptions: React.FC = () => {
           >
             <div
               style={{
-                padding: '7px 22px',
-                borderRadius: 0,
-                backgroundColor: theme.isDark ? 'rgba(12, 14, 18, 0.90)' : 'rgba(255, 255, 255, 0.96)',
-                border: `1px solid ${theme.isDark ? 'rgba(255, 255, 255, 0.18)' : 'rgba(12, 14, 18, 0.22)'}`,
-                borderLeft: `3px solid ${theme.accentPrimary}`,
+                background: 'transparent',
                 fontFamily: theme.fonts.sans,
-                fontSize: 25,
-                fontWeight: 600,
+                fontSize: 40,
+                fontWeight: 500,
                 letterSpacing: '0.02em',
-                color: theme.isDark ? '#FAF9F6' : theme.ink,
+                color: theme.isDark ? '#FAF9F6' : '#111516',
                 textAlign: 'center',
               }}
             >

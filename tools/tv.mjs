@@ -2,7 +2,7 @@
 // Usage: node tools/tv.mjs <command> [args]
 import fs from 'node:fs';
 import path from 'node:path';
-import {execSync} from 'node:child_process';
+import {execSync,execFileSync} from 'node:child_process';
 import {BLENDER, PY_ASR, PY_TTS, ROOT, buildDir, loadManifest, outDir, requireVideo, sh, videoDir} from './common.mjs';
 import {generateAllSfx} from './synth_sfx.mjs';
 
@@ -72,7 +72,7 @@ const commands = {
     fs.writeFileSync(regPath, reg);
 
     const idxPath = path.join(ROOT, 'videos/README.md');
-    fs.appendFileSync(idxPath, `| \`${id}\` | ${title} | Draft |\n`);
+    if(!/^unit\d+-\d+$/.test(id))fs.appendFileSync(idxPath, `| \`${id}\` | ${title} | Draft |\n`);
 
     fs.mkdirSync(buildDir(id), {recursive: true});
     const placeholderManifest = {
@@ -99,6 +99,7 @@ const commands = {
   },
 
   async audio() {
+    execFileSync(process.execPath,["tools/editorial.mjs",id,"--production"],{stdio:"inherit"});
     requireVideo(id);
     const ttsPath = PY_TTS.replace(/^~/, '$HOME');
     const asrPath = PY_ASR.replace(/^~/, '$HOME');
@@ -214,7 +215,7 @@ const commands = {
   async master() {
     requireVideo(id);
     const {masterEpisode} = await import('./master.mjs');
-    masterEpisode(id);
+    await masterEpisode(id);
   },
 
   async make() {

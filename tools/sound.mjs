@@ -1,3 +1,12 @@
+import {createHash} from 'node:crypto';
+async function digest(files){
+ const h=createHash('sha256');
+ for(const f of files){
+  h.update(JSON.stringify([f,fs.statSync(f).size]));
+  for await(const b of fs.createReadStream(f))h.update(b);
+ }
+ return h.digest('hex');
+}
 import {second,cache as batch,edition} from './catalog.mjs';
 import fs from 'node:fs';
 import {execFileSync as run} from 'node:child_process';
@@ -5,6 +14,17 @@ const ep=+process.argv[2];
 const id=edition(ep).id,root=batch+'/'+ep;
 const m=edition(ep);
 fs.mkdirSync(root,{recursive:true});
+const only=process.argv.includes('--pcm-only');
+const receipt=root+'/mix.json';
+const outputs=['mix.pcm','chapters.txt',...(only?[]:['mix.m4a'])].map(f=>root+'/'+f);
+const key=await digest(['tools/sound.mjs','videos/'+id+'/build/manifest.json',...m.segments.filter(s=>s.audio).map(s=>'videos/'+s.audio)]);
+if(fs.existsSync(receipt)&&outputs.every(f=>fs.existsSync(f))){
+ const old=JSON.parse(fs.readFileSync(receipt));
+ if(key===old.key&&await digest(outputs)===(only?old.pcm:old.full)){
+  console.log('Reused verified soundtrack',id);
+  process.exit(0);
+ }
+}
 const n=m.totalFrames*800;
 const soundtrack=Buffer.alloc(n*4);
 let seed=1933+ep, air=0;
@@ -62,3 +82,5 @@ const limit=ep===2?0.705:0.76; // Headroom for measured AAC intersample peaks.
 const trim=ep===2?'volume=0.3dB,':'';
 if(!process.argv.includes('--pcm-only'))run('ffmpeg',['-nostdin','-v','error','-y','-f','s16le','-ar','48000','-ac','2','-i',root+'/mix.pcm','-af','volume=11.5dB,alimiter=limit='+limit+':attack=4:release=18:level=false:latency=true,'+trim+'apad,atrim=end_sample='+n+',asetpts=N/SR/TB','-ar','48000','-c:a','aac','-b:a','256k',root+'/mix.m4a'],{stdio:'inherit'});
 console.log(id,'audio',n,'samples per channel');
+
+fs.writeFileSync(receipt,JSON.stringify({key,pcm:await digest(outputs.slice(0,2)),full:only?null:await digest(outputs)}));

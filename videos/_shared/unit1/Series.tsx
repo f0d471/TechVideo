@@ -1,4 +1,4 @@
-import React,{useContext,useLayoutEffect,useRef,useState} from 'react';
+import {useContext,useLayoutEffect,useRef,useState} from 'react';
 import {cancelRender,continueRender,delayRender,staticFile,useCurrentFrame} from 'remotion';
 import {BeatCollectorCtx,type VideoManifest} from '../../../src/core/timeline';
 import {defineVideo,defineModelSheet} from '../../../src/core/VideoShell';
@@ -12,6 +12,7 @@ import ep7 from '../../unit2-07/build/manifest.json';
 import ep8 from '../../unit2-08/build/manifest.json';
 import ep9 from '../../unit2-09/build/manifest.json';
 import {unit2,frames2,prepare2} from '../unit2/draw';
+import {drawEp01,prepareEp01} from './ep01';
 import {prepare,desk} from './desk';
 import {state} from './model';
 import {draw,background,frames} from './draw';
@@ -19,7 +20,7 @@ import {draw,background,frames} from './draw';
 function Sheet({m,f}:{m:VideoManifest;f:number}){
  const ref=useRef<HTMLCanvasElement>(null);
  const [wait]=useState(()=>delayRender('Unit I studio plate'));
- const [ready,setReady]=useState<{bg:HTMLImageElement,archive:Parameters<typeof prepare>[0]}>();
+ const [ready,setReady]=useState<{bg:HTMLImageElement,archive:any}>();
  useLayoutEffect(()=>{
   let active=true;
   const bg=new Image();bg.src=staticFile(background);
@@ -27,7 +28,7 @@ function Sheet({m,f}:{m:VideoManifest;f:number}){
    const response=await fetch(staticFile('_shared/media/'+m.id+'.json'));
    if(!response.ok)throw Error('Run node tools/prepare.mjs');
    const archive=await response.json();
-   await Promise.all([bg.decode(),m.id.startsWith('unit2-')?prepare2(archive):prepare(archive),document.fonts.ready]);
+   await Promise.all([bg.decode(),m.id.startsWith('unit2-')?prepare2(archive):m.id==='unit1-01'&&archive.ep01?prepareEp01(archive.ep01):prepare(archive),document.fonts.ready]);
    if(active)setReady({bg,archive});
   }
   load().catch(cancelRender);
@@ -39,6 +40,7 @@ function Sheet({m,f}:{m:VideoManifest;f:number}){
   const s=state(m,f);
   if(archive.images)Object.assign(ctx,{atlas:archive.images.proof[0]?.img});
   if(m.id.startsWith('unit2-'))unit2(ctx,bg,m,f);
+  else if(m.id==='unit1-01')drawEp01(ctx,bg,m,f,archive.ep01);
   else if(archive[s.id])desk(ctx,bg,s,archive[s.id]);
   else draw(ctx,bg,m,f);
   continueRender(wait);

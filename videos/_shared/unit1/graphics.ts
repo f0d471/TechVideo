@@ -1,5 +1,5 @@
-import {type Scene,spoken,seq,sampleWeights,smooth} from './model';
-import {type Pt,c,text,ink,center,blue,gray,clay,green,ivory,line,gold,rect,poly,dot,grad,tile,arrow,bench,label,screen,halftone} from './ink';
+import {type Scene,spoken,seq,sampleWeights} from './model';
+import {type Pt,text,ink,center,blue,gray,clay,green,ivory,line,gold,rect,poly,dot,bench,label} from './ink';
 import {vector,stages,focus} from './objects';
 const mix=(weights:number[])=>'rgb('+seq(3).map(i=>Math.round(weights.reduce((sum,w,k)=>sum+w*[[232,173,62],[39,106,155],[192,82,56]][k][i],0))).join(',')+')';
 function triangle(s:Scene){

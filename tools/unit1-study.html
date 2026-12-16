@@ -27,7 +27,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;font-size:clamp(13px,
 <article><small id="tag"></small><h1 id="name"></h1>
 <div id="tabs"></div>
 <figure><pre id="code"></pre><img id="img" alt="本地存档原图，点击放大"><figcaption id="loc"></figcaption></figure>
-<div id="demo" hidden><strong>按事件推进队尾</strong><p>设队列已启用，无停止请求，head = 7。软件准备把队尾从 7 推到 8。以下按逻辑事件推演，不计真实周期。</p><div id="registers"></div><div id="actions"></div><p id="explain"></p></div>
+<div id="demo" hidden><strong>按事件推进队尾</strong><p>设队列已启用，无停止请求，每条命令 64 B。逻辑位置 7 → 8 对应字节偏移 448 → 512。head 保持 448 B。按事件演示，初始暂存值假设为 448 B。</p><div id="registers"></div><div id="actions"></div><p id="explain"></p></div>
 <details id="question"><summary id="ask"></summary><p id="answer"></p></details>
 <div class="bar"><button id="prev">← 上一题</button><a id="share">本题链接</a><button id="next">下一题 →</button></div></article></main>
 <footer>原资料保留在本地资料库。图号和页码指向对应版本，截图仅供本地研读。Vortex 为开源 RISC-V SIMT 实现，引用代码遵循原项目的 Apache 2.0 许可。实际设备记录、开源源码与课堂推演分别标注。</footer>
@@ -46,12 +46,12 @@ function source(i){
  if(d.license){const l=node('a','Apache 2.0');l.href=d.license;l.target='_blank';el('loc').append('　',l)}
 }
 function demo(i){
- const state=[[7,7,'队列空'],[8,7,'队列空'],[8,8,'可取命令'],[8,8,'等待读数据']][i];
+ const state=[[448,448,'队列空'],[512,448,'队列空'],[512,512,'可取命令'],[512,512,'等待读数据']][i];
  el('registers').replaceChildren();
- ['低半暂存','已提交 tail','取命令端'].forEach((k,j)=>{const s=node('span',k);s.append(node('b',state[j]));el('registers').append(s)});
+ ['低半暂存 (B)','已提交 tail (B)','取命令端'].forEach((k,j)=>{const s=node('span',k);s.append(node('b',state[j]));el('registers').append(s)});
  el('actions').replaceChildren();
- ['起点','写低半 8','写高半 0','地址握手'].forEach((k,j)=>btn('actions',k,()=>{demo(j);source(j===0?0:j===3?2:1)},i===j));
- el('explain').textContent=['先写入环中的命令。此刻 head 与 tail 相等。','只有低半暂存变成 8。取命令端依然看到 7，比较条件不成立。','高半虽仍是 0，写入事件提交了完整的 8。空闲的取命令端可以转入读地址请求阶段。','请求被接收后还要等数据通道交接。此刻不能据此宣布命令执行完成。'][i]
+ ['起点','写低半 512','写高半 0','地址握手'].forEach((k,j)=>btn('actions',k,()=>{demo(j);source(j===0?0:j===3?2:1)},i===j));
+ el('explain').textContent=['先写入环中的命令。此刻 head 与 tail 相等。','只有低半暂存变成 512 B。取命令端依然看到 448 B，比较条件不成立。','高半虽仍是 0，写入事件提交了完整的 512 B。空闲的取命令端可以转入读地址请求阶段。','请求被接收后还要等数据通道交接。此刻不能据此宣布命令执行完成。'][i]
 }
 function show(i){
  if(!Number.isInteger(i)||!lessons[i])i=0;

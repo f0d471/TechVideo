@@ -1,2564 +1,2354 @@
 [
   {
     "ep": 1,
-    "id": "race",
+    "id": "sources_wall",
     "third": 1,
     "peak": 0,
-    "max": 0.9235937265820001
+    "max": 0.9253211028690143
   },
   {
     "ep": 1,
-    "id": "race",
+    "id": "sources_wall",
     "third": 2,
     "peak": 0,
-    "max": 0.9433235683206794
+    "max": 0.9288766270361228
   },
   {
     "ep": 1,
-    "id": "race",
+    "id": "sources_wall",
     "third": 3,
     "peak": 0,
-    "max": 0.931599109093097
+    "max": 0.9218685330404445
   },
   {
     "ep": 1,
-    "id": "parts",
+    "id": "mindmap_overview",
     "third": 1,
     "peak": 0,
-    "max": 0.956779444110243
+    "max": 0.8949223706466397
   },
   {
     "ep": 1,
-    "id": "parts",
+    "id": "mindmap_overview",
     "third": 2,
     "peak": 0,
-    "max": 0.9383209623622345
+    "max": 0.9634009740768756
   },
   {
     "ep": 1,
-    "id": "parts",
+    "id": "mindmap_overview",
     "third": 3,
     "peak": 0,
-    "max": 0.9203007025892236
+    "max": 0.9536831495206163
   },
   {
     "ep": 1,
-    "id": "select",
+    "id": "n01_serial_circuit",
     "third": 1,
     "peak": 0,
-    "max": 0.923897903663966
+    "max": 0.8961899348397747
   },
   {
     "ep": 1,
-    "id": "select",
+    "id": "n01_serial_circuit",
     "third": 2,
     "peak": 0,
-    "max": 0.9751479863575226
+    "max": 0.9353938873134537
   },
   {
     "ep": 1,
-    "id": "select",
+    "id": "n01_serial_circuit",
     "third": 3,
     "peak": 0,
-    "max": 0.9415060380062904
+    "max": 0.9288208115708027
   },
   {
     "ep": 1,
-    "id": "tick",
+    "id": "n02_tree_rounding",
     "third": 1,
     "peak": 0,
-    "max": 0.9192459868705808
+    "max": 0.9046102041795221
   },
   {
     "ep": 1,
-    "id": "tick",
+    "id": "n02_tree_rounding",
     "third": 2,
     "peak": 0,
-    "max": 0.9196449786227151
+    "max": 0.9071908751542282
   },
   {
     "ep": 1,
-    "id": "tick",
+    "id": "n02_tree_rounding",
     "third": 3,
     "peak": 0,
-    "max": 0.9459027422862218
+    "max": 0.9338834531270123
   },
   {
     "ep": 1,
-    "id": "chain",
+    "id": "n03_data_parallel",
     "third": 1,
     "peak": 0,
-    "max": 0.9328201424583744
+    "max": 0.8996219347697721
   },
   {
     "ep": 1,
-    "id": "chain",
+    "id": "n03_data_parallel",
     "third": 2,
     "peak": 0,
-    "max": 0.9154065680877767
+    "max": 0.9356251512989744
   },
   {
     "ep": 1,
-    "id": "chain",
+    "id": "n03_data_parallel",
     "third": 3,
     "peak": 0,
-    "max": 0.9335083141641795
+    "max": 0.9298935357005131
   },
   {
     "ep": 1,
-    "id": "tree",
+    "id": "n04_latency_throughput",
     "third": 1,
     "peak": 0,
-    "max": 0.9113396818954718
+    "max": 0.9515053965837741
   },
   {
     "ep": 1,
-    "id": "tree",
+    "id": "n04_latency_throughput",
     "third": 2,
     "peak": 0,
-    "max": 0.8944133532829452
+    "max": 0.9713120270697994
   },
   {
     "ep": 1,
-    "id": "tree",
+    "id": "n04_latency_throughput",
     "third": 3,
     "peak": 0,
-    "max": 0.9436307179382236
+    "max": 0.9222976073548748
   },
   {
     "ep": 1,
-    "id": "rounding",
+    "id": "n05_pipeline",
     "third": 1,
     "peak": 0,
-    "max": 0.9234934834188073
+    "max": 0.934073750967629
   },
   {
     "ep": 1,
-    "id": "rounding",
+    "id": "n05_pipeline",
     "third": 2,
     "peak": 0,
-    "max": 0.9353328355653654
+    "max": 0.9665000749074072
   },
   {
     "ep": 1,
-    "id": "rounding",
+    "id": "n05_pipeline",
     "third": 3,
     "peak": 0,
-    "max": 0.95003373442778
+    "max": 0.9231826658574024
   },
   {
     "ep": 1,
-    "id": "columns",
+    "id": "n06_area_budget",
     "third": 1,
     "peak": 0,
-    "max": 0.9130424198343716
+    "max": 0.9182690775051492
   },
   {
     "ep": 1,
-    "id": "columns",
+    "id": "n06_area_budget",
     "third": 2,
     "peak": 0,
-    "max": 0.9395796430706457
+    "max": 0.9300062971452355
   },
   {
     "ep": 1,
-    "id": "columns",
+    "id": "n06_area_budget",
     "third": 3,
     "peak": 0,
-    "max": 0.9222392572336297
+    "max": 0.90731596843177
   },
   {
     "ep": 1,
-    "id": "schedule",
+    "id": "n07_crossover_dynamic",
     "third": 1,
     "peak": 0,
-    "max": 0.9161872632723005
+    "max": 0.9289640213214897
   },
   {
     "ep": 1,
-    "id": "schedule",
+    "id": "n07_crossover_dynamic",
     "third": 2,
     "peak": 0,
-    "max": 0.9355169215695274
+    "max": 0.9276614827185612
   },
   {
     "ep": 1,
-    "id": "schedule",
+    "id": "n07_crossover_dynamic",
     "third": 3,
     "peak": 0,
-    "max": 0.9658320077416935
+    "max": 0.9209365335374237
   },
   {
     "ep": 1,
-    "id": "latency",
+    "id": "n08_cpu_cache_ooo",
     "third": 1,
     "peak": 0,
-    "max": 0.9255191666676549
+    "max": 0.9222877570049776
   },
   {
     "ep": 1,
-    "id": "latency",
+    "id": "n08_cpu_cache_ooo",
     "third": 2,
     "peak": 0,
-    "max": 0.9488544944343079
+    "max": 0.9226628193422193
   },
   {
     "ep": 1,
-    "id": "latency",
+    "id": "n08_cpu_cache_ooo",
     "third": 3,
     "peak": 0,
-    "max": 0.9543667634350818
+    "max": 0.9499319188579325
   },
   {
     "ep": 1,
-    "id": "pipe",
+    "id": "n09_spmd_threads",
     "third": 1,
     "peak": 0,
-    "max": 0.9737591969030317
+    "max": 0.9330225267134359
   },
   {
     "ep": 1,
-    "id": "pipe",
+    "id": "n09_spmd_threads",
     "third": 2,
     "peak": 0,
-    "max": 0.9450066116560446
+    "max": 0.9403875732227515
   },
   {
     "ep": 1,
-    "id": "pipe",
+    "id": "n09_spmd_threads",
     "third": 3,
     "peak": 0,
-    "max": 0.9380637438155718
+    "max": 0.8992772886098082
   },
   {
     "ep": 1,
-    "id": "read_latency",
+    "id": "n10_block_sync",
     "third": 1,
     "peak": 0,
-    "max": 0.9151401456208742
+    "max": 0.9493743409084112
   },
   {
     "ep": 1,
-    "id": "read_latency",
+    "id": "n10_block_sync",
     "third": 2,
     "peak": 0,
-    "max": 0.9000861805712124
+    "max": 0.9502184048714339
   },
   {
     "ep": 1,
-    "id": "read_latency",
+    "id": "n10_block_sync",
     "third": 3,
     "peak": 0,
-    "max": 0.8981874338116592
+    "max": 0.9089462918845749
   },
   {
     "ep": 1,
-    "id": "crossover",
+    "id": "n11_grid_twopass",
     "third": 1,
     "peak": 0,
-    "max": 0.9182232000277009
+    "max": 0.9345218088174991
   },
   {
     "ep": 1,
-    "id": "crossover",
+    "id": "n11_grid_twopass",
     "third": 2,
     "peak": 0,
-    "max": 0.908812953197014
+    "max": 0.9083350623081629
   },
   {
     "ep": 1,
-    "id": "crossover",
+    "id": "n11_grid_twopass",
     "third": 3,
     "peak": 0,
-    "max": 0.8663285500528799
+    "max": 0.9498546063670393
   },
   {
     "ep": 1,
-    "id": "dynamic",
+    "id": "n12_warp_alignment",
     "third": 1,
     "peak": 0,
-    "max": 0.9438236255883428
+    "max": 0.9357123417236536
   },
   {
     "ep": 1,
-    "id": "dynamic",
+    "id": "n12_warp_alignment",
     "third": 2,
     "peak": 0,
-    "max": 0.9278752433114632
+    "max": 0.9089483793596326
   },
   {
     "ep": 1,
-    "id": "dynamic",
+    "id": "n12_warp_alignment",
     "third": 3,
     "peak": 0,
-    "max": 0.9368250652641223
+    "max": 0.9203277148366766
   },
   {
     "ep": 1,
-    "id": "silicon",
+    "id": "n13_fgmt_hiding",
     "third": 1,
     "peak": 0,
-    "max": 0.9409597724036971
+    "max": 0.9329019488115401
   },
   {
     "ep": 1,
-    "id": "silicon",
+    "id": "n13_fgmt_hiding",
     "third": 2,
     "peak": 0,
-    "max": 0.9403282138036444
+    "max": 0.9409115991265934
   },
   {
     "ep": 1,
-    "id": "silicon",
+    "id": "n13_fgmt_hiding",
     "third": 3,
     "peak": 0,
-    "max": 0.9386329899453929
+    "max": 0.9419226250066521
   },
   {
     "ep": 1,
-    "id": "array",
+    "id": "n14_scoreboard",
     "third": 1,
     "peak": 0,
-    "max": 0.9122051886644961
+    "max": 0.9242055661583131
   },
   {
     "ep": 1,
-    "id": "array",
+    "id": "n14_scoreboard",
     "third": 2,
     "peak": 0,
-    "max": 0.9441758291896614
+    "max": 0.9178296208871299
   },
   {
     "ep": 1,
-    "id": "array",
+    "id": "n14_scoreboard",
     "third": 3,
     "peak": 0,
-    "max": 0.9557749108361292
+    "max": 0.9125571154256091
   },
   {
     "ep": 1,
-    "id": "grouping",
+    "id": "n15_arbitration_ilp",
     "third": 1,
     "peak": 0,
-    "max": 0.9408520360415652
+    "max": 0.9488476975168306
   },
   {
     "ep": 1,
-    "id": "grouping",
+    "id": "n15_arbitration_ilp",
     "third": 2,
     "peak": 0,
-    "max": 0.945343047621187
+    "max": 0.9494826174642808
   },
   {
     "ep": 1,
-    "id": "grouping",
+    "id": "n15_arbitration_ilp",
     "third": 3,
     "peak": 0,
-    "max": 0.9255850148739984
+    "max": 0.9479715932324689
   },
   {
     "ep": 1,
-    "id": "twopass",
+    "id": "n16_limits_hetero",
     "third": 1,
     "peak": 0,
-    "max": 0.9489374468031502
+    "max": 0.9133310329991607
   },
   {
     "ep": 1,
-    "id": "twopass",
+    "id": "n16_limits_hetero",
     "third": 2,
     "peak": 0,
-    "max": 0.9243333240697474
+    "max": 0.9470752021757405
   },
   {
     "ep": 1,
-    "id": "twopass",
+    "id": "n16_limits_hetero",
     "third": 3,
     "peak": 0,
-    "max": 0.8970040263524216
+    "max": 0.9100870982288427
   },
   {
     "ep": 1,
-    "id": "warpform",
+    "id": "epilogue_map",
     "third": 1,
     "peak": 0,
-    "max": 0.9515576908120265
+    "max": 0.9323322255795741
   },
   {
     "ep": 1,
-    "id": "warpform",
+    "id": "epilogue_map",
     "third": 2,
     "peak": 0,
-    "max": 0.9526780054171098
+    "max": 0.9353588180448162
   },
   {
     "ep": 1,
-    "id": "warpform",
+    "id": "epilogue_map",
     "third": 3,
     "peak": 0,
-    "max": 0.9400027460882913
-  },
-  {
-    "ep": 1,
-    "id": "warp96",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9437777138784827
-  },
-  {
-    "ep": 1,
-    "id": "warp96",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9480900070406746
-  },
-  {
-    "ep": 1,
-    "id": "warp96",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9498935884565888
-  },
-  {
-    "ep": 1,
-    "id": "warps",
-    "third": 1,
-    "peak": 0,
-    "max": 0.948637627419452
-  },
-  {
-    "ep": 1,
-    "id": "warps",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9104707545926143
-  },
-  {
-    "ep": 1,
-    "id": "warps",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9274925274573744
-  },
-  {
-    "ep": 1,
-    "id": "read_warps",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9396496291789386
-  },
-  {
-    "ep": 1,
-    "id": "read_warps",
-    "third": 2,
-    "peak": 0,
-    "max": 0.8913669211083749
-  },
-  {
-    "ep": 1,
-    "id": "read_warps",
-    "third": 3,
-    "peak": 0,
-    "max": 0.945400790213892
-  },
-  {
-    "ep": 1,
-    "id": "band",
-    "third": 1,
-    "peak": 0,
-    "max": 0.950600741820759
-  },
-  {
-    "ep": 1,
-    "id": "band",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9032951123629182
-  },
-  {
-    "ep": 1,
-    "id": "band",
-    "third": 3,
-    "peak": 0,
-    "max": 0.910062549653735
-  },
-  {
-    "ep": 1,
-    "id": "hide",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9199528720819831
-  },
-  {
-    "ep": 1,
-    "id": "hide",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9657122184704943
-  },
-  {
-    "ep": 1,
-    "id": "hide",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9319770246401712
-  },
-  {
-    "ep": 1,
-    "id": "read_hide",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9468732479328741
-  },
-  {
-    "ep": 1,
-    "id": "read_hide",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9382299733019479
-  },
-  {
-    "ep": 1,
-    "id": "read_hide",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9563946341032438
-  },
-  {
-    "ep": 1,
-    "id": "independent",
-    "third": 1,
-    "peak": 0,
-    "max": 0.8954732906824788
-  },
-  {
-    "ep": 1,
-    "id": "independent",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9061686355127558
-  },
-  {
-    "ep": 1,
-    "id": "independent",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9443538118740668
-  },
-  {
-    "ep": 1,
-    "id": "budget",
-    "third": 1,
-    "peak": 0,
-    "max": 0.8885925314038847
-  },
-  {
-    "ep": 1,
-    "id": "budget",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9005494642137071
-  },
-  {
-    "ep": 1,
-    "id": "budget",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9338992584293915
-  },
-  {
-    "ep": 1,
-    "id": "choice",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9016740246783607
-  },
-  {
-    "ep": 1,
-    "id": "choice",
-    "third": 2,
-    "peak": 0,
-    "max": 0.8838435477612019
-  },
-  {
-    "ep": 1,
-    "id": "choice",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9338107613584171
-  },
-  {
-    "ep": 1,
-    "id": "handoff",
-    "third": 1,
-    "peak": 0,
-    "max": 0.9631789668430831
-  },
-  {
-    "ep": 1,
-    "id": "handoff",
-    "third": 2,
-    "peak": 0,
-    "max": 0.9455250746676586
-  },
-  {
-    "ep": 1,
-    "id": "handoff",
-    "third": 3,
-    "peak": 0,
-    "max": 0.9342550153487779
+    "max": 0.948018782913542
   },
   {
     "ep": 2,
     "id": "triangle",
     "third": 1,
     "peak": 0,
-    "max": 0.9700591809483882
+    "max": 0.9700611379593356
   },
   {
     "ep": 2,
     "id": "triangle",
     "third": 2,
     "peak": 0,
-    "max": 0.9412973076681356
+    "max": 0.9409755418558591
   },
   {
     "ep": 2,
     "id": "triangle",
     "third": 3,
     "peak": 0,
-    "max": 0.945888226979336
+    "max": 0.9454608800068759
   },
   {
     "ep": 2,
     "id": "lens",
     "third": 1,
     "peak": 0,
-    "max": 0.922239244798813
+    "max": 0.9220424276892359
   },
   {
     "ep": 2,
     "id": "lens",
     "third": 2,
     "peak": 0,
-    "max": 0.9487502405018613
+    "max": 0.9488568790571446
   },
   {
     "ep": 2,
     "id": "lens",
     "third": 3,
     "peak": 0,
-    "max": 0.9370006234547621
+    "max": 0.9373382482406453
   },
   {
     "ep": 2,
     "id": "vertex",
     "third": 1,
     "peak": 0,
-    "max": 0.9240856607755366
+    "max": 0.9241126062598566
   },
   {
     "ep": 2,
     "id": "vertex",
     "third": 2,
     "peak": 0,
-    "max": 0.9166561328224164
+    "max": 0.9160412015516218
   },
   {
     "ep": 2,
     "id": "vertex",
     "third": 3,
     "peak": 0,
-    "max": 0.9367315385189292
+    "max": 0.9370103760097012
   },
   {
     "ep": 2,
     "id": "camera",
     "third": 1,
     "peak": 0,
-    "max": 0.9161770789995604
+    "max": 0.9164174991498988
   },
   {
     "ep": 2,
     "id": "camera",
     "third": 2,
     "peak": 0,
-    "max": 0.8666044971327197
+    "max": 0.8675367572301701
   },
   {
     "ep": 2,
     "id": "camera",
     "third": 3,
     "peak": 0,
-    "max": 0.9376816100060216
+    "max": 0.9374131640324946
   },
   {
     "ep": 2,
     "id": "halfplane",
     "third": 1,
     "peak": 0,
-    "max": 0.8871628730208194
+    "max": 0.8870120061560811
   },
   {
     "ep": 2,
     "id": "halfplane",
     "third": 2,
     "peak": 0,
-    "max": 0.9233162735069886
+    "max": 0.923349120786451
   },
   {
     "ep": 2,
     "id": "halfplane",
     "third": 3,
     "peak": 0,
-    "max": 0.929700475179329
+    "max": 0.9300222886085088
   },
   {
     "ep": 2,
     "id": "edge",
     "third": 1,
     "peak": 0,
-    "max": 0.8911777645114247
+    "max": 0.8914333630642528
   },
   {
     "ep": 2,
     "id": "edge",
     "third": 2,
     "peak": 0,
-    "max": 0.9337378391778602
+    "max": 0.9338473503839048
   },
   {
     "ep": 2,
     "id": "edge",
     "third": 3,
     "peak": 0,
-    "max": 0.8785569991495095
+    "max": 0.878720698120503
   },
   {
     "ep": 2,
     "id": "increment",
     "third": 1,
     "peak": 0,
-    "max": 0.9321875011582754
+    "max": 0.932396995352323
   },
   {
     "ep": 2,
     "id": "increment",
     "third": 2,
     "peak": 0,
-    "max": 0.9071656234316492
+    "max": 0.9070331440113755
   },
   {
     "ep": 2,
     "id": "increment",
     "third": 3,
     "peak": 0,
-    "max": 0.8961979272224857
+    "max": 0.895688620034326
   },
   {
     "ep": 2,
     "id": "paint",
     "third": 1,
     "peak": 0,
-    "max": 0.9068170382187958
+    "max": 0.906411734854785
   },
   {
     "ep": 2,
     "id": "paint",
     "third": 2,
     "peak": 0,
-    "max": 0.9016814794496296
+    "max": 0.9012950034982397
   },
   {
     "ep": 2,
     "id": "paint",
     "third": 3,
     "peak": 0,
-    "max": 0.9026523936358729
+    "max": 0.902072217487134
   },
   {
     "ep": 2,
     "id": "perspective",
     "third": 1,
     "peak": 0,
-    "max": 0.9689286896663605
+    "max": 0.9687443274019129
   },
   {
     "ep": 2,
     "id": "perspective",
     "third": 2,
     "peak": 0,
-    "max": 0.9350501651353706
+    "max": 0.9351443789590939
   },
   {
     "ep": 2,
     "id": "perspective",
     "third": 3,
     "peak": 0,
-    "max": 0.8870732538959385
+    "max": 0.8871553832721174
   },
   {
     "ep": 2,
     "id": "texel",
     "third": 1,
     "peak": 0,
-    "max": 0.9517610660848661
+    "max": 0.9514519288705416
   },
   {
     "ep": 2,
     "id": "texel",
     "third": 2,
     "peak": 0,
-    "max": 0.9235695691755084
+    "max": 0.9233520068642243
   },
   {
     "ep": 2,
     "id": "texel",
     "third": 3,
     "peak": 0,
-    "max": 0.9259220867131173
+    "max": 0.9261254717971914
   },
   {
     "ep": 2,
     "id": "fragment",
     "third": 1,
     "peak": 0,
-    "max": 0.9320480786674739
+    "max": 0.9322668890090683
   },
   {
     "ep": 2,
     "id": "fragment",
     "third": 2,
     "peak": 0,
-    "max": 0.90296410309
+    "max": 0.9028742879251425
   },
   {
     "ep": 2,
     "id": "fragment",
     "third": 3,
     "peak": 0,
-    "max": 0.9356129398784302
+    "max": 0.9356271291543303
   },
   {
     "ep": 2,
     "id": "depthtest",
     "third": 1,
     "peak": 0,
-    "max": 0.9099327956199513
+    "max": 0.9099916801711225
   },
   {
     "ep": 2,
     "id": "depthtest",
     "third": 2,
     "peak": 0,
-    "max": 0.898279579595784
+    "max": 0.8980789050266371
   },
   {
     "ep": 2,
     "id": "depthtest",
     "third": 3,
     "peak": 0,
-    "max": 0.9743124612798235
+    "max": 0.974549630246526
   },
   {
     "ep": 2,
     "id": "fixed",
     "third": 1,
     "peak": 0,
-    "max": 0.9500958224199991
+    "max": 0.950257426504353
   },
   {
     "ep": 2,
     "id": "fixed",
     "third": 2,
     "peak": 0,
-    "max": 0.8776765038394919
+    "max": 0.8770407571916957
   },
   {
     "ep": 2,
     "id": "fixed",
     "third": 3,
     "peak": 0,
-    "max": 0.9281017010594672
+    "max": 0.9279483818518924
   },
   {
     "ep": 2,
     "id": "imbalance",
     "third": 1,
     "peak": 0,
-    "max": 0.9005313663592744
+    "max": 0.900772810997469
   },
   {
     "ep": 2,
     "id": "imbalance",
     "third": 2,
     "peak": 0,
-    "max": 0.9112373552469243
+    "max": 0.9106028629349829
   },
   {
     "ep": 2,
     "id": "imbalance",
     "third": 3,
     "peak": 0,
-    "max": 0.9362400168251707
+    "max": 0.936449240317159
   },
   {
     "ep": 2,
     "id": "unified",
     "third": 1,
     "peak": 0,
-    "max": 0.9251005960677323
+    "max": 0.9253936351404345
   },
   {
     "ep": 2,
     "id": "unified",
     "third": 2,
     "peak": 0,
-    "max": 0.9154823596974482
+    "max": 0.9156801630079288
   },
   {
     "ep": 2,
     "id": "unified",
     "third": 3,
     "peak": 0,
-    "max": 0.9426130732204303
+    "max": 0.9424737278317048
   },
   {
     "ep": 2,
     "id": "read_unified",
     "third": 1,
     "peak": 0,
-    "max": 0.9128233526878866
+    "max": 0.9126107748154454
   },
   {
     "ep": 2,
     "id": "read_unified",
     "third": 2,
     "peak": 0,
-    "max": 0.8990946372032483
+    "max": 0.8989895283159145
   },
   {
     "ep": 2,
     "id": "read_unified",
     "third": 3,
     "peak": 0,
-    "max": 0.9019143409030403
+    "max": 0.9022283366948723
   },
   {
     "ep": 2,
     "id": "texture",
     "third": 1,
     "peak": 0,
-    "max": 0.92618931315767
+    "max": 0.9261942496567445
   },
   {
     "ep": 2,
     "id": "texture",
     "third": 2,
     "peak": 0,
-    "max": 0.9025759156549893
+    "max": 0.9021559908901603
   },
   {
     "ep": 2,
     "id": "texture",
     "third": 3,
     "peak": 0,
-    "max": 0.9187489721038262
+    "max": 0.9186443366925584
   },
   {
     "ep": 2,
     "id": "borrow",
     "third": 1,
     "peak": 0,
-    "max": 0.9159773981049004
+    "max": 0.9163228472474408
   },
   {
     "ep": 2,
     "id": "borrow",
     "third": 2,
     "peak": 0,
-    "max": 0.9644964894971806
+    "max": 0.9644159923743629
   },
   {
     "ep": 2,
     "id": "borrow",
     "third": 3,
     "peak": 0,
-    "max": 0.9418196510855515
+    "max": 0.9419400233454543
   },
   {
     "ep": 2,
     "id": "gather",
     "third": 1,
     "peak": 0,
-    "max": 0.9087527413868484
+    "max": 0.9082303981157163
   },
   {
     "ep": 2,
     "id": "gather",
     "third": 2,
     "peak": 0,
-    "max": 0.9021053507496758
+    "max": 0.9023204820329481
   },
   {
     "ep": 2,
     "id": "gather",
     "third": 3,
     "peak": 0,
-    "max": 0.9114439084522804
+    "max": 0.9115947121576006
   },
   {
     "ep": 2,
     "id": "cuda",
     "third": 1,
     "peak": 0,
-    "max": 0.949102394110494
+    "max": 0.9491503906351216
   },
   {
     "ep": 2,
     "id": "cuda",
     "third": 2,
     "peak": 0,
-    "max": 0.8792853440511904
+    "max": 0.8792165137817077
   },
   {
     "ep": 2,
     "id": "cuda",
     "third": 3,
     "peak": 0,
-    "max": 0.9583717471769408
+    "max": 0.9584569932521139
   },
   {
     "ep": 2,
     "id": "sm",
     "third": 1,
     "peak": 0,
-    "max": 0.891019622379106
+    "max": 0.8912019599657762
   },
   {
     "ep": 2,
     "id": "sm",
     "third": 2,
     "peak": 0,
-    "max": 0.9547910069983541
+    "max": 0.954542017471626
   },
   {
     "ep": 2,
     "id": "sm",
     "third": 3,
     "peak": 0,
-    "max": 0.9416437058089272
+    "max": 0.9410391821707386
   },
   {
     "ep": 2,
     "id": "read_sm",
     "third": 1,
     "peak": 0,
-    "max": 0.9160478840396493
+    "max": 0.9162980214588599
   },
   {
     "ep": 2,
     "id": "read_sm",
     "third": 2,
     "peak": 0,
-    "max": 0.9488523066760441
+    "max": 0.9487962021521651
   },
   {
     "ep": 2,
     "id": "read_sm",
     "third": 3,
     "peak": 0,
-    "max": 0.9029266564816973
+    "max": 0.9023721408205866
   },
   {
     "ep": 2,
     "id": "partition",
     "third": 1,
     "peak": 0,
-    "max": 0.8953303235568371
+    "max": 0.8950569894294701
   },
   {
     "ep": 2,
     "id": "partition",
     "third": 2,
     "peak": 0,
-    "max": 0.9480529148760688
+    "max": 0.9480542397564934
   },
   {
     "ep": 2,
     "id": "partition",
     "third": 3,
     "peak": 0,
-    "max": 0.9202479659194382
+    "max": 0.9204812335842714
   },
   {
     "ep": 2,
     "id": "matrix",
     "third": 1,
     "peak": 0,
-    "max": 0.9246584335744762
+    "max": 0.9246303501442303
   },
   {
     "ep": 2,
     "id": "matrix",
     "third": 2,
     "peak": 0,
-    "max": 0.9455278337189169
+    "max": 0.9454230178905605
   },
   {
     "ep": 2,
     "id": "matrix",
     "third": 3,
     "peak": 0,
-    "max": 0.9405171238679447
+    "max": 0.9404898781112445
   },
   {
     "ep": 2,
     "id": "read_maps",
     "third": 1,
     "peak": 0,
-    "max": 0.9171019866576537
+    "max": 0.9178956483860536
   },
   {
     "ep": 2,
     "id": "read_maps",
     "third": 2,
     "peak": 0,
-    "max": 0.9379124407760079
+    "max": 0.9380077647678144
   },
   {
     "ep": 2,
     "id": "read_maps",
     "third": 3,
     "peak": 0,
-    "max": 0.9484642158164674
+    "max": 0.9488850952787092
   },
   {
     "ep": 2,
     "id": "packing",
     "third": 1,
     "peak": 0,
-    "max": 0.8893667278980393
+    "max": 0.8896978340618079
   },
   {
     "ep": 2,
     "id": "packing",
     "third": 2,
     "peak": 0,
-    "max": 0.9258054363452853
+    "max": 0.9258350471871497
   },
   {
     "ep": 2,
     "id": "packing",
     "third": 3,
     "peak": 0,
-    "max": 0.9331848096868667
+    "max": 0.9327397953228808
   },
   {
     "ep": 2,
     "id": "capacity",
     "third": 1,
     "peak": 0,
-    "max": 0.9275225181213164
+    "max": 0.9273590535189618
   },
   {
     "ep": 2,
     "id": "capacity",
     "third": 2,
     "peak": 0,
-    "max": 0.9292660655752178
+    "max": 0.9289289212700538
   },
   {
     "ep": 2,
     "id": "capacity",
     "third": 3,
     "peak": 0,
-    "max": 0.924246808900967
+    "max": 0.9241984473839717
   },
   {
     "ep": 2,
     "id": "maps",
     "third": 1,
     "peak": 0,
-    "max": 0.9227294399061674
+    "max": 0.9219310352099604
   },
   {
     "ep": 2,
     "id": "maps",
     "third": 2,
     "peak": 0,
-    "max": 0.9469123111754363
+    "max": 0.9470666965472041
   },
   {
     "ep": 2,
     "id": "maps",
     "third": 3,
     "peak": 0,
-    "max": 0.8865559479674973
+    "max": 0.886430572619572
   },
   {
     "ep": 3,
     "id": "seg1_cpp_to_nvcc",
     "third": 1,
     "peak": 0,
-    "max": 0.9475677340700024
+    "max": 0.9474341323424448
   },
   {
     "ep": 3,
     "id": "seg1_cpp_to_nvcc",
     "third": 2,
     "peak": 0,
-    "max": 0.9326636451706017
+    "max": 0.9324344857544842
   },
   {
     "ep": 3,
     "id": "seg1_cpp_to_nvcc",
     "third": 3,
     "peak": 0,
-    "max": 0.9027921305892165
+    "max": 0.9032876626885631
   },
   {
     "ep": 3,
     "id": "isa_decoder_wall",
     "third": 1,
     "peak": 0,
-    "max": 0.9459722642727011
+    "max": 0.946151461567744
   },
   {
     "ep": 3,
     "id": "isa_decoder_wall",
     "third": 2,
     "peak": 0,
-    "max": 0.9469593935437802
+    "max": 0.9468694044638277
   },
   {
     "ep": 3,
     "id": "isa_decoder_wall",
     "third": 3,
     "peak": 0,
-    "max": 0.9284493061147332
+    "max": 0.9285534842248081
   },
   {
     "ep": 3,
     "id": "symbol",
     "third": 1,
     "peak": 0,
-    "max": 0.9064776446255649
+    "max": 0.9065230651638465
   },
   {
     "ep": 3,
     "id": "symbol",
     "third": 2,
     "peak": 0,
-    "max": 0.8880037975003795
+    "max": 0.8883319530632913
   },
   {
     "ep": 3,
     "id": "symbol",
     "third": 3,
     "peak": 0,
-    "max": 0.913833855928911
+    "max": 0.9136533750753071
   },
   {
     "ep": 3,
     "id": "isa_bytes",
     "third": 1,
     "peak": 0,
-    "max": 0.9163305180611251
+    "max": 0.9163471071454035
   },
   {
     "ep": 3,
     "id": "isa_bytes",
     "third": 2,
     "peak": 0,
-    "max": 0.9338493313092872
+    "max": 0.9347004236327908
   },
   {
     "ep": 3,
     "id": "isa_bytes",
     "third": 3,
     "peak": 0,
-    "max": 0.9287232246191667
+    "max": 0.9282394281114886
   },
   {
     "ep": 3,
     "id": "hex",
     "third": 1,
     "peak": 0,
-    "max": 0.9420046517078604
+    "max": 0.9417210979049861
   },
   {
     "ep": 3,
     "id": "hex",
     "third": 2,
     "peak": 0,
-    "max": 0.9414257555954759
+    "max": 0.9413824065269701
   },
   {
     "ep": 3,
     "id": "hex",
     "third": 3,
     "peak": 0,
-    "max": 0.8702334789963642
+    "max": 0.8700434137763225
   },
   {
     "ep": 3,
     "id": "isa_decode",
     "third": 1,
     "peak": 0,
-    "max": 0.9307275947520351
+    "max": 0.9309723442351437
   },
   {
     "ep": 3,
     "id": "isa_decode",
     "third": 2,
     "peak": 0,
-    "max": 0.9001284205905978
+    "max": 0.899781399613015
   },
   {
     "ep": 3,
     "id": "isa_decode",
     "third": 3,
     "peak": 0,
-    "max": 0.9202818063268315
+    "max": 0.9201254024178253
   },
   {
     "ep": 3,
     "id": "read_isa_decode",
     "third": 1,
     "peak": 0,
-    "max": 0.9143542286861565
+    "max": 0.9147730077644303
   },
   {
     "ep": 3,
     "id": "read_isa_decode",
     "third": 2,
     "peak": 0,
-    "max": 0.9427176109213132
+    "max": 0.9423009172515733
   },
   {
     "ep": 3,
     "id": "read_isa_decode",
     "third": 3,
     "peak": 0,
-    "max": 0.9302982445091983
+    "max": 0.9299417680359615
   },
   {
     "ep": 3,
     "id": "flags",
     "third": 1,
     "peak": 0,
-    "max": 0.8652098595573998
+    "max": 0.8642528243376141
   },
   {
     "ep": 3,
     "id": "flags",
     "third": 2,
     "peak": 0,
-    "max": 0.9670557757830825
+    "max": 0.9670602893948694
   },
   {
     "ep": 3,
     "id": "flags",
     "third": 3,
     "peak": 0,
-    "max": 0.9217174395740365
+    "max": 0.9216313913910984
   },
   {
     "ep": 3,
     "id": "isa_gpu_add",
     "third": 1,
     "peak": 0,
-    "max": 0.9319263135389557
+    "max": 0.9320034748534749
   },
   {
     "ep": 3,
     "id": "isa_gpu_add",
     "third": 2,
     "peak": 0,
-    "max": 0.9288979518190938
+    "max": 0.9291173343095424
   },
   {
     "ep": 3,
     "id": "isa_gpu_add",
     "third": 3,
     "peak": 0,
-    "max": 0.9526507650243997
+    "max": 0.9525898760032598
   },
   {
     "ep": 3,
     "id": "isa_contract",
     "third": 1,
     "peak": 0,
-    "max": 0.9432511147513506
+    "max": 0.94340539223986
   },
   {
     "ep": 3,
     "id": "isa_contract",
     "third": 2,
     "peak": 0,
-    "max": 0.9170113210434101
+    "max": 0.9169051852741763
   },
   {
     "ep": 3,
     "id": "isa_contract",
     "third": 3,
     "peak": 0,
-    "max": 0.9393344025620486
+    "max": 0.9394746529811405
   },
   {
     "ep": 3,
     "id": "isa_microarch",
     "third": 1,
     "peak": 0,
-    "max": 0.9196753948078903
+    "max": 0.9185654149794968
   },
   {
     "ep": 3,
     "id": "isa_microarch",
     "third": 2,
     "peak": 0,
-    "max": 0.9624822773738593
+    "max": 0.9626322909118235
   },
   {
     "ep": 3,
     "id": "isa_microarch",
     "third": 3,
     "peak": 0,
-    "max": 0.918684022991577
+    "max": 0.9186270782235239
   },
   {
     "ep": 3,
     "id": "isa_native",
     "third": 1,
     "peak": 0,
-    "max": 0.940889805132141
+    "max": 0.940812171275957
   },
   {
     "ep": 3,
     "id": "isa_native",
     "third": 2,
     "peak": 0,
-    "max": 0.9692540229755892
+    "max": 0.9691167525371993
   },
   {
     "ep": 3,
     "id": "isa_native",
     "third": 3,
     "peak": 0,
-    "max": 0.9632334301595038
+    "max": 0.9632001683640803
   },
   {
     "ep": 3,
     "id": "isa_cuda",
     "third": 1,
     "peak": 0,
-    "max": 0.9447254402674242
+    "max": 0.9446855340768272
   },
   {
     "ep": 3,
     "id": "isa_cuda",
     "third": 2,
     "peak": 0,
-    "max": 0.9323676861306569
+    "max": 0.9328528376236281
   },
   {
     "ep": 3,
     "id": "isa_cuda",
     "third": 3,
     "peak": 0,
-    "max": 0.9483609124525147
+    "max": 0.947428143049235
   },
   {
     "ep": 3,
     "id": "seg1_cuda_tail",
     "third": 1,
     "peak": 0,
-    "max": 0.9111517359719243
+    "max": 0.9111149594049163
   },
   {
     "ep": 3,
     "id": "seg1_cuda_tail",
     "third": 2,
     "peak": 0,
-    "max": 0.939765817695567
+    "max": 0.9399920852583351
   },
   {
     "ep": 3,
     "id": "seg1_cuda_tail",
     "third": 3,
     "peak": 0,
-    "max": 0.9141504773970831
+    "max": 0.9138583352446713
   },
   {
     "ep": 3,
     "id": "nvcc_split_flow",
     "third": 1,
     "peak": 0,
-    "max": 0.9155432651748983
+    "max": 0.9157662658586083
   },
   {
     "ep": 3,
     "id": "nvcc_split_flow",
     "third": 2,
     "peak": 0,
-    "max": 0.9450966129586525
+    "max": 0.9452083457567753
   },
   {
     "ep": 3,
     "id": "nvcc_split_flow",
     "third": 3,
     "peak": 0,
-    "max": 0.984460854098721
+    "max": 0.9844912859786037
   },
   {
     "ep": 3,
     "id": "read_nvcc_split_flow",
     "third": 1,
     "peak": 0,
-    "max": 0.9063583514187524
+    "max": 0.9056433178983231
   },
   {
     "ep": 3,
     "id": "read_nvcc_split_flow",
     "third": 2,
     "peak": 0,
-    "max": 0.919014665738553
+    "max": 0.9188277434577218
   },
   {
     "ep": 3,
     "id": "read_nvcc_split_flow",
     "third": 3,
     "peak": 0,
-    "max": 0.9799373276447244
+    "max": 0.9798892535227489
   },
   {
     "ep": 3,
     "id": "targets",
     "third": 1,
     "peak": 0,
-    "max": 0.9561680004997206
+    "max": 0.9562466209306285
   },
   {
     "ep": 3,
     "id": "targets",
     "third": 2,
     "peak": 0,
-    "max": 0.9162354751830272
+    "max": 0.9162111671080592
   },
   {
     "ep": 3,
     "id": "targets",
     "third": 3,
     "peak": 0,
-    "max": 0.9527632566956233
+    "max": 0.9529507634947008
   },
   {
     "ep": 3,
     "id": "linker",
     "third": 1,
     "peak": 0,
-    "max": 0.9312436261038204
+    "max": 0.93157417919077
   },
   {
     "ep": 3,
     "id": "linker",
     "third": 2,
     "peak": 0,
-    "max": 0.940565619156847
+    "max": 0.9405596586594506
   },
   {
     "ep": 3,
     "id": "linker",
     "third": 3,
     "peak": 0,
-    "max": 0.941466898057186
+    "max": 0.9417417865201188
   },
   {
     "ep": 3,
     "id": "seg2_hello_sync_trap",
     "third": 1,
     "peak": 0,
-    "max": 0.9004233417552924
+    "max": 0.8999262558417995
   },
   {
     "ep": 3,
     "id": "seg2_hello_sync_trap",
     "third": 2,
     "peak": 0,
-    "max": 0.9458875283003689
+    "max": 0.945887100737039
   },
   {
     "ep": 3,
     "id": "seg2_hello_sync_trap",
     "third": 3,
     "peak": 0,
-    "max": 0.9051232219630929
+    "max": 0.9046093164428386
   },
   {
     "ep": 3,
     "id": "trap_no_sync",
     "third": 1,
     "peak": 0,
-    "max": 0.9578232712993276
+    "max": 0.9576650165065989
   },
   {
     "ep": 3,
     "id": "trap_no_sync",
     "third": 2,
     "peak": 0,
-    "max": 0.954937893401792
+    "max": 0.9548885458939134
   },
   {
     "ep": 3,
     "id": "trap_no_sync",
     "third": 3,
     "peak": 0,
-    "max": 0.9265537390590827
+    "max": 0.9266454969549265
   },
   {
     "ep": 3,
     "id": "fix_sync",
     "third": 1,
     "peak": 0,
-    "max": 0.939662910549271
+    "max": 0.9394870151667325
   },
   {
     "ep": 3,
     "id": "fix_sync",
     "third": 2,
     "peak": 0,
-    "max": 0.9327477789183791
+    "max": 0.9330861938666445
   },
   {
     "ep": 3,
     "id": "fix_sync",
     "third": 3,
     "peak": 0,
-    "max": 0.9713054336431992
+    "max": 0.9712314085675829
   },
   {
     "ep": 3,
     "id": "events",
     "third": 1,
     "peak": 0,
-    "max": 0.9188636114053746
+    "max": 0.9190185980193893
   },
   {
     "ep": 3,
     "id": "events",
     "third": 2,
     "peak": 0,
-    "max": 0.9562291347141642
+    "max": 0.9563942955907445
   },
   {
     "ep": 3,
     "id": "events",
     "third": 3,
     "peak": 0,
-    "max": 0.9061696934038601
+    "max": 0.906017499140737
   },
   {
     "ep": 3,
     "id": "seg3_for_to_threadidx",
     "third": 1,
     "peak": 0,
-    "max": 0.9202146707467226
+    "max": 0.9198130544241905
   },
   {
     "ep": 3,
     "id": "seg3_for_to_threadidx",
     "third": 2,
     "peak": 0,
-    "max": 0.9058755226566346
+    "max": 0.9058325016772747
   },
   {
     "ep": 3,
     "id": "seg3_for_to_threadidx",
     "third": 3,
     "peak": 0,
-    "max": 0.9174296725858987
+    "max": 0.9170560352662943
   },
   {
     "ep": 3,
     "id": "gpu_space_unroll",
     "third": 1,
     "peak": 0,
-    "max": 0.9467158924959668
+    "max": 0.9465879097597192
   },
   {
     "ep": 3,
     "id": "gpu_space_unroll",
     "third": 2,
     "peak": 0,
-    "max": 0.9368540950019445
+    "max": 0.9366202461804142
   },
   {
     "ep": 3,
     "id": "gpu_space_unroll",
     "third": 3,
     "peak": 0,
-    "max": 0.9600505908141733
+    "max": 0.9598758514037936
   },
   {
     "ep": 3,
     "id": "seg4_multiblock_and_bounds",
     "third": 1,
     "peak": 0,
-    "max": 0.935414050395346
+    "max": 0.9356470224759665
   },
   {
     "ep": 3,
     "id": "seg4_multiblock_and_bounds",
     "third": 2,
     "peak": 0,
-    "max": 0.9382549943569137
+    "max": 0.9384257759866822
   },
   {
     "ep": 3,
     "id": "seg4_multiblock_and_bounds",
     "third": 3,
     "peak": 0,
-    "max": 0.902376191800253
+    "max": 0.9024154864638501
   },
   {
     "ep": 3,
     "id": "splitidx",
     "third": 1,
     "peak": 0,
-    "max": 0.960355403173608
+    "max": 0.9602681379285921
   },
   {
     "ep": 3,
     "id": "splitidx",
     "third": 2,
     "peak": 0,
-    "max": 0.9435850490611425
+    "max": 0.9436054534935001
   },
   {
     "ep": 3,
     "id": "splitidx",
     "third": 3,
     "peak": 0,
-    "max": 0.9482344050551378
+    "max": 0.9481988543900567
   },
   {
     "ep": 3,
     "id": "global_idx_ruler",
     "third": 1,
     "peak": 0,
-    "max": 0.9509024654090923
+    "max": 0.9514270040917054
   },
   {
     "ep": 3,
     "id": "global_idx_ruler",
     "third": 2,
     "peak": 0,
-    "max": 0.928378875130967
+    "max": 0.9289996613992908
   },
   {
     "ep": 3,
     "id": "global_idx_ruler",
     "third": 3,
     "peak": 0,
-    "max": 0.9388429887293422
+    "max": 0.9388054036943354
   },
   {
     "ep": 3,
     "id": "bounds_we_gate",
     "third": 1,
     "peak": 0,
-    "max": 0.9456483854250556
+    "max": 0.9459399378834058
   },
   {
     "ep": 3,
     "id": "bounds_we_gate",
     "third": 2,
     "peak": 0,
-    "max": 0.969022312297149
+    "max": 0.9694284537313419
   },
   {
     "ep": 3,
     "id": "bounds_we_gate",
     "third": 3,
     "peak": 0,
-    "max": 0.9594197302555967
+    "max": 0.9593748726158663
   },
   {
     "ep": 3,
     "id": "seg5_ptx_and_sass",
     "third": 1,
     "peak": 0,
-    "max": 0.9008005042957937
+    "max": 0.9004376213959944
   },
   {
     "ep": 3,
     "id": "seg5_ptx_and_sass",
     "third": 2,
     "peak": 0,
-    "max": 0.9440106236195747
+    "max": 0.9436809933020194
   },
   {
     "ep": 3,
     "id": "seg5_ptx_and_sass",
     "third": 3,
     "peak": 0,
-    "max": 0.9367409562463361
+    "max": 0.936700043025138
   },
   {
     "ep": 3,
     "id": "sass_pred_stg",
     "third": 1,
     "peak": 0,
-    "max": 0.9517200463718856
+    "max": 0.9514564127387334
   },
   {
     "ep": 3,
     "id": "sass_pred_stg",
     "third": 2,
     "peak": 0,
-    "max": 0.9447182620002704
+    "max": 0.944596449356653
   },
   {
     "ep": 3,
     "id": "sass_pred_stg",
     "third": 3,
     "peak": 0,
-    "max": 0.9593290088215775
+    "max": 0.9600447263852427
   },
   {
     "ep": 3,
     "id": "read_sass_pred_stg",
     "third": 1,
     "peak": 0,
-    "max": 0.9509757124093189
+    "max": 0.9508368144305985
   },
   {
     "ep": 3,
     "id": "read_sass_pred_stg",
     "third": 2,
     "peak": 0,
-    "max": 0.913271162280051
+    "max": 0.9130000629486575
   },
   {
     "ep": 3,
     "id": "read_sass_pred_stg",
     "third": 3,
     "peak": 0,
-    "max": 0.8921288383823023
+    "max": 0.8925491943234237
   },
   {
     "ep": 3,
     "id": "walk",
     "third": 1,
     "peak": 0,
-    "max": 0.937423207148616
+    "max": 0.9372831719023054
   },
   {
     "ep": 3,
     "id": "walk",
     "third": 2,
     "peak": 0,
-    "max": 0.9130437450152832
+    "max": 0.9130192034674371
   },
   {
     "ep": 3,
     "id": "walk",
     "third": 3,
     "peak": 0,
-    "max": 0.9173080972952367
+    "max": 0.9172374812694611
   },
   {
     "ep": 3,
     "id": "stride",
     "third": 1,
     "peak": 0,
-    "max": 0.9169004691338626
+    "max": 0.9163847089338071
   },
   {
     "ep": 3,
     "id": "stride",
     "third": 2,
     "peak": 0,
-    "max": 0.9338421029772748
+    "max": 0.9336539465588239
   },
   {
     "ep": 3,
     "id": "stride",
     "third": 3,
     "peak": 0,
-    "max": 0.945176810519172
+    "max": 0.9451333356083288
   },
   {
     "ep": 3,
     "id": "seg6_malloc_crash_bridge",
     "third": 1,
     "peak": 0,
-    "max": 0.9539492320035984
+    "max": 0.953822009522412
   },
   {
     "ep": 3,
     "id": "seg6_malloc_crash_bridge",
     "third": 2,
     "peak": 0,
-    "max": 0.9390529314541963
+    "max": 0.9390149855137808
   },
   {
     "ep": 3,
     "id": "seg6_malloc_crash_bridge",
     "third": 3,
     "peak": 0,
-    "max": 0.9341781616753954
+    "max": 0.9344629252113976
   },
   {
     "ep": 3,
     "id": "memory_copy",
     "third": 1,
     "peak": 0,
-    "max": 0.9246147160758468
+    "max": 0.9245642828671521
   },
   {
     "ep": 3,
     "id": "memory_copy",
     "third": 2,
     "peak": 0,
-    "max": 0.9485233195586191
+    "max": 0.9487826468496899
   },
   {
     "ep": 3,
     "id": "memory_copy",
     "third": 3,
     "peak": 0,
-    "max": 0.9474671633262438
+    "max": 0.9472769854972348
   },
   {
     "ep": 4,
     "id": "mystery",
     "third": 1,
     "peak": 0,
-    "max": 0.9182743585516581
+    "max": 0.918319536190352
   },
   {
     "ep": 4,
     "id": "mystery",
     "third": 2,
     "peak": 0,
-    "max": 0.9139089121026021
+    "max": 0.9141818802020959
   },
   {
     "ep": 4,
     "id": "mystery",
     "third": 3,
     "peak": 0,
-    "max": 0.901983333467973
+    "max": 0.9013255183656556
   },
   {
     "ep": 4,
     "id": "reserve",
     "third": 1,
     "peak": 0,
-    "max": 0.9461352915794917
+    "max": 0.9455754844745814
   },
   {
     "ep": 4,
     "id": "reserve",
     "third": 2,
     "peak": 0,
-    "max": 0.9441139350807983
+    "max": 0.9441654759273734
   },
   {
     "ep": 4,
     "id": "reserve",
     "third": 3,
     "peak": 0,
-    "max": 0.9283107983772783
+    "max": 0.9284025178269609
   },
   {
     "ep": 4,
     "id": "location",
     "third": 1,
     "peak": 0,
-    "max": 0.9250498344788272
+    "max": 0.9246136263367091
   },
   {
     "ep": 4,
     "id": "location",
     "third": 2,
     "peak": 0,
-    "max": 0.9035298155150795
+    "max": 0.9048014249514588
   },
   {
     "ep": 4,
     "id": "location",
     "third": 3,
     "peak": 0,
-    "max": 0.9558467881574723
+    "max": 0.9554302218855991
   },
   {
     "ep": 4,
     "id": "address",
     "third": 1,
     "peak": 0,
-    "max": 0.9711277141848964
+    "max": 0.9710090857090817
   },
   {
     "ep": 4,
     "id": "address",
     "third": 2,
     "peak": 0,
-    "max": 0.9203865461420397
+    "max": 0.9203661985386937
   },
   {
     "ep": 4,
     "id": "address",
     "third": 3,
     "peak": 0,
-    "max": 0.9744252359753228
+    "max": 0.9744636178232736
   },
   {
     "ep": 4,
     "id": "route",
     "third": 1,
     "peak": 0,
-    "max": 0.9199101978356262
+    "max": 0.9196138135393181
   },
   {
     "ep": 4,
     "id": "route",
     "third": 2,
     "peak": 0,
-    "max": 0.9374046780569822
+    "max": 0.9371047190066623
   },
   {
     "ep": 4,
     "id": "route",
     "third": 3,
     "peak": 0,
-    "max": 0.9315161217515787
+    "max": 0.9320929318753945
   },
   {
     "ep": 4,
     "id": "access",
     "third": 1,
     "peak": 0,
-    "max": 0.950221647701777
+    "max": 0.9503559855898837
   },
   {
     "ep": 4,
     "id": "access",
     "third": 2,
     "peak": 0,
-    "max": 0.9421773803088908
+    "max": 0.9423745462578029
   },
   {
     "ep": 4,
     "id": "access",
     "third": 3,
     "peak": 0,
-    "max": 0.9403792754456126
+    "max": 0.9402729342844713
   },
   {
     "ep": 4,
     "id": "first",
     "third": 1,
     "peak": 0,
-    "max": 0.9558522330405145
+    "max": 0.9551787694689707
   },
   {
     "ep": 4,
     "id": "first",
     "third": 2,
     "peak": 0,
-    "max": 0.9271177797678781
+    "max": 0.926850689290692
   },
   {
     "ep": 4,
     "id": "first",
     "third": 3,
     "peak": 0,
-    "max": 0.9613647861595371
+    "max": 0.9614973642014912
   },
   {
     "ep": 4,
     "id": "second",
     "third": 1,
     "peak": 0,
-    "max": 0.9327310268342056
+    "max": 0.9324177449219735
   },
   {
     "ep": 4,
     "id": "second",
     "third": 2,
     "peak": 0,
-    "max": 0.9119001237412928
+    "max": 0.9119857143795929
   },
   {
     "ep": 4,
     "id": "second",
     "third": 3,
     "peak": 0,
-    "max": 0.9385422479886766
+    "max": 0.9383648648512198
   },
   {
     "ep": 4,
     "id": "wait",
     "third": 1,
     "peak": 0,
-    "max": 0.8897058333683777
+    "max": 0.8887448247501585
   },
   {
     "ep": 4,
     "id": "wait",
     "third": 2,
     "peak": 0,
-    "max": 0.90769831750345
+    "max": 0.9077372200919546
   },
   {
     "ep": 4,
     "id": "wait",
     "third": 3,
     "peak": 0,
-    "max": 0.9222883807143439
+    "max": 0.9217603963149621
   },
   {
     "ep": 4,
     "id": "copy",
     "third": 1,
     "peak": 0,
-    "max": 0.9288121330749899
+    "max": 0.9290042553951408
   },
   {
     "ep": 4,
     "id": "copy",
     "third": 2,
     "peak": 0,
-    "max": 0.9883876241240839
+    "max": 0.9881897476776484
   },
   {
     "ep": 4,
     "id": "copy",
     "third": 3,
     "peak": 0,
-    "max": 0.9776188084955642
+    "max": 0.977488671502562
   },
   {
     "ep": 4,
     "id": "read_wait",
     "third": 1,
     "peak": 0,
-    "max": 0.9405522895764441
+    "max": 0.9404097133565055
   },
   {
     "ep": 4,
     "id": "read_wait",
     "third": 2,
     "peak": 0,
-    "max": 0.9281923858522599
+    "max": 0.9281991602461697
   },
   {
     "ep": 4,
     "id": "read_wait",
     "third": 3,
     "peak": 0,
-    "max": 0.9791996074438595
+    "max": 0.97930869227185
   },
   {
     "ep": 4,
     "id": "ordering",
     "third": 1,
     "peak": 0,
-    "max": 0.9406242485272438
+    "max": 0.941237690595622
   },
   {
     "ep": 4,
     "id": "ordering",
     "third": 2,
     "peak": 0,
-    "max": 0.9379014016111294
+    "max": 0.9378158723744611
   },
   {
     "ep": 4,
     "id": "ordering",
     "third": 3,
     "peak": 0,
-    "max": 0.9323354947363354
+    "max": 0.9323992094028257
   },
   {
     "ep": 4,
     "id": "streams2",
     "third": 1,
     "peak": 0,
-    "max": 0.9375560989939915
+    "max": 0.9376202711954892
   },
   {
     "ep": 4,
     "id": "streams2",
     "third": 2,
     "peak": 0,
-    "max": 0.9432996558496645
+    "max": 0.9437233860157875
   },
   {
     "ep": 4,
     "id": "streams2",
     "third": 3,
     "peak": 0,
-    "max": 0.9539113662742881
+    "max": 0.9544221226149736
   },
   {
     "ep": 4,
     "id": "bus",
     "third": 1,
     "peak": 0,
-    "max": 0.921965434549445
+    "max": 0.9216981478240781
   },
   {
     "ep": 4,
     "id": "bus",
     "third": 2,
     "peak": 0,
-    "max": 0.9566189316324037
+    "max": 0.9567880027348208
   },
   {
     "ep": 4,
     "id": "bus",
     "third": 3,
     "peak": 0,
-    "max": 0.9451848954363116
+    "max": 0.9456777476035454
   },
   {
     "ep": 4,
     "id": "devices",
     "third": 1,
     "peak": 0,
-    "max": 0.8817563863125765
+    "max": 0.8812773605993837
   },
   {
     "ep": 4,
     "id": "devices",
     "third": 2,
     "peak": 0,
-    "max": 0.9477670384108777
+    "max": 0.9477603782738019
   },
   {
     "ep": 4,
     "id": "devices",
     "third": 3,
     "peak": 0,
-    "max": 0.9557216208647563
+    "max": 0.9553634050481534
   },
   {
     "ep": 4,
     "id": "control",
     "third": 1,
     "peak": 0,
-    "max": 0.9027651358509875
+    "max": 0.9026605777422698
   },
   {
     "ep": 4,
     "id": "control",
     "third": 2,
     "peak": 0,
-    "max": 0.9297068193779222
+    "max": 0.929936994358834
   },
   {
     "ep": 4,
     "id": "control",
     "third": 3,
     "peak": 0,
-    "max": 0.9135015244370944
+    "max": 0.9139346385206635
   },
   {
     "ep": 4,
     "id": "ring",
     "third": 1,
     "peak": 0,
-    "max": 0.9159492499178911
+    "max": 0.9161273333066945
   },
   {
     "ep": 4,
     "id": "ring",
     "third": 2,
     "peak": 0,
-    "max": 0.9096271705353843
+    "max": 0.9099419866669174
   },
   {
     "ep": 4,
     "id": "ring",
     "third": 3,
     "peak": 0,
-    "max": 0.9368666587338706
+    "max": 0.936663255036906
   },
   {
     "ep": 4,
     "id": "bytes",
     "third": 1,
     "peak": 0,
-    "max": 0.9268522998145476
+    "max": 0.9265947025657779
   },
   {
     "ep": 4,
     "id": "bytes",
     "third": 2,
     "peak": 0,
-    "max": 0.9612667732784151
+    "max": 0.9607689764449592
   },
   {
     "ep": 4,
     "id": "bytes",
     "third": 3,
     "peak": 0,
-    "max": 0.8907789692789768
+    "max": 0.891395243076465
   },
   {
     "ep": 4,
     "id": "read_control",
     "third": 1,
     "peak": 0,
-    "max": 0.8995149541270211
+    "max": 0.8991556871440675
   },
   {
     "ep": 4,
     "id": "read_control",
     "third": 2,
     "peak": 0,
-    "max": 0.9472834296831308
+    "max": 0.9475000902718336
   },
   {
     "ep": 4,
     "id": "read_control",
     "third": 3,
     "peak": 0,
-    "max": 0.9304342609130851
+    "max": 0.9303746734681424
   },
   {
     "ep": 4,
     "id": "emit",
     "third": 1,
     "peak": 0,
-    "max": 0.9256965397715079
+    "max": 0.9259810603339326
   },
   {
     "ep": 4,
     "id": "emit",
     "third": 2,
     "peak": 0,
-    "max": 0.9224690058450464
+    "max": 0.9224533693442153
   },
   {
     "ep": 4,
     "id": "emit",
     "third": 3,
     "peak": 0,
-    "max": 0.9441155465903374
+    "max": 0.9440701166899002
   },
   {
     "ep": 4,
     "id": "scale",
     "third": 1,
     "peak": 0,
-    "max": 0.901780992283177
+    "max": 0.9014356348927709
   },
   {
     "ep": 4,
     "id": "scale",
     "third": 2,
     "peak": 0,
-    "max": 0.9207054472799681
+    "max": 0.9209240542038071
   },
   {
     "ep": 4,
     "id": "scale",
     "third": 3,
     "peak": 0,
-    "max": 0.9266444935666776
+    "max": 0.9264988824851195
   },
   {
     "ep": 4,
     "id": "volume",
     "third": 1,
     "peak": 0,
-    "max": 0.9298910403302358
+    "max": 0.9299598804813916
   },
   {
     "ep": 4,
     "id": "volume",
     "third": 2,
     "peak": 0,
-    "max": 0.8995361490893382
+    "max": 0.8996284039658936
   },
   {
     "ep": 4,
     "id": "volume",
     "third": 3,
     "peak": 0,
-    "max": 0.9239402973637039
+    "max": 0.9242250310167769
   },
   {
     "ep": 4,
     "id": "pins",
     "third": 1,
     "peak": 0,
-    "max": 0.9505170793951212
+    "max": 0.950637858212477
   },
   {
     "ep": 4,
     "id": "pins",
     "third": 2,
     "peak": 0,
-    "max": 0.8969959684396164
+    "max": 0.8966157176326223
   },
   {
     "ep": 4,
     "id": "pins",
     "third": 3,
     "peak": 0,
-    "max": 0.9150571341076993
+    "max": 0.9146050595518601
   },
   {
     "ep": 4,
     "id": "measure",
     "third": 1,
     "peak": 0,
-    "max": 0.9572801481533644
+    "max": 0.9577403429398333
   },
   {
     "ep": 4,
     "id": "measure",
     "third": 2,
     "peak": 0,
-    "max": 0.8973172899344652
+    "max": 0.8967703443068434
   },
   {
     "ep": 4,
     "id": "measure",
     "third": 3,
     "peak": 0,
-    "max": 0.9686144820081517
+    "max": 0.9686050941737336
   },
   {
     "ep": 4,
     "id": "read_measure",
     "third": 1,
     "peak": 0,
-    "max": 0.915807599939869
+    "max": 0.9160445540552237
   },
   {
     "ep": 4,
     "id": "read_measure",
     "third": 2,
     "peak": 0,
-    "max": 0.9529856540029429
+    "max": 0.9529130612993594
   },
   {
     "ep": 4,
     "id": "read_measure",
     "third": 3,
     "peak": 0,
-    "max": 0.9482599957747156
+    "max": 0.9478882556917134
   },
   {
     "ep": 4,
     "id": "three",
     "third": 1,
     "peak": 0,
-    "max": 0.9537863387085331
+    "max": 0.9539206574236183
   },
   {
     "ep": 4,
     "id": "three",
     "third": 2,
     "peak": 0,
-    "max": 0.9574864382911499
+    "max": 0.9573901591404452
   },
   {
     "ep": 4,
     "id": "three",
     "third": 3,
     "peak": 0,
-    "max": 0.928949876529563
+    "max": 0.9289078998129552
   },
   {
     "ep": 4,
     "id": "sweep",
     "third": 1,
     "peak": 0,
-    "max": 0.9566966021104614
+    "max": 0.9568272050330032
   },
   {
     "ep": 4,
     "id": "sweep",
     "third": 2,
     "peak": 0,
-    "max": 0.9498328567643234
+    "max": 0.9498235155724322
   },
   {
     "ep": 4,
     "id": "sweep",
     "third": 3,
     "peak": 0,
-    "max": 0.90437478369807
+    "max": 0.9044657938810131
   },
   {
     "ep": 4,
     "id": "atlas",
     "third": 1,
     "peak": 0,
-    "max": 0.9254761329655499
+    "max": 0.9269390379040943
   },
   {
     "ep": 4,
     "id": "atlas",
     "third": 2,
     "peak": 0,
-    "max": 0.948232223782702
+    "max": 0.9482570309345472
   },
   {
     "ep": 4,
     "id": "atlas",
     "third": 3,
     "peak": 0,
-    "max": 0.9178673443430689
+    "max": 0.9176223255126693
   },
   {
     "ep": 4,
     "id": "traffic",
     "third": 1,
     "peak": 0,
-    "max": 0.908854613589491
+    "max": 0.9089828856318131
   },
   {
     "ep": 4,
     "id": "traffic",
     "third": 2,
     "peak": 0,
-    "max": 0.9240621642767272
+    "max": 0.9241223858729398
   },
   {
     "ep": 4,
     "id": "traffic",
     "third": 3,
     "peak": 0,
-    "max": 0.9271888150017602
+    "max": 0.9269262275414466
   },
   {
     "ep": 4,
     "id": "close",
     "third": 1,
     "peak": 0,
-    "max": 0.9421755378527994
+    "max": 0.9420058573500935
   },
   {
     "ep": 4,
     "id": "close",
     "third": 2,
     "peak": 0,
-    "max": 0.9608886404734823
+    "max": 0.9605347119000273
   },
   {
     "ep": 4,
     "id": "close",
     "third": 3,
     "peak": 0,
-    "max": 0.9427992346042753
+    "max": 0.9430736749804319
   }
 ]

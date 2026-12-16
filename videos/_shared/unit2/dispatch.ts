@@ -1,6 +1,6 @@
-import {type Frame,c,ink,ivory,green,blue,clay,gold,gray,screen,rect,text,center,tile,line,label,arrow,poly,dot,bench,grad,seq,paper,asm,lines,note,colors,code,chip,photo,lattice,bits,signal,warp,reductions,mask,collect,two,schedule} from './kit';
+import {type Frame,ink,ivory,green,blue,clay,gold,rect,text,center,tile,line,label,bench,seq,paper,asm,note,colors,code,chip,photo,lattice,schedule} from './kit';
 export function dispatch(s:Frame){
-const {id,q,u,r,t}=s;
+const {id,q,u}=s;
 if(id==='where'){
  if(q<2){chip(s.p);for(const i of seq(10))tile(1060+i%5*165,425+Math.floor(i/5)*122,146,98,30+3*i,i===9?clay:blue,i===9||q===0,48);
  center(q?'2 × 4 + 1   =   1 × 5 + 4':'19 + 38 = 57',1390,710,52)}

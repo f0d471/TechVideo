@@ -1,12 +1,12 @@
 import {type Scene,seq,smooth,med,cost,exposure} from './model';
 import {sampleAt} from '../../unit1-03/model/sim';
 import samples from '../../unit1-04/model/refs/timings.json';
-import {c,ink,blue,gray,green,clay,gold,ivory,text,center,line,tile,arrow,rect,dot,poly,grad,screen,bench,halftone} from './ink';
+import {ink,blue,gray,green,clay,gold,ivory,text,center,line,tile,arrow,rect,dot,screen,bench} from './ink';
 import {label} from './ink';
 import {pair,focus,deck,stages} from './objects';
 const pretty=(v:number)=>v===0xffffffff?'FF…':String(v);
 function trace(s:Scene){
- const {id,q,t,p}=s,one=id==='first',two=id==='second',wait=id==='wait',copy=id==='copy';
+ const {id,q,t}=s,one=id==='first',two=id==='second',wait=id==='wait',copy=id==='copy';
  const reached=(word:string)=>s.f>=(s.seg.captions?.find(x=>x.text.includes(word))?.startFrame??s.end);
  const done=one?reached('前八格'):two?reached('把结果写入设备数组'):true;
  const back=one?reached('所以主机'):copy&&reached('返回后');

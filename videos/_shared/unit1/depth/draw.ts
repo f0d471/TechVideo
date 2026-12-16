@@ -1,5 +1,5 @@
 import {type Scene,seq} from '../model';
-import {c,line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,screen,bench} from '../ink';
+import {line,arrow,dot,rect,text,center,tile,green,blue,clay,ink,ivory,gold,gray,label,screen,bench} from '../ink';
 import {budget,trace,units} from './sim';
 import {optics} from './optics';
 import {program} from './program';

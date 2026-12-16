@@ -1,7 +1,7 @@
 import {seq,type Scene} from './model';
-import {ink,green,blue,gray,ivory,clay,gold,line,rect,center,text,arrow,dot,tile,poly,label,bench} from './ink';
+import {ink,green,blue,gray,ivory,clay,line,rect,center,text,arrow,dot,poly,label} from './ink';
 export function optics(s:Scene){
- const {id,q,t,p}=s;
+ const {id,q,t}=s;
  const since=(word:string)=>Math.min(1,Math.max(0,(s.f-(s.seg.captions?.find(x=>x.text.includes(word))?.startFrame??s.f))/60));
  if(id==='lens'){
  const d=q===0?4:q===1?4+4*t:q===2?4+4*since('把距离改成八'):8;

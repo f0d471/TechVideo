@@ -1,6 +1,6 @@
-import {type Frame,c,ink,ivory,green,blue,clay,gold,gray,screen,rect,text,center,tile,line,label,arrow,poly,dot,bench,grad,seq,paper,asm,lines,note,colors,code,chip,photo,lattice,bits,signal,warp,reductions,mask,collect,two,schedule} from './kit';
+import {type Frame,ink,green,blue,clay,gray,rect,text,center,tile,label,arrow,bench,seq,paper,asm,lines,note,colors,code,photo} from './kit';
 export function operand(s:Frame){
-const {id,q,u,r,t}=s;
+const {id,q,u,r}=s;
 if(id==='ports'){
  const width=q===2&&r>.5?8:q===1?1:32;
  const b=bench(584,532,63,-.27,.98,28);

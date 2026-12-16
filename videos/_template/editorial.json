@@ -1,0 +1,11 @@
+{
+  "intro": {
+    "subject": [
+      "CPU"
+    ],
+    "why": "解释 CPU 如何缩短读取时间",
+    "source": "S10 §3.1",
+    "term": "缓存",
+    "definition": "缓存保存近期访问的数据副本"
+  }
+}

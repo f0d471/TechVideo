@@ -412,6 +412,11 @@ def main():
             key = sha(f"{NORM_VERSION}|{voice}|{segment_rate}|{spoken_text}")
             if cache.get(sid) != key or not os.path.exists(wav_path):
                 mp3_path = os.path.join(audio_dir, f"{sid}.mp3")
+                consent = os.environ.get("TV_TTS_ALLOWLIST")
+                if consent:
+                    scope = json.load(open(consent, encoding="utf-8"))
+                    if scope["id"] != vid or scope["allowed"].get(sid) != seg.get("say", text):
+                        raise PermissionError(f"Unexpected TTS text: {vid}/{sid}")
                 asyncio.run(synth_edge(spoken_text, voice, segment_rate, mp3_path))
                 normalize_wav(mp3_path, wav_path)
                 os.remove(mp3_path)
@@ -426,7 +431,27 @@ def main():
         sec = wav_seconds(wav_path)
         audio_frames = math.ceil(sec * fps)
         if not preserved:
-            words, captions = align_segment(whisper_model, wav_path, text, seg_audio_start, fps, sec)
+            # Cache relative frames only. Never inherit another paragraph's absolute offsets.
+            identity = [text, spoken_text, fps, os.environ.get("TV_ASR_DEVICE","cpu"),
+                        hashlib.sha256(open(wav_path,"rb").read()).hexdigest(),
+                        hashlib.sha256(open(__file__,"rb").read()).hexdigest(), model_dir]
+            if whisper_model:
+                import faster_whisper
+                identity += [faster_whisper.__version__, os.stat(os.path.join(model_dir,"model.bin")).st_mtime_ns]
+            digest = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
+            path = os.path.join(ROOT, ".cache", "alignment", vid, digest+".json")
+            if whisper_model and os.path.isfile(path):
+                pairs = json.load(open(path,encoding="utf-8"))
+                print("[reuse] alignment",sid)
+            else:
+                pairs = align_segment(whisper_model, wav_path, text, 0, fps, sec)
+                if pairs[0]:
+                    os.makedirs(os.path.dirname(path),exist_ok=True)
+                    with open(path+".tmp","w",encoding="utf-8") as f:
+                        json.dump(pairs,f,ensure_ascii=False)
+                    os.replace(path+".tmp",path)
+            words, captions = [[{**item, "startFrame":item["startFrame"]+seg_audio_start,
+                                 "endFrame":item["endFrame"]+seg_audio_start} for item in group] for group in pairs]
 
         qa = evaluate_audio_qa(sid, spoken_text, words, sec)
         cues_out[sid] = frame_cursor

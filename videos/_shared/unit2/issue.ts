@@ -1,6 +1,6 @@
-import {type Frame,c,ink,ivory,green,blue,clay,gold,gray,screen,rect,text,center,tile,line,label,arrow,poly,dot,bench,grad,seq,paper,asm,lines,note,colors,code,chip,photo,lattice,bits,signal,warp,reductions,mask,collect,two,schedule} from './kit';
+import {type Frame,ink,green,blue,clay,gray,rect,text,center,tile,line,label,arrow,bench,seq,paper,lines,note,colors,code} from './kit';
 export function issue(s:Frame){
-const {id,q,u,r,t}=s;
+const {id,q,u,r}=s;
 const data=code['observed.txt'].filter(x=>x.startsWith('budget')).map(v=>v.split(' ').slice(1).map(Number));
 if(id==='gap'){
  const start=335,gap=q===0?4:7;for(const j of seq(10)){const x=start+j*144;center(j,x,304,29);line(x,346,x,818,'#44556644')}

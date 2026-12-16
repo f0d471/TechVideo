@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@TITLE@ · TechVideo</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f2eb;color:#152938;margin:0 auto;padding:3vw 4vw 6vw;max-width:1800px;font:17px/1.75 system-ui,"Microsoft YaHei",sans-serif}header,nav,section,.row{display:flex;align-items:center;gap:20px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #17293644;padding-bottom:14px}b,time,output{font-family:Consolas,monospace;font-variant-numeric:tabular-nums}header b{letter-spacing:2px}h1{font-size:clamp(23px,3vw,47px);margin:.48em 0 .7em;letter-spacing:-.03em}h2{font-size:23px;margin:0 0 12px}a{color:#175882;text-decoration:none}a:hover{text-decoration:underline}main{display:grid;grid-template-columns:1fr minmax(260px,24%);gap:2.4vw}video{width:100%;background:#dedbd2;display:block;aspect-ratio:16/9;box-shadow:0 10px 27px #1428371c}#list{overflow:auto;height:clamp(300px,36vw,820px);scrollbar-width:thin}button,select,input{font:inherit;color:inherit;accent-color:#14705e}button,select{cursor:pointer;background:none;border:1px solid #17375340;padding:5px 14px}button:hover{background:#fff9}button:focus-visible{outline:2px solid #175882}#list button{display:flex;text-align:left;width:100%;border:none;border-top:1px solid #17375320;gap:14px;padding:11px;font-size:16px}time{color:#986046}#list .on{background:#15364a;color:white}#list .on time{color:#ffd486}article{border-top:1px solid #17375344;margin-top:34px;padding-top:24px}#script{font-size:19px;max-width:56em;line-height:2}small{color:#56646a}#lab{display:grid;grid-template-columns:1fr 1fr;gap:3vw;align-items:center}svg{width:100%;touch-action:none;background:#eae7de;cursor:crosshair}output{display:block;font-size:clamp(18px,2vw,30px);color:#175882;white-space:pre-line;margin:14px 0}label{display:flex;align-items:center;justify-content:space-between;gap:12px}input{width:60%;max-width:350px}input[type=number]{border:1px solid #17375333;background:transparent;padding:7px 10px;margin:3px}details{margin-top:20px}summary{cursor:pointer}#current{color:#14705e}#speed{margin:16px 0 0}#speed button{font-size:15px}#speed .active{background:#14705e;color:white}#lab p{max-width:38em}#lab b{color:#b65532}
+@media(max-width:850px){main,#lab{grid-template-columns:1fr}#list{height:225px}header,nav{gap:12px}body{font-size:15px}#script{font-size:17px}}
+</style>
+<header><b>TECHVIDEO　/　GPU　01 · <span id="num"></span></b><nav><a href="../index.html">第一单元</a><a id="srt">字幕</a><a href="frames/index.html">分镜</a><a href="#practice">实验</a></nav></header>
+<h1>@TITLE@</h1>
+<main><div><video controls preload="metadata" playsinline src="@VIDEO@" id="v"></video><section id="speed"></section></div><aside><h2>章节</h2><div id="list"></div></aside></main>
+<article><h2 id="current"></h2><div id="script"></div><details><summary>原件与实验依据</summary><p id="refs"></p></details></article>
+<article id="practice"><h2>实验</h2><div id="lab"></div></article>
+<script>
+const segments=/*CHAPTERS*/;
+const el=id=>document.getElementById(id);
+const ep=@EP@,v=el('v'),list=el('list'),lab=el('lab');
+const clock=t=>[Math.floor(t/60),Math.floor(t%60)].map(n=>String(n).padStart(2,'0')).join(':');
+el('num').textContent='0'+ep;el('srt').href='EP0'+ep+'.srt';
+let active=-1;
+function select(i){
+ if(active===i)return;active=i;
+ const s=segments[i];el('current').textContent=clock(s.start)+'　'+s.title;
+ el('script').textContent=s.text;el('refs').textContent=s.source;
+ [...list.children].forEach((b,j)=>b.classList.toggle('on',i===j));
+ const b=list.children[i];if(b.offsetTop-list.firstChild.offsetTop<list.scrollTop||b.offsetTop-list.firstChild.offsetTop+b.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=b.offsetTop-list.firstChild.offsetTop-50;
+}
+segments.forEach((s,i)=>{const b=document.createElement('button');const time=document.createElement('time');time.textContent=clock(s.start);b.append(time,s.title);b.onclick=()=>{v.currentTime=s.start;select(i)};list.append(b)});
+[.75,1,1.25,1.5,2].forEach(rate=>{const b=document.createElement('button');b.textContent=rate+'×';b.classList.toggle('active',rate===1);b.onclick=()=>{v.playbackRate=rate;[...el('speed').children].forEach(x=>x.classList.toggle('active',x===b))};el('speed').append(b)});
+v.ontimeupdate=()=>select(Math.max(0,segments.findLastIndex(s=>s.start<=v.currentTime+.001)));select(0);
+if(ep===2){
+ lab.innerHTML='<div><h2>三角形覆盖与插值</h2><p>拖动 A、B、C 或采样点 P。绿色表示采样点在三角形内。试着把 P 移到一条边上，观察对面顶点的权重。</p><output></output><p>顶点颜色采用线性 RGB。边界按闭三角形处理，共用边的归属规则另计。</p><button>恢复初始位置</button></div><svg viewBox="0 0 560 440" aria-label="拖动三角形和采样点"></svg>';
+ const svg=lab.querySelector('svg'),initial=()=>[[80,360],[480,360],[80,40],[180,280]];let a=initial(),j=-1;
+ const area=([x,y],[u,w],[h,k])=>(u-x)*(y-k)-(w-y)*(x-h);
+ function update(){
+ const [A,B,C,P]=a,D=area(A,B,C),weights=[area(B,C,P),area(C,A,P),area(A,B,P)].map(n=>n/D),ok=weights.every(n=>n>=-1e-8);
+ const rgb=ok?weights.map(n=>Math.round(255*n)):null;
+ svg.innerHTML='<polygon points="'+a.slice(0,3).join(' ')+'" fill="#17588217" stroke="#175882" stroke-width="3"/>'+a.map(([x,y],k)=>'<line x1="'+x+'" y1="'+y+'" x2="'+P[0]+'" y2="'+P[1]+'" stroke="#233c4b66"/><circle cx="'+x+'" cy="'+y+'" r="12" fill="'+['#bd5436','#268262','#275988',ok?'#14705e':'#bf4330'][k]+'"/><text x="'+(x+14)+'" y="'+(y-11)+'" font-size="20">'+'ABCP'[k]+'</text>').join('');
+ lab.querySelector('output').textContent=!D?'三个顶点共线':(ok?'覆盖':'未覆盖')+'　P ('+((P[0]-80)/100).toFixed(2)+', '+((360-P[1])/80).toFixed(2)+')\nλ = '+weights.map(n=>n.toFixed(3)).join(' / ')+(rgb?'\nRGB = '+rgb.join(', '):'');
+ }
+ function pos(e){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return [Math.min(520,Math.max(25,p.x)),Math.min(415,Math.max(30,p.y))]}
+ svg.onpointerdown=e=>{const [x,y]=pos(e);j=a.findIndex(([u,w])=>Math.hypot(u-x,w-y)<23);if(j<0)j=3;svg.setPointerCapture(e.pointerId);a[j]=[x,y];update()};
+ svg.onpointermove=e=>{if(j>=0){a[j]=pos(e);update()}};svg.onlostpointercapture=()=>j=-1;lab.querySelector('button').onclick=()=>{a=initial();update()};update()
+}else if(ep===3){
+ lab.innerHTML='<div><h2>指令译码</h2><label>操作数编码<select id="mod"><option>01 D0</option><option>01 C2</option></select></label><label>EAX<input type="number" min="0" max="4294967295" value="10" id="a"></label><label>EDX<input type="number" min="0" max="4294967295" value="20" id="b"></label><p>在 x86-64 模式下，比较两条无前缀的 32 位 ADD。把 EAX 改为 4294967295，EDX 改为 1，观察进位和零标志。</p></div><output></output>';
+ lab.oninput=()=>{const a=el('a').valueAsNumber,b=el('b').valueAsNumber,k=el('mod').selectedIndex,z=a+b;lab.querySelector('output').textContent=[a,b].every(n=>Number.isInteger(n)&&n>=0&&n<=4294967295)?(k?'11 | 000 | 010　ADD EDX, EAX':'11 | 010 | 000　ADD EAX, EDX')+'\nEAX = '+(k?a:z>>>0)+'\nEDX = '+(k?z>>>0:b)+'\nCF = '+Number(z>4294967295)+'　ZF = '+Number((z>>>0)===0):'请填写 32 位无符号整数'};lab.oninput()
+}else{
+ lab.innerHTML='<div><h2>第十项的四个字节</h2><p>设备已写入 57。拖动滑块，改变从数组开头复制的字节数。这里使用小端序，观察同步复制返回时的主机数据。</p><label>复制长度<input type="range" min="0" max="48" value="36" id="bytes"></label><label>读取时机<select id="phase"><option>回传完成</option><option>仅计算完成，尚未回传</option><option>独立流缺少依赖</option></select></label><p>第十项占偏移 36 到 39。尝试比较 36、37 和 40 字节。</p></div><output></output>';
+ lab.oninput=()=>{const n=+el('bytes').value,p=el('phase').selectedIndex,m=p?0:Math.max(0,Math.min(4,n-36)),h=['FFFFFFFF','FFFFFF39','FFFF0039','FF000039','00000039'][m];lab.querySelector('output').textContent=n+' B　/　48 B\nC[9] = 57\n'+(p===2?'复制与写入顺序未保证':('result[9] = 0x'+h+'\n'+parseInt(h,16)+'　('+m+'/4 B)'))};lab.oninput()
+}
+</script></html>

@@ -2,7 +2,7 @@
 // 贴图在 Remotion 外层创建（等待字体就绪后才放行截图），再作为 props 传进 R3F 场景。
 import {useEffect, useMemo, useState} from 'react';
 import {continueRender, delayRender} from 'remotion';
-import {CanvasTexture, RepeatWrapping, Texture} from 'three';
+import {CanvasTexture, RepeatWrapping} from 'three';
 import {PackageTextures} from './stage3d';
 
 /** 线性同余伪随机（固定种子）：同一输入必得同一贴图，绝不用 Math.random。 */

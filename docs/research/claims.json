@@ -1,0 +1,182 @@
+[
+  {
+    "id": "C001",
+    "node": "01/n01_serial_circuit",
+    "statement": "使能为零时保留上一拍状态",
+    "scope": "上升沿教学模型，忽略传播延迟",
+    "basis": "Q'=EN?D:Q",
+    "test": "输入 10、11，第二拍关闭使能，检查输出与索引",
+    "status": "模型已定位，教材页待补",
+    "files": [
+      "videos/_shared/unit1/ep01.ts"
+    ]
+  },
+  {
+    "id": "C002",
+    "node": "01/n02_tree_rounding",
+    "statement": "组合次序可能改变单精度结果",
+    "scope": "binary32 最近偶数舍入",
+    "basis": "2²⁴ 上方间距为 2",
+    "test": "逐步 Math.fround 比较两种括号",
+    "status": "数值推导",
+    "files": [
+      "videos/_shared/unit1/depth/sim.ts"
+    ]
+  },
+  {
+    "id": "C003",
+    "node": "01/n07_crossover_dynamic",
+    "statement": "等面积预算下两种组织在 8/9 相交",
+    "scope": "本课的核速比和并行分数",
+    "basis": "Hill 图 1 与预算函数",
+    "test": "代入两端与交点观察结果",
+    "status": "有单测",
+    "files": [
+      "tools/depth.test.mjs"
+    ]
+  },
+  {
+    "id": "C004",
+    "node": "01/n14_scoreboard",
+    "statement": "尚未写回的目的寄存器会影响相关指令的候选资格",
+    "scope": "Vortex 指定版本",
+    "basis": "VX_scoreboard_table.sv L76–79 等",
+    "test": "追踪置位与末次有效写回",
+    "status": "源码定位，待波形",
+    "files": [
+      "tools/sources.mjs"
+    ]
+  },
+  {
+    "id": "C005",
+    "node": "01/n16_limits_hetero",
+    "statement": "逐项加法每项逻辑流量为 12 B",
+    "scope": "两个四字节输入和一个四字节输出，不含缓存行为",
+    "basis": "2×4+4",
+    "test": "换成八字节元素重新计数",
+    "status": "推导",
+    "files": [
+      "videos/unit1-01/script.json"
+    ]
+  },
+  {
+    "id": "C006",
+    "node": "02/paint",
+    "statement": "三顶点重心权重之和为一",
+    "scope": "屏幕平面教学模型",
+    "basis": "sampleWeights",
+    "test": "检查 216 个样本",
+    "status": "有单测",
+    "files": [
+      "tools/unit1.test.mjs"
+    ]
+  },
+  {
+    "id": "C007",
+    "node": "03/isa_decode",
+    "statement": "01 D0 指定 add eax, edx",
+    "scope": "64 位模式、默认操作数宽度、无前缀",
+    "basis": "ModR/M 的 11、010、000",
+    "test": "解码并核对反汇编",
+    "status": "实验与单测",
+    "files": [
+      "videos/unit1-03/model/isa.test.mjs"
+    ]
+  },
+  {
+    "id": "C008",
+    "node": "03/isa_gpu_add",
+    "statement": "示例 IADD3 与两种反汇编输出同源",
+    "scope": "单次 sm_89 编译，寄存器分配不固定",
+    "basis": "同一个 cubin 的原生编码",
+    "test": "核对两工具输出和实际二进制",
+    "status": "有单测",
+    "files": [
+      "videos/unit1-03/model/refs/01b-v2/add.sm89.cubin"
+    ]
+  },
+  {
+    "id": "C009",
+    "node": "04/read_control",
+    "statement": "高半写入事件提交完整队尾",
+    "scope": "Vortex 指定版本、64 B 每条",
+    "basis": "device.cpp 922–938，寄存器组 427–431",
+    "test": "删去高半事件后应仍看到 448 B",
+    "status": "源码与教学模型，待波形",
+    "files": [
+      "tools/unit1-study.html"
+    ]
+  },
+  {
+    "id": "C010",
+    "node": "04/copy",
+    "statement": "第十格需等回传后在主机观察",
+    "scope": "独立缓冲、原实验输入",
+    "basis": "measured.txt 中的同步前后记录",
+    "test": "核对哨兵和 57",
+    "status": "本机实验",
+    "files": [
+      "videos/unit1-04/model/refs/measured.txt"
+    ]
+  },
+  {
+    "id": "C011",
+    "node": "05/map",
+    "statement": "采样的 SM 号只描述观测时刻",
+    "scope": "指定设备和启动配置",
+    "basis": "mapBlocks 只让每块一个线程记录",
+    "test": "比较三次记录，不能推出绑定",
+    "status": "本机实验",
+    "files": [
+      "videos/_shared/unit2/refs/probe.cu"
+    ]
+  },
+  {
+    "id": "C012",
+    "node": "06/crossrow",
+    "statement": "20×4 块四行首 lane 为 0、20、8、28",
+    "scope": "束宽 32，x 优先线性化",
+    "basis": "20y mod 32",
+    "test": "改为 17 列并重新计算",
+    "status": "本机实验",
+    "files": [
+      "videos/_shared/unit2/refs/observed.txt"
+    ]
+  },
+  {
+    "id": "C013",
+    "node": "07/shared",
+    "statement": "额外共享分配会改变可常驻上限",
+    "scope": "本次设备与核函数，不代表动态占用率",
+    "basis": "CUDA occupancy 查询",
+    "test": "比较 256 线程四组请求",
+    "status": "本机查询",
+    "files": [
+      "videos/_shared/unit2/refs/observed.txt"
+    ]
+  },
+  {
+    "id": "C014",
+    "node": "08/predicate",
+    "statement": "条件操作可以用谓词实现",
+    "scope": "只针对 choose 的该条机器指令",
+    "basis": "带谓词的 IMAD",
+    "test": "对照相邻 IADD3 和跳转",
+    "status": "本机反汇编",
+    "files": [
+      "videos/_shared/unit2/refs/choose.sass"
+    ]
+  },
+  {
+    "id": "C015",
+    "node": "09/sim",
+    "statement": "未收齐两个操作数时需保存已经完成的部分",
+    "scope": "四体教学模型",
+    "basis": "banks.sv 的 done、grant 与暂停",
+    "test": "逐拍比对已保存输入",
+    "status": "局部 RTL 仿真",
+    "files": [
+      "videos/_shared/unit2/refs/banks.txt"
+    ]
+  }
+]

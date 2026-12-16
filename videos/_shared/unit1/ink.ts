@@ -45,6 +45,41 @@ export function title(s:string,ep:number,tag:string){
  text('GPU   /   0'+ep,98,78,25,blue);line(302,78,1600,78,'#47555b80',1.4);
  text(tag,1822,78,23,gray,'right',200);text(s,94,161,59,ink,'left',1690)
 }
+export type StageKind='map'|'sources'|'source'|'intuition'|'contradiction';
+const STAGE_META:Record<StageKind,{label:string;bg:string;fg:string;bar:string}>={
+ map:{label:'思维导图',bg:'#152938',fg:'#fffcf2',bar:'#f1ba50'},
+ sources:{label:'资料来源',bg:'#175882',fg:'#fffcf2',bar:'#f1ba50'},
+ source:{label:'原资料',bg:'#175882',fg:'#fffcf2',bar:'#f1ba50'},
+ intuition:{label:'直觉推演',bg:'#14705e',fg:'#fffcf2',bar:'#f1ba50'},
+ contradiction:{label:'核心矛盾',bg:'#b65532',fg:'#fffcf2',bar:'#f1ba50'},
+};
+export function headerWithStage(s:string,ep:number,kind:StageKind,subtag=''){
+ const meta=STAGE_META[kind];
+ text('GPU   /   0'+ep,98,74,25,blue);
+ if(subtag)text(subtag,292,74,22,gray,'left',1080,500);
+ const lineStart=subtag?Math.min(1380,318+subtag.length*22):302;
+ const bw=176,bx=1822-bw,by=50,bh=46;
+ if(bx-24>lineStart)line(lineStart,74,bx-24,74,'#47555b70',1.4);
+ rect(bx,by,bw,bh,meta.bg);
+ rect(bx,by,7,bh,meta.bar);
+ center(meta.label,bx+bw/2+3,by+bh/2,23,meta.fg,bw-20);
+ if(s)text(s,94,154,54,ink,'left',1720);
+}
+export function sourceFrame(img:HTMLImageElement,x:number,y:number,w:number,h:number,crop:[number,number,number,number]=[0,0,1,1],boxes:[number,number,number,number][]=[],t=1){
+ c.save();c.shadowColor='#15293836';c.shadowOffsetY=14;c.shadowBlur=30;
+ rect(x,y,w,h,'#ffffff');c.restore();
+ c.strokeStyle='#15293828';c.lineWidth=1.5;c.strokeRect(x,y,w,h);
+ const [a,b,xw,yh]=crop,iw=img.width*xw,ih=img.height*yh;
+ const pad=14,scale=Math.min((w-pad*2)/iw,(h-pad*2)/ih),dw=iw*scale,dh=ih*scale;
+ const X=x+(w-dw)/2,Y=y+(h-dh)/2;
+ c.drawImage(img,img.width*a,img.height*b,iw,ih,X,Y,dw,dh);
+ for(const [u,v,bw,bh] of boxes){
+  c.save();c.strokeStyle='#cc5725';c.lineWidth=4;
+  c.strokeRect(X+dw*u,Y+dh*v,dw*bw*t,dh*bh);
+  c.fillStyle='#cc572514';c.fillRect(X+dw*u,Y+dh*v,dw*bw*t,dh*bh);
+  c.restore();
+ }
+}
 export function label(first:string,second:string,col=blue){
  rect(98,890,10,58,col);text(first,130,919,34,col,'left',760);
  text(second,1820,919,30,ink,'right',860,500)

@@ -1,5 +1,7 @@
 # 仓库地图与复现
 
+[文档总览](README.md) · [分流与发布](engineering/production.md) · [课程计划](units/README.md)
+
 ## 目录
 
 ```text
@@ -35,11 +37,13 @@ TechVideo/
 ## 如何找一段讲解
 
 1. 从[章节表](coverage.md)查集号和时间，打开 videos/对应集/script.json。每段有唯一 id、讲稿、语速和语义锚点。音频在 audio/，生成的词级时码、字幕和 QA 放在 build/。不要手写时码。
-2. 第一单元的 scenes.json 按段选择绘制函数。公共模型位于 _shared/unit1/model.ts，指令解码与实验见 unit1-03/model。原件视图使用 reading.mjs、closeups.mjs 和 desk.ts。第二单元复用同一时间状态与墨色绘图工具，按实际集号分派场景。两单元的 study.txt 保存专题或逐章自测。
+2. EP01 由 ep01.ts 与 ep01map.ts 驱动，原件由 tools/sources.mjs 的 ep01Assets 提供。第一单元其余各集使用 scenes.json 按段选择绘制函数。公共模型位于 _shared/unit1/model.ts，指令解码与实验见 unit1-03/model。原件视图使用 reading.mjs、closeups.mjs 和 desk.ts。第二单元复用同一时间状态与墨色绘图工具，按实际集号分派场景。两单元的 study.txt 保存专题或逐章自测。
 3. prepare.mjs 从本机原件和实验生成 media。Studio 入口为 Series.tsx，批量导出入口为 export.ts，二者共享绘制函数、时间轴与采样规则。Studio 方便审看，正式发布还会通过 sound.mjs 混音和 FFmpeg 编码。
 4. releases 下数字目录按单元内顺序编号，如 Unit02/1 对应 EP05。对外命令一律使用实际集号。inputs.json 是本地整理时核对过的生产输入快照，包含 WAV 和原件哈希，文本按 LF 归一化。它只能检测此后发生的变化。probe.json 和 unit.json 保存对应交付物的 SHA-256 与媒体信息。
 
-## 命令
+## 第一、二单元命令
+
+公共入口为 tools/course.mjs。执行 npm run unit -- list 查看全部单元。第三单元起的 new、渲染和合片见[独立生产](engineering/production.md)。
 
 ```powershell
 npm run studio
@@ -58,9 +62,11 @@ npm run unit -- 1 publish
 npm run audit:releases
 ```
 
-只更新研读页、配套图和字幕可用 npm run unit -- 1 pages。修改讲稿后先重做对应音频、对齐并听审，随后重渲染受影响的单元。发布时检查输入快照以防混用过期分集。第一单元用 libx264，第二单元用 h264_nvenc。审片图与临时编码产物须放在缓存目录。
+只更新研读页用 npm run unit -- 1 pages。制作和复用方式见[增量生产](engineering/pipeline.md)。技术图默认走确定性 Canvas 路径。共享单元优先探测 NVENC，保留 x264 对照和回退。
 
 ## 备份与恢复
+
+当前工作树的严格核对与按历史版本核验分开执行，见[发布差异说明](engineering/production.md)。
 
 - 本地必须另存 out、videos 各集 audio、tools/env.local.json 和原始资料库。对齐模型在 models/faster-whisper-small。共享音效可以用 node tools/tv.mjs sfx 生成。请勿把私有原件或环境配置直接提交到公开仓库。
 - 默认资料根为 ../Raw/AI_Infra/GPU_Architecture，可用 TECHVIDEO_GPU_ARCHIVE 指定。现有学习页相对链接按默认同级布局生成。Windows 批量渲染使用 Chrome、FFmpeg、FFprobe 和 Poppler。实验复测放在独立副本，避免改写原始观测。

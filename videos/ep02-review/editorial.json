@@ -1,0 +1,195 @@
+{
+  "world": {
+    "why": "把上一集的图像变成三维场景中的物体",
+    "source": "Vulkan · Drawing",
+    "subject": [
+      "上一集"
+    ]
+  },
+  "sources": {
+    "why": "区分接口约定、芯片设计与程序写法",
+    "source": "Vulkan · Rasterization / Fermi / GPU Gems 2 §31",
+    "subject": [
+      "图形程序通过图形接口向 GPU 提交顶点和绘制命令"
+    ]
+  },
+  "route2": {
+    "why": "建立输入输出与资源之间的关系",
+    "source": "Vulkan · Graphics Pipelines",
+    "subject": [
+      "图形流水线"
+    ],
+    "term": "图形流水线",
+    "definition": "GPU 生成图像时，前一个步骤的输出为后一个步骤提供输入"
+  },
+  "lens": {
+    "why": "推导远近与投影大小的关系",
+    "source": "Vulkan · Coordinate Transformations / 相似三角形",
+    "subject": [
+      "透视投影"
+    ],
+    "term": "透视投影",
+    "definition": "透视投影把空间中的点映射到一个平面上"
+  },
+  "camera": {
+    "why": "解释相机移动与矩阵运算",
+    "source": "坐标变换 · 齐次坐标推导",
+    "subject": [
+      "相机坐标"
+    ],
+    "term": "相机坐标",
+    "definition": "相机坐标描述一个点相对于相机的位置"
+  },
+  "vertex": {
+    "why": "解释裁剪在除法前的作用",
+    "source": "Vulkan · Vertex Processing / Fixed-Function Vertex Post-Processing",
+    "subject": [
+      "顶点着色器"
+    ],
+    "term": "顶点着色器",
+    "definition": "顶点着色器是 GPU 运行的一段程序"
+  },
+  "sample": {
+    "why": "分开像素范围与覆盖判据",
+    "source": "Vulkan · Sample Locations / Polygon Rasterization",
+    "subject": [
+      "像素是图像中保存颜色的一个小格"
+    ]
+  },
+  "halfplane": {
+    "why": "由高低比较得到不含除法的测试",
+    "source": "Vulkan · Basic Polygon Rasterization / 有向面积推导",
+    "subject": [
+      "边函数"
+    ],
+    "term": "边函数",
+    "definition": "边函数用一个数的正负区分一条有向直线的两侧"
+  },
+  "edge": {
+    "why": "把三个半平面的交集变为覆盖",
+    "source": "Vulkan · Polygon Rasterization",
+    "subject": [
+      "光栅化"
+    ],
+    "term": "光栅化",
+    "definition": "光栅化根据几何图形确定它覆盖的采样位置"
+  },
+  "increment": {
+    "why": "用寄存器和加法器重复计算坐标",
+    "source": "边函数推导 · 教学电路",
+    "subject": [
+      "边函数还可以用来设计一段重复工作的电路"
+    ]
+  },
+  "area": {
+    "why": "通过面积归一化复用边函数",
+    "source": "有向面积与仿射插值推导",
+    "subject": [
+      "重心坐标"
+    ],
+    "term": "重心坐标",
+    "definition": "重心坐标用三个权重描述一个点在三角形里的位置"
+  },
+  "paint": {
+    "why": "从三个顶点得到连续变化的颜色",
+    "source": "Vulkan · Interpolation",
+    "subject": [
+      "插值根据已知位置的数值"
+    ]
+  },
+  "texel": {
+    "why": "区分位置插值和纹素读取",
+    "source": "Vulkan · Image Operations",
+    "subject": [
+      "纹理是供程序按位置读取的数据"
+    ]
+  },
+  "perspective": {
+    "why": "用投影后的实际中点检验插值",
+    "source": "Vulkan · Perspective Interpolation",
+    "subject": [
+      "透视校正"
+    ],
+    "term": "透视校正",
+    "definition": "透视校正要解决的是距离变化引起的插值误差"
+  },
+  "fragment": {
+    "why": "分开候选颜色和已保存颜色",
+    "source": "Vulkan · Fragment Operations",
+    "subject": [
+      "光栅化为可能更新图像的位置生成一份工作"
+    ]
+  },
+  "depthtest": {
+    "why": "交换两次绘制次序检验依赖",
+    "source": "Vulkan · Depth Test / Blending",
+    "subject": [
+      "深度测试能决定不透明表面的遮挡关系"
+    ]
+  },
+  "fixed": {
+    "why": "解释固定算法与可编程资源的分工",
+    "source": "Fermi · Graphics Architecture",
+    "subject": [
+      "覆盖测试在大量三角形上反复执行"
+    ]
+  },
+  "imbalance": {
+    "why": "用两类负载解释资源闲置",
+    "source": "Fermi · Unified Shaders / 资源模型",
+    "subject": [
+      "一个三角形只需要三个顶点"
+    ]
+  },
+  "unified": {
+    "why": "验证共享计算资源的收益与约束",
+    "source": "NVIDIA Fermi · G80",
+    "subject": [
+      "统一着色架构"
+    ],
+    "term": "统一着色架构",
+    "definition": "统一着色架构允许不同的着色程序使用同一组可编程计算资源"
+  },
+  "read_unified": {
+    "why": "用原图验证硬件分工",
+    "source": "NVIDIA Fermi / Ada 白皮书原图",
+    "subject": [
+      "英伟达在费米白皮书中回顾了顶点和像素着色资源的变化"
+    ]
+  },
+  "texture": {
+    "why": "由颜色通道过渡到数值数组",
+    "source": "GPU Gems 2 §31 · Streams",
+    "subject": [
+      "一张纹理可以只保存一个数值通道"
+    ]
+  },
+  "borrow": {
+    "why": "解释早期图形接口的作用和代价",
+    "source": "GPU Gems 2 §31 · Computational Kernels",
+    "subject": [
+      "为了让十次加法都执行"
+    ]
+  },
+  "gather": {
+    "why": "把输出地址约束改写成输入下标",
+    "source": "GPU Gems 2 §31 · Gather and Scatter",
+    "subject": [
+      "分散写入由每个输入决定写往哪里"
+    ]
+  },
+  "cuda": {
+    "why": "说明线程和核函数承担什么工作",
+    "source": "CUDA Programming Guide · Kernels",
+    "subject": [
+      "CUDA 提供了直接描述并行计算的接口"
+    ]
+  },
+  "maps": {
+    "why": "把工作位置交给编译章节",
+    "source": "GPU Gems 2 §31 / CUDA · Vector Addition",
+    "subject": [
+      "回到开始的三角形"
+    ]
+  }
+}

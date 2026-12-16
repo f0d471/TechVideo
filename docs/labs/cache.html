@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EP12 · 同一组为什么会挤满？</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1200px;padding:4vw;background:#f4f0e6;font:17px/1.7 "Microsoft YaHei",sans-serif;color:#152938}
+header{display:flex;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #aaa;padding-bottom:10px}a{color:#175882}h1{font-size:clamp(25px,4vw,44px);margin:22px 0 0}
+button,select{font:inherit;padding:6px 12px;background:#fffdf7;color:inherit;border:1px solid #678;cursor:pointer}button:first-of-type{background:#162d3d;color:white}
+button:disabled{opacity:.5}label{display:inline-block;margin:4px 12px 4px 0}section{padding:16px 0;border-top:1px solid #9fa8a5;margin-top:20px}
+table{width:100%;border-collapse:collapse;background:#fffdf7}th,td{padding:9px;border:1px solid #bbb;text-align:left;font-variant-numeric:tabular-nums}
+td.hot{background:#175882;color:white}output{display:block;font-size:20px;font-weight:bold;min-height:2em;margin:14px 0}.row{overflow:auto}small{color:#526168}
+#trace span{display:inline-block;padding:6px 12px;border:1px solid #9fa8a5;margin:1px}#trace .miss{background:#984424;color:white}#trace .hit{background:#14705e;color:white}#trace .now{outline:3px solid #152938}
+</style>
+<header><b>TECHVIDEO　/　EP12　·　教学模型</b><a href="../guide.html#12">返回课程地图</a></header>
+<h1>五个地址，为什么第二轮仍然读不到缓存？</h1>
+<p>每轮依次访问五个字节地址，共两轮。先预测，再按步观察。每个格子代表一个缓存行，填满后替换最久没用过的那一行。</p>
+<label>容量 <select id="kib"><option>16</option><option selected>32</option><option>64</option></select> KiB</label>
+<label>每行 <select id="bytes"><option>64</option><option selected>128</option></select> B</label>
+<label>路数 <select id="ways"><option>1</option><option>2</option><option selected>4</option><option>8</option></select></label>
+<label>第五个地址 <select id="shift"><option value="0">保持原值</option><option value="1">向后移一行</option></select></label>
+<p id="shape"></p><div id="trace"></div><section>
+<button id="next">下一次读取</button> <button id="back">退一步</button> <button id="end">完成两轮</button> <button id="reset">复位</button>
+<output id="event" aria-live="polite"></output><div id="math"></div>
+<div class="row"><table id="cache"></table></div>
+<p id="stat"></p><small>只列本轮可能访问的组。空格表示无效，蓝色格为本次访问的路。每次读取立即完成，串行处理，初始为空，按低位选组，读缺失分配，真 LRU，无预取与在途合并。</small>
+</section>
+<details><summary>核对默认算例，再做变式</summary>
+<p>32 KiB ÷ 128 B ÷ 4 = 64 组，地址间隔 8192 B，恰好跨过 64 行。五个标签都进组 0。第一个被第五个挤走，下一轮又会挤掉第二个，两轮共 10 次缺失。把第五个地址移到下一行，第二轮便有 5 次命中。</p>
+<p>保持 32 KiB 并改成 8 路。为什么组数减半，命中率却能提高？试着解释基于地址的推导为何不能直接用来宣布某款 GPU 的索引和替换策略。</p></details>
+<script>
+function simulate(kib,bytes,ways,shift,count){
+ const groups=kib*1024/bytes/ways;
+ const addresses=Array.from({length:10},(_,i)=>(i%5)*8192+(i%5===4?shift*bytes:0));
+ const rows=new Map(),log=[];
+ for(const addr of addresses){
+  const group=Math.floor(addr/bytes)%groups;
+  if(!rows.has(group))rows.set(group,Array(ways).fill(null))
+ }
+ for(const addr of addresses.slice(0,count)){
+  const line=Math.floor(addr/bytes),group=line%groups,tag=Math.floor(line/groups),row=rows.get(group);
+  let way=row.findIndex(x=>x?.tag===tag);
+  const hit=way>=0;
+  if(!hit)way=row.indexOf(null);
+  if(way<0)way=row.findIndex(x=>x.used===Math.min(...row.map(y=>y.used)));
+  const removed=!hit?row[way]?.tag:null;
+  row[way]={tag,used:log.length};
+  log.push({addr,group,way,tag,hit,removed,line});
+ }
+ return {groups,addresses,rows,log};
+}
+const el=id=>document.getElementById(id);
+let pos=0;
+function show(n){
+ pos=Math.max(0,Math.min(10,n));
+ const args=['kib','bytes','ways','shift'].map(id=>Number(el(id).value));
+ const {groups,addresses,rows,log}=simulate(...args,pos),e=log.at(-1);
+ el('shape').textContent=groups+' 组　·　行内偏移 '+Math.log2(args[1])+' 位　·　组号 '+Math.log2(groups)+' 位　·　地址间隔 8192 B';
+ el('trace').innerHTML=addresses.map((a,i)=>'<span class="'+(log[i]?(log[i].hit?'hit':'miss'):'')+(i===pos-1?' now':'')+'">'+a+' '+(log[i]?(log[i].hit?'命中':'缺失'):'')+'</span>').join('');
+ el('event').textContent=e?'第 '+pos+' 次读取　'+e.addr+' B　'+(e.hit?'命中':'缺失')+(e.removed!=null?'，替换标签 '+e.removed:''):'缓存为空。先猜第二轮有几次命中。';
+ el('math').textContent=e?'行号 '+e.line+'　组号 '+e.line+' mod '+groups+' = '+e.group+'　标签 ⌊'+e.line+' ÷ '+groups+'⌋ = '+e.tag:'行号 = ⌊地址 ÷ 行大小⌋';
+ el('cache').innerHTML='<tr><th>组号</th>'+Array.from({length:args[2]},(_,j)=>'<th>路 '+j+'</th>').join('')+'</tr>'+[...rows].map(([g,row])=>'<tr><th>'+g+'</th>'+row.map((x,j)=>'<td class="'+(g===e?.group&&j===e?.way?'hot':'')+'">'+(x?'标签 '+x.tag+' · 上次 '+(x.used+1):'—')+'</td>').join('')+'</tr>').join('');
+ const hits=log.filter(x=>x.hit).length;
+ el('stat').textContent='命中 '+hits+'　缺失 '+(pos-hits)+'　命中率 '+(pos?Math.round(hits/pos*100)+'%':'—');
+ el('next').disabled=pos===10;el('back').disabled=!pos;
+}
+el('next').onclick=()=>show(pos+1);el('back').onclick=()=>show(pos-1);el('reset').onclick=()=>show(0);el('end').onclick=()=>show(10);
+for(const s of document.querySelectorAll('select'))s.onchange=()=>show(0);
+show(0);
+</script></html>

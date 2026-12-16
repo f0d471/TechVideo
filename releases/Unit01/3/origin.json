@@ -1,0 +1,12 @@
+{
+  "id": "unit1-03",
+  "mode": "reused",
+  "sha": "9efbbb6f2a4c5dea904c3824b4016fdd68e93b36bde31b28d5ef49d2b06134d8",
+  "origin": {
+    "id": "unit1-03",
+    "mode": "legacy",
+    "sha": "9efbbb6f2a4c5dea904c3824b4016fdd68e93b36bde31b28d5ef49d2b06134d8",
+    "inputs": "9c140b932f70affbed565a3f5566597280265048cd3ceed0e2032868a6d5c43b",
+    "scope": "unit snapshot; exact original build revision unverified"
+  }
+}

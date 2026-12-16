@@ -1,5 +1,5 @@
 import {type Scene,seq} from './model';
-import {c,ink,blue,green,ivory,clay,gray,gold,arrow,rect,center,text,line,poly,dot,tile,bench,label} from './ink';
+import {c,ink,blue,green,ivory,clay,gray,gold,rect,center,text,line,poly,dot,tile,bench,label} from './ink';
 export function postscript(s:Scene){
  const {id,q,t,p}=s;
  if(id==='atlas'){

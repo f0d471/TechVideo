@@ -1,9 +1,9 @@
 import {bench,c,center,clay,gray,green,ink,ivory,blue,gold,grad,rect,line,text,screen,arrow,tile,halftone,poly} from './ink';
 import {seq,smooth,type Scene} from './model';
 import {sampleAt} from '../../unit1-03/model/sim';
-export const units=['','并行的条件','图形与计算','从源码到指令','主机与设备'];
-export const covers=['','谁能先动手？','一幅画，怎样变成一道题？','一行加法的旅程','第十个数'];
-export const straps=['','十次加法，两种依赖关系','从一个三角形到一组线程','从 C++ 走到 GPU 的机器指令','在两次打印之间追踪 57'];
+export const units=['','为什么会有 GPU','图形与计算','从源码到指令','主机与设备'];
+export const covers=['','为什么会有 GPU？','一幅画，怎样变成一道题？','一行加法的旅程','第十个数'];
+export const straps=['','原资料精读 · 16 节点思维导图 · 第一性原理拆解','从一个三角形到一组线程','从 C++ 走到 GPU 的机器指令','在两次打印之间追踪 57'];
 export function opening(s:Scene){
  const p=smooth(s.f/162);
  poly([[0,0],[890,0],[590,1080],[0,1080]],grad(0,0,600,950,'#203947','#102434'));
@@ -50,7 +50,7 @@ export function deck(s:Scene,rows:string[],selected:number,hero:string,detail:st
  text(detail,x,599,38,blue,'left',cap);
  text(footer,x,696,30,gray,'left',cap,500)
 }
-export function vector(s:Scene,n:number,index:number,all=true,out=true){
+export function vector(_s:Scene,n:number,index:number,all=true,out=true){
  const step=Math.min(153,1480/n),x=(i:number)=>1020+(i-(n-1)/2)*step;
  for(const r of seq(3)){
   const y=360+170*r;
