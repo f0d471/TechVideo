@@ -134,12 +134,14 @@ function diagram(k:number,q:number,t:number){
  center(v,a,729,i===q?31:25,i===q?ink:gray,step-5);
  });
 }
-export function desk(ctx:CanvasRenderingContext2D,bg:HTMLImageElement,s:Scene,l:Lesson){
+export function desk(ctx:CanvasRenderingContext2D,bg:HTMLImageElement,s:Scene,l:Lesson,chrome=true){
  init(ctx,bg);c.save();ground();
  const r=l.rows[s.q],p=l.proof[r[0]]!,t=smooth(s.age/56);
- text('GPU   /   0'+s.ep,98,76,25,blue);
- line(301,76,1350,76,'#47555b80',1.4);text(l.type,1822,76,25,gray,'right',445);
- text(l.title,94,159,55,ink,'left',1730);
+ if(chrome){
+  text('GPU   /   0'+s.ep,98,76,25,blue);
+  line(301,76,1350,76,'#47555b80',1.4);text(l.type,1822,76,25,gray,'right',445);
+ }
+ text(l.title,chrome?94:98,chrome?159:125,chrome?55:58,ink,'left',1710);
  if(l.k===11&&s.q===4){
   text('假设只改一处',98,324,34,blue);
   line(98,369,1104,369,gray,1);

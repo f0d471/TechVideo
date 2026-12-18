@@ -4,12 +4,11 @@
 
 本页介绍单集 Remotion 引擎与当前单元共享 Canvas 2D 引擎。共享单元的批量渲染、思维导图导航与发布审计详见[仓库地图](repository-map.md)。
 
-## 0. EP01 标杆与可复用的导航组件 (`videos/_shared/unit1/{cover,mindmap,ink}.ts`)
+## 0. 第一单元审阅标杆与可复用组件 (`videos/ep01-review/` 与 `videos/_shared/review/`)
 
-- **问题与原件**。cover.ts 呈现课题。question.ts 从灰度图的逐点提亮和整体平均追到累加器反馈。CUDA 指南、Hill 与 Marty 论文、ETH 讲义和 Vortex 仓库随对应问题出现。
-- **两级联动思维导图引擎（`mindmap.ts`）**：支持「全集 5 主干 / 16 节点总览」与「当前主干放大聚焦 + 左侧进度轨」两级平滑切换，已完成节点松绿勾选、当前节点高亮连线推进、未讲节点低对比留白。
-- **显式来源身份色标（`ink.ts` `stageBadge()`）**：在画面页眉右侧清晰标明当前节拍处于 `思维导图`、`原资料`、`直觉推演` 或 `核心矛盾`，严格隔离原资料事实与作者直觉拆解。
-- **禁用装饰性 3D 芯片封装**：`ink.ts` 中的 `bench().chip()` 与 `SiliconPackage` 装饰性芯片外壳不再用于新制与翻新剧集，改由真实架构原图与确定性数据/时序模型承担视觉表达。
+- **问题与原件**。`videos/ep01-review/` 从梵高《麦田与柏树》灰度图的逐点提亮与整体求和切入，确立无 AI 腔、透明底黑字字幕与单焦点制图标杆；EP02–04 审阅版由 `videos/_shared/review/` 驱动，开场用紧凑合屏路线带出主线与资料分工，正文原件视图通过 `desk(..., { chrome: false })` 去除旧页眉与冗余色条。
+- **参数化渲染与增量缓存（`tools/catalog.mjs` + `tools/shots.mjs`）**：`review-ep01.mjs` 与 `review-series.mjs` 通过 `TV_CATALOG` JSON 配置直接驱动 `render.mjs`、`sound.mjs`、`release.mjs`、`check-shots.mjs` 与 `check-ep01.mjs`，不再在 `.cache/` 中动态修改脚本源码；`shots.mjs` 对审阅版启用段内相对缓存键并支持并发 FFmpeg NVENC 编码。
+- **禁用装饰性 3D 芯片封装**：`ink.ts` 中的 `bench().chip()`、`objects.ts` 的 `pair()`/`focus()` 与 `SiliconPackage` 装饰性芯片外壳不再用于新制与翻新剧集，改由真实架构原图、平面存储槽位与确定性状态动画承担视觉表达。
 
 ## 1. 可执行对象建模与标准图版 (`videos/<id>/model/` + `defineModelSheet`)
 

@@ -73,3 +73,16 @@ film 会写入当前分集，publish 更新合片，先留回退副本。显式�
 配音前执行 npm run editorial -- ep01-review，其他集替换为对应目录名。检查项和适用范围见[讲稿复核](../quality/narration-review.md)。在新版中，原讲稿完整命中登记摘要才能复现。改动讲稿后需要逐段登记。画面、字幕与图例同时走[视觉复核](../quality/visual-review.md)。
 
 npm run audit:releases 严格比较当前源码和发布时的输入，升级后会报告差异。npm run audit:published 校验存档。Unit01 的旧绘图入口与工具保存在 releases/Unit01/snapshots/pre-editorial.json，绑定整份输入清单的 SHA-256，逐个文件对照旧摘要。另列三个发布后新增文件。Unit02 继续按 Git 版本校验。两种命令均核验实际 MP4、字幕、章节，不更新发布摘要。新版本发布后旧清单不再适用。
+
+## 仅重查画面相同的审阅片段
+
+EP02–04 在已有完整 film 记录，且预期只清理无视觉影响的代码时，可在单次 film 进程设置环境变量 TV_RECHECK=1。先完成配音对齐与 proof。该选项按相同段落和相对帧序列重新绘制每一个计划状态，逐份核对新 JPEG、原 JPEG 及其 SHA-256。任一差异都应中止并取消该选项，改走普通 film。比较通过后，编码器仍会复核编码参数、FFmpeg 版本与片段哈希。performance.json 中 compared 应等于 drawn，reused 单独记录实际复用的编码段数。
+
+请勿把环境变量设为永久默认值。此模式不处理历史正式片、EP01、局部预览或实际改画面的更新。重新合成后仍要执行 check-shots、verify 和浏览器审阅。测试见[比较用例](../../tools/review-reuse.test.mjs)。
+
+
+## 审阅版的资源与验收
+
+读取 [第一单元记录](../production/Unit01-review.md)。共享封面及导图位于 videos/_shared/lecture.ts。画廊用 Three.js 的 PerspectiveCamera 计算投影，Canvas 负责材质、线和文字。几何课堂与相机横移取相同场景数据，动作由配音锚点驱动。输出由逐段缓存组装为 60 fps，静止时复用帧。
+
+完成四集 verify 后执行 node tools/check-lecture.mjs，从 MP4 取样验证纯色封面、提亮和相机运动。按集执行 ./tools/retire-review.ps1 -Episode 2 盘点，核对后追加 -Apply。只删除已验证成片目录对应的旧镜头摘要目录。成片、原件、当前快照、配音和带有未知文件的目录保留。仅在该集停止渲染后执行。

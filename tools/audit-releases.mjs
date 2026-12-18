@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import assert from 'node:assert/strict';
+import env from './env.cjs';
 execFileSync(process.execPath,['tools/coverage.mjs','--check']);
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const stamp = f => new Date(Math.round(f*1000/60)).toISOString().slice(11,23).replace('.',',');
@@ -15,7 +16,7 @@ async function digest(file) {
 }
 async function verify(file, sha, frames, chapters) {
   assert.equal(await digest(file), sha, file);
-  const probe = JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries',
+  const probe = JSON.parse(execFileSync(env.ffprobe,['-v','error','-show_entries',
     'stream=codec_type,nb_frames,r_frame_rate,width,height,duration:chapter=start_time','-of','json',file]));
   const v = probe.streams.find(s => s.codec_type==='video');
   const a = probe.streams.find(s => s.codec_type==='audio');
@@ -24,8 +25,12 @@ async function verify(file, sha, frames, chapters) {
   assert.deepEqual(probe.chapters.map(c=>Math.round(+c.start_time*60)),chapters,file);
   console.log(file, frames, chapters.length, sha.slice(0,12));
 }
-const snapshot=process.argv.find(x=>x.startsWith('--snapshot='))?.slice(11);
-if(snapshot)assert.match(snapshot,/^[12]:[0-9a-f]{40}$/);
+const snapshots=new Map(process.argv.filter(x=>x.startsWith('--snapshot=')).map(x=>{
+ const val=x.slice(11);
+ assert.match(val,/^[12]:[0-9a-f]{40}$/);
+ const [u,rev]=val.split(':');
+ return [Number(u),rev];
+}));
 const changes=[];
 for (const version of [1,2]) {
   process.env.TV_UNIT = String(version);
@@ -47,8 +52,8 @@ for (const version of [1,2]) {
       console.warn('Introduced after publication:',drift);
       continue;
     }
-    if(snapshot?.startsWith(version+':')&&/^(tools|videos)\/[a-zA-Z0-9_./-]+\.(mjs|ts|tsx|py)$/.test(key)&&current[key]&&pinned[key]){
-      const rev=snapshot.split(':')[1];
+    const rev=snapshots.get(version);
+    if(rev&&/^(tools|videos)\/[a-zA-Z0-9_./-]+\.(mjs|ts|tsx|py|json)$/.test(key)&&current[key]&&pinned[key]){
       const file=execFileSync('git',['-c','safe.directory='+process.cwd().replaceAll('\\','/'),'show',rev+':'+key],{encoding:'utf8'});
       assert.ok([file,file.replaceAll('\r\n','\n'),file.replace(/\r?\n/g,'\r\n')].some(t=>createHash('sha256').update(t).digest('hex')===pinned[key]),drift);
       console.warn('Verified historical source; working file changed:',drift,rev);

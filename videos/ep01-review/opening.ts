@@ -1,5 +1,6 @@
+import {treeView} from '../_shared/lecture';
 import {c,line,text,center,ink,blue,clay,gold,gray,green,ivory,sourceFrame,spokenBy,cell,arrow,dot,type Images,type S} from './art';
-import {sections,pixels,prefix,tree} from './model';
+import {pixels,prefix,tree} from './model';
 
 function painting(img:HTMLImageElement,x:number,y:number,h:number){
  c.save();c.shadowColor='#10263742';c.shadowBlur=28;c.shadowOffsetY=15;
@@ -16,14 +17,14 @@ export function intro(s:S,imgs:Images){
    text('为什么需要 GPU？',108,144,75,ink);
    sourceFrame(imgs.allocation,112,244,1696,613);
   }else if(q===1){
-   painting(imgs.painting,104-14*t,91-11*t,795+22*t);
-   text('梵高',1202,326,35,gray);
-   text('麦田与柏树',1197,434,72,ink);
-   text('1889    /    The Met',1202,542,29,blue);
+   painting(imgs.painting,214,100,785);
+   c.save();c.imageSmoothingEnabled=false;
+   c.drawImage(imgs.gray,1030,150,570,670);
+   const r=Math.floor(t*74);if(r)c.drawImage(imgs.bright,0,0,r,87,1030,150,570*r/74,670);c.restore();
   }else{
    text('CPU',115,230,79,blue);text('单项任务的延迟',115,344,41,ink);
    text('GPU',115,578,79,green);text('批量计算的吞吐率',115,692,41,ink);
-   painting(imgs.painting,753,92,792);
+   painting(imgs.painting,999,92,792);
   }
   return;
  }
@@ -38,33 +39,31 @@ export function intro(s:S,imgs:Images){
   });return;
  }
  if(id==='route'){
-  painting(imgs.painting,111,247,557);
-  line(814,525,883,525,blue,3);line(883,265,883,785,blue,3);
-  sections.forEach((v,i)=>{
-   const y=265+i*130,on=i===q||(q===3&&i===4);
-   line(883,y,962,y,blue,3);dot(962,y,on?11:6,on?clay:blue);
-   text(v,1004,y,on?48:40,on?clay:ink,'left',790);
-  });return;
+  treeView(c,s,1);return;
  }
  if(id==='point'){
-  const x=110,y=202,h=686,w=h*1920/1528;
-  painting(q===0?imgs.painting:imgs.gray,x,y,h);
+  const x=240,y=202,h=686,w=h*74/87;
+  c.imageSmoothingEnabled=false;painting(q===0?imgs.painting:imgs.gray,x,y,h);
   if(q===0){
    text('计算 A',1110,346,40,blue);cell(1542,346,252,95,'结果',blue);
    arrow(1282,346,1392,346,blue);arrow(1542,416,1542,587,clay);
    cell(1542,652,252,95,'输入',clay);arrow(1405,652,1282,652,clay);text('计算 B',1110,652,40,clay);
   }else if(q===4){
    c.save();c.beginPath();c.rect(x,y,w*t,h);c.clip();c.drawImage(imgs.bright,x,y,w,h);c.restore();
-   text('数据并行',1110,340,53,blue);text('1920 × 1528',1110,486,55,ink);
+   text('数据并行',1110,340,53,blue);text('74 × 87',1110,486,55,ink);
    text('输出 = min (灰度 + 10, 255)',1110,633,36,ink,'left',690);
   }else{
-   const ax=x+w*.75,ay=y+800*h/1528;
+   const ax=x+w*22.5/74,ay=y+43.5*h/87;
    line(ax,ay,1086,363,clay,3);dot(ax,ay,10,gold);
-   c.save();c.imageSmoothingEnabled=false;c.drawImage(imgs.gray,1437,799,8,3,1086,237,696,261);c.restore();
+   c.save();c.imageSmoothingEnabled=false;c.drawImage(imgs.gray,19,42,8,3,1086,237,696,261);c.restore();
    for(let j=0;j<=8;j++)line(1086+j*87,237,1086+j*87,498,'#ffffff66',1);
    for(let j=0;j<=3;j++)line(1086,237+j*87,1782,237+j*87,'#ffffff66',1);
    for(let j=0;j<(q===3?2:1);j++){
-    cell(1390.5+j*87,367.5,85,85,42+5*j,j?green:blue,36);
+    const lit=j===0?(q>=3||q===2&&spokenBy(s,'五十二',.25)):spokenBy(s,'五十七',.31);
+    const px=1347+j*87;
+    if(lit){c.drawImage(imgs.bright,22+j,43,1,1,px,324,87,87);c.drawImage(imgs.bright,22+j,43,1,1,x+(22+j)*w/74,y+43*h/87,w/74,h/87)}
+    c.strokeStyle=lit?'#ffcb66':'#a6dcff';c.lineWidth=5;c.strokeRect(px,324,87,87);
+    center(String(42+5*j+(lit?10:0)),px+43,368,36,lit?gold:ivory);
    }
    if(q===1){text('8 位灰度',1093,625,48,ink);text('0  黑色                 255  白色',1093,751,35,gray)}
    if(q>=2&&(q===3||spokenBy(s,'五十二',.25)))text('42 + 10 = 52',1101,624,57,blue);
@@ -107,9 +106,4 @@ export function recap(s:S,imgs:Images){
   const y=275+i*214;
   text(a,1080,y,34,gray);text(b,1080,y+77,48,i===Math.min(s.q,2)?clay:ink);
  });
- if(s.q===3){
-  c.beginPath();c.moveTo(273,644);c.lineTo(620,335);c.lineTo(813,622);c.closePath();
-  c.fillStyle='#ffc04544';c.fill();c.strokeStyle=gold;c.lineWidth=4;c.stroke();
-  for(const [x,y] of [[273,644],[620,335],[813,622]])dot(x,y,10,gold);
- }
 }

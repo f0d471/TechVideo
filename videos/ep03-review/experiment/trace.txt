@@ -1,0 +1,105 @@
+g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+Copyright (C) 2025 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+unsigned add(unsigned a, unsigned b) { return a + b; }
+	.file	"add.cpp"
+	.intel_syntax noprefix
+	.text
+	.globl	_Z3addjj
+	.type	_Z3addjj, @function
+_Z3addjj:
+.LFB0:
+	.cfi_startproc
+	endbr64
+	push	rbp
+	.cfi_def_cfa_offset 16
+	.cfi_offset 6, -16
+	mov	rbp, rsp
+	.cfi_def_cfa_register 6
+	mov	DWORD PTR -4[rbp], edi
+	mov	DWORD PTR -8[rbp], esi
+	mov	edx, DWORD PTR -4[rbp]
+	mov	eax, DWORD PTR -8[rbp]
+	add	eax, edx
+	pop	rbp
+	.cfi_def_cfa 7, 8
+	ret
+	.cfi_endproc
+.LFE0:
+	.size	_Z3addjj, .-_Z3addjj
+	.ident	"GCC: (Ubuntu 15.2.0-16ubuntu1) 15.2.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:
+
+/tmp/tmp.X11EKd6o2Z/main.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <main>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	be 14 00 00 00       	mov    esi,0x14
+   d:	bf 0a 00 00 00       	mov    edi,0xa
+  12:	e8 00 00 00 00       	call   17 <main+0x17>
+			13: R_X86_64_PLT32	add(unsigned int, unsigned int)-0x4
+  17:	89 c2                	mov    edx,eax
+  19:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 20 <main+0x20>
+			1c: R_X86_64_PC32	.rodata-0x4
+  20:	89 d6                	mov    esi,edx
+  22:	48 89 c7             	mov    rdi,rax
+  25:	b8 00 00 00 00       	mov    eax,0x0
+  2a:	e8 00 00 00 00       	call   2f <main+0x2f>
+			2b: R_X86_64_PLT32	printf-0x4
+  2f:	b8 00 00 00 00       	mov    eax,0x0
+  34:	5d                   	pop    rbp
+  35:	c3                   	ret
+
+/tmp/tmp.X11EKd6o2Z/add.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <add(unsigned int, unsigned int)>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	55                   	push   rbp
+   5:	48 89 e5             	mov    rbp,rsp
+   8:	89 7d fc             	mov    DWORD PTR [rbp-0x4],edi
+   b:	89 75 f8             	mov    DWORD PTR [rbp-0x8],esi
+   e:	8b 55 fc             	mov    edx,DWORD PTR [rbp-0x4]
+  11:	8b 45 f8             	mov    eax,DWORD PTR [rbp-0x8]
+  14:	01 d0                	add    eax,edx
+  16:	5d                   	pop    rbp
+  17:	c3                   	ret
+0000000000001149 <main>:
+    1149:	f3 0f 1e fa          	endbr64
+    114d:	55                   	push   rbp
+    114e:	48 89 e5             	mov    rbp,rsp
+    1151:	be 14 00 00 00       	mov    esi,0x14
+    1156:	bf 0a 00 00 00       	mov    edi,0xa
+    115b:	e8 1f 00 00 00       	call   117f <add(unsigned int, unsigned int)>
+    1160:	89 c2                	mov    edx,eax
+    1162:	48 8d 05 9b 0e 00 00 	lea    rax,[rip+0xe9b]        # 2004 <_IO_stdin_used+0x4>
+    1169:	89 d6                	mov    esi,edx
+    116b:	48 89 c7             	mov    rdi,rax
+    116e:	b8 00 00 00 00       	mov    eax,0x0
+    1173:	e8 d8 fe ff ff       	call   1050 <printf@plt>
+30

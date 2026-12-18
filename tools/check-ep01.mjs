@@ -2,14 +2,17 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {hash} from './shots.mjs';
-const base='out/Review/EP01/',dir='videos/ep01-review/';
+const epNum=Number(process.argv[2]||1);
+const ep='EP'+String(epNum).padStart(2,'0');
+const id='ep'+String(epNum).padStart(2,'0')+'-review';
+const base='out/Review/'+ep+'/',dir='videos/'+id+'/';
 const read=f=>JSON.parse(fs.readFileSync(f));
 const info=read(base+'probe.json'),m=read(dir+'build/manifest.json');
 assert.equal(info.sha,hash(fs.readFileSync(info.file)));
 const stamp=f=>new Date(Math.round(f*1000/60)).toISOString().slice(11,23).replace('.',',');
 const captions=m.segments.flatMap(s=>s.captions);
 const srt=captions.map((c,i)=>[i+1,stamp(c.startFrame)+' --> '+stamp(c.endFrame),c.text].join('\n')).join('\n\n');
-assert.equal(fs.readFileSync(base+'EP01.srt','utf8').trim().replaceAll('\r',''),srt);
+assert.equal(fs.readFileSync(base+ep+'.srt','utf8').trim().replaceAll('\r',''),srt);
 const page=fs.readFileSync(base+'index.html','utf8');
 const menu=JSON.parse(page.split('const segments=')[1].split(';\nconst el=')[0]);
 assert.equal(menu.length,m.segments.length);
@@ -42,7 +45,7 @@ for(const [i,s] of m.segments.entries()){
   windows.push({id:s.id,part,lag,score});
  }
 }
-const samples=read('.cache/ep01-review/1/quality.json');
+const samples=read('.cache/'+id+'/'+epNum+'/quality.json');
 const summary={hash:info.sha,chapters:menu.length,captions:captions.length,windows:windows.length,maxLagSamples12k:Math.max(...windows.map(w=>Math.abs(w.lag))),minCorrelation:Math.min(...windows.map(w=>w.score)),samples:samples.length,minSSIM:Math.min(...samples.map(w=>w.ssim)),meanSSIM:samples.reduce((sum,w)=>sum+w.ssim,0)/samples.length};
 fs.writeFileSync(base+'review.json',JSON.stringify({summary,windows,samples},null,2));
 console.log(summary);

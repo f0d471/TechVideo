@@ -1,3 +1,4 @@
+import {plate} from '../_shared/lecture';
 import {state,smooth} from '../_shared/unit1/model';
 import {init,ground,finish,heading,caption,type Images} from './art';
 import {intro,recap} from './opening';
@@ -14,6 +15,7 @@ function frames(m:VideoManifest){
    for(let k=0;k<=anim&&k<len;k+=4)result.add(v+k);
    if((s.id==='sum'&&i===2)||(s.id==="chain"&&i===1)||(s.id==="race"&&i===2))for(let k=0;k<len;k+=4)result.add(v+k);
   }
+  if(!s.k)result.add(210);
   for(const c of seg.captions??[]){result.add(c.startFrame);result.add(c.endFrame)}
  }
  return [...result].filter(f=>f<m.totalFrames).sort((a,b)=>a-b);
@@ -56,11 +58,11 @@ async function main(){
   if(s.k!==0)heading(s);
   ctx.save();
   if(s.k!==0){ctx.globalAlpha=.86+.14*s.t;ctx.translate(0,12*(1-s.t))}
-  if(s.k<=5)intro(s,imgs);
+  if(f<210)plate(ctx,s,1);else if(s.k<=5)intro(s,imgs);
   else if(s.k<=12)machines(s,imgs);
   else if(s.id==='answer')recap(s,imgs);
   else limits(s,imgs);
-  ctx.restore();finish();caption(s);ctx.restore();
+  ctx.restore();if(f>=210){finish();caption(s)};ctx.restore();
   const blob=await new Promise<Blob>((yes,no)=>canvas.toBlob(b=>b?yes(b):no(Error('JPEG')),'image/jpeg',.97));
   await send;
   send=(async()=>{const r=await fetch('/frame/'+f,{method:'POST',body:blob});if(!r.ok)throw Error('Frame '+f)})();

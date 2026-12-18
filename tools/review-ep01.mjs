@@ -11,17 +11,17 @@ const read=f=>JSON.parse(fs.readFileSync(f));
 fs.mkdirSync(engine,{recursive:true});
 if(action==='prepare'||!fs.existsSync(media)){
  const paper={};
- const file=base+'/436535.jpg';
- assert.equal((await import('node:crypto')).createHash('sha256').update(fs.readFileSync(file)).digest('hex'),'b46d02a42fd3bb13b022cefc5beaa997b1d7a28cd7b53e4413d940aa0dc4014d');
+ const file=base+'/vermeer.jpg';
+ assert.equal((await import('node:crypto')).createHash('sha256').update(fs.readFileSync(file)).digest('hex'),'5c67611e0c95bd1dfb3fbdb6b7faca77bbadd09256237cc744431d5e1d7ddc3e');
  const convert=args=>execFileSync('ffmpeg',['-loglevel','error','-i',file,...args],{maxBuffer:12e6});
- const raw=convert(['-vf','scale=1920:-1,format=gray','-f','rawvideo','-']);
- assert.equal(raw.length,1920*1528);
- const pos=800*1920+1440;
+ const raw=convert(['-vf','scale=74:87,format=gray','-f','rawvideo','-']);
+ assert.equal(raw.length,74*87);
+ const pos=43*74+22;
  assert.deepEqual([...raw.subarray(pos,pos+2)],[42,47]);
  paper.painting='data:image/jpeg;base64,'+fs.readFileSync(file).toString('base64');
  for(const name of ['gray','bright']){
   if(name==='bright')for(let i=0;i<raw.length;i++)raw[i]=Math.min(255,raw[i]+10);
-  paper[name]='data:image/png;base64,'+execFileSync('ffmpeg',['-loglevel','error','-f','rawvideo','-pix_fmt','gray','-s','1920x1528','-i','-','-f','image2pipe','-vcodec','png','-'],{input:raw,maxBuffer:6e6}).toString('base64');
+  paper[name]='data:image/png;base64,'+execFileSync('ffmpeg',['-loglevel','error','-f','rawvideo','-pix_fmt','gray','-s','74x87','-i','-','-f','image2pipe','-vcodec','png','-'],{input:raw,maxBuffer:6e6}).toString('base64');
  }
  for(const [key,ref,p,crop] of [
   ['cuda','cuda',1],['hill','hill',1],['eth','eth',1],
@@ -65,26 +65,19 @@ if(boards){
 for(const s of m.segments)s.endFrame=s.startFrame+s.durationFrames;
 const cache=boards?'.cache/ep01-boards':'.cache/ep01-review';
 const out='out/Review/EP01';
-fs.writeFileSync(engine+'/catalog-'+action+'.mjs',`import fs from 'node:fs';
-export const second=false,cache='${cache}',out='${out}',episodeId=()=>'${id}';
-export const edition=()=>JSON.parse(fs.readFileSync('${engine}/${action}.json'));
-export const evidence=()=>JSON.parse(fs.readFileSync('${media}'));`);
-fs.writeFileSync(engine+'/'+action+'.json',JSON.stringify(m));
-for(const name of ['encoding.mjs','shots.mjs','env.cjs'])fs.copyFileSync('tools/'+name,engine+'/'+name);
-const tool=['proof','boards','film'].includes(action)?'render':action;
-let code=fs.readFileSync('tools/'+tool+'.mjs','utf8').replace('./catalog.mjs','./catalog-'+action+'.mjs');
-if(tool==='render'){
- assert(code.includes('videos/_shared/unit1/export.ts'));
- code=code.replace('videos/_shared/unit1/export.ts',base+'/export.ts');
-}
-fs.writeFileSync(engine+'/'+tool+'-'+action+'.mjs',code);
 const root=cache+'/1';
-const fingerprint=()=>hash([...fs.globSync(base+'/*.ts'),base+'/script.json',base+'/436535.jpg',base+'/build/manifest.json',media,'videos/_shared/caption.ts','videos/_shared/unit1/ink.ts','videos/_shared/unit1/model.ts','tools/render.mjs','tools/encoding.mjs','tools/shots.mjs'].sort().map(f=>hash(fs.readFileSync(f))).join(''));
+fs.mkdirSync(root,{recursive:true});
+const manifestPath=root+'/'+action+'-manifest.json';
+const catalogPath=root+'/'+action+'-catalog.json';
+fs.writeFileSync(manifestPath,JSON.stringify(m));
+fs.writeFileSync(catalogPath,JSON.stringify({second:false,unit:1,episodes:[1],label:'EP01',cache,out,id,manifest:manifestPath,media,entry:base+'/export.ts',title:script.title}));
+const tool=['proof','boards','film'].includes(action)?'render':action;
+const fingerprint=()=>hash([...fs.globSync(base+'/*.ts'),base+'/script.json',base+'/vermeer.jpg',base+'/build/manifest.json',media,'videos/_shared/lecture.ts','videos/_shared/caption.ts','videos/_shared/unit1/ink.ts','videos/_shared/unit1/model.ts','tools/catalog.mjs','tools/render.mjs','tools/encoding.mjs','tools/shots.mjs'].sort().map(f=>hash(fs.readFileSync(f))).join(''));
 if(action==='release'){
  assert.equal(fs.readFileSync(root+'/inputs.sha','utf8'),fingerprint());
  execFileSync(process.execPath,['tools/review-ep01.mjs','sound'],{stdio:'inherit'});
 }
-execFileSync(process.execPath,[engine+'/'+tool+'-'+action+'.mjs','1',...(tool==='render'?[action==='film'?'film':'proof']:[])],{stdio:'inherit',env:{...process.env,TV_SHOT:'',TV_CANVAS:'cpu'}});
+execFileSync(process.execPath,['tools/'+tool+'.mjs','1',...(tool==='render'?[action==='film'?'film':'proof']:[])],{stdio:'inherit',env:{...process.env,TV_CATALOG:catalogPath,TV_SHOT:'',TV_CANVAS:'cpu'}});
 if(action==='film')fs.writeFileSync(root+'/inputs.sha',fingerprint());
 if(action==='release'){
  fs.copyFileSync(base+'/build/captions.srt',out+'/EP01.srt');
@@ -98,6 +91,6 @@ if(action==='release'){
  const why=m.segments.map(s=>read(base+'/editorial.json')[s.id].why);
  assert.equal(why.length,m.segments.length);
  const data=m.segments.map((s,i)=>({start:s.startFrame/60,title:s.title,text:script.segments[i].text,why:why[i]}));
- const page=fs.readFileSync('tools/ep01-screening.html','utf8').replace('/*CHAPTERS*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'));
+ const page=fs.readFileSync('tools/ep01-screening.html','utf8').replace('@VIDEO@','01-'+script.title+'.mp4').replace('/*CHAPTERS*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'));
  fs.writeFileSync(out+'/index.html',page);
 }

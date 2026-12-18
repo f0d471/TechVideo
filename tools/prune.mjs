@@ -6,7 +6,7 @@ const keep=new Set();
 const read=f=>JSON.parse(fs.readFileSync(f));
 const root='.cache/shots';
 const age=30*24*3600*1000;
-for(const p of ['releases/Unit0?/?/origin.json','.cache/Unit0?/?/{film,preview}/performance.json']){
+for(const p of ['releases/Unit0?/?/origin.json','.cache/Unit0?/?/{film,preview}/performance.json','.cache/ep*-review/*/{film,preview}/performance.json']){
  for(const f of fs.globSync(p)){
   const meta=read(f);
   for(const s of (meta.origin??meta).shots??[])keep.add(s.id);
@@ -15,7 +15,7 @@ for(const p of ['releases/Unit0?/?/origin.json','.cache/Unit0?/?/{film,preview}/
 let bytes=0,count=0;
 const safe=d=>fs.realpathSync(d)===path.resolve(d)&&!fs.lstatSync(d).isSymbolicLink();
 if(fs.existsSync(root)&&safe(root))for(const episode of fs.readdirSync(root)){
- if(!/^unit[12]-0[1-9]$/.test(episode))continue;
+ if(!/^(?:unit[12]-0[1-9]|ep\d{2}-review)$/.test(episode))continue;
  const dir=root+'/'+episode;
  if(!safe(dir))continue;
  for(const id of fs.readdirSync(dir)){

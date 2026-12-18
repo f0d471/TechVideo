@@ -1,0 +1,13 @@
+[
+  {
+    "id": "U1-PEARL",
+    "author": "Johannes Vermeer",
+    "title": "Girl with a Pearl Earring",
+    "license": "public-domain",
+    "reference": "https://www.mauritshuis.nl/en/our-collection/artworks/670-girl-with-a-pearl-earring/",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/1665_Girl_with_a_Pearl_Earring.jpg",
+    "scope": "EP01 灰度采样、EP02 画廊贴图",
+    "local": "vermeer.jpg",
+    "sha256": "5c67611e0c95bd1dfb3fbdb6b7faca77bbadd09256237cc744431d5e1d7ddc3e"
+  }
+]

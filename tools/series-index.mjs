@@ -5,16 +5,18 @@ const read=f=>JSON.parse(fs.readFileSync(f));
 const out='out/Review/';
 const items=[];
 for(const [i,poster,title,description] of [
- [1,9614,'为什么需要 GPU？','从梵高的画出发，比较像素提亮和累加。'],
- [2,36677,'GPU 怎样生成一幅图像？','移动采样点，观察三角形覆盖和颜色权重。'],
- [3,29607,'一行加法怎样在 GPU 上执行？','拆解 01 D0，改变输入和结果寄存器。'],
- [4,33793,'CPU 怎样获得 GPU 的计算结果？','修改回传范围，检查第十个数的四个字节。']
+ [1,0,'为什么需要 GPU','比较维米尔画作的逐点提亮与累加。'],
+ [2,0,'GPU 的架构演进','从画廊里的四个顶点到统一着色与矩阵运算。'],
+ [3,0,'从 C++ 到 CUDA','拆开指令字节，追踪两种目标的编译和执行。'],
+ [4,0,'异构存储与任务执行','沿着第十个结果检查复制范围与完成时机。']
 ]){
  const ep='EP0'+i,root=out+ep+'/',r=read(root+'review.json').summary,p=read(root+'probe.json');
  assert.equal(r.hash,p.sha);
  assert.equal(hash(fs.readFileSync(p.file)),r.hash);
  const dir=out+ep+'/frames/';
- const frames=fs.readdirSync(dir).filter(f=>/^\d+\.jpg$/.test(f)).map(f=>Number.parseInt(f)).sort((a,b)=>Math.abs(a-poster)-Math.abs(b-poster));
+ const focus=poster;
+ assert(Number.isFinite(focus));
+ const frames=fs.readdirSync(dir).filter(f=>/^\d+\.jpg$/.test(f)).map(f=>Number.parseInt(f)).sort((a,b)=>Math.abs(a-focus)-Math.abs(b-focus));
  assert(frames.length);
  if(i>1){
   const html=fs.readFileSync(root+'index.html','utf8');

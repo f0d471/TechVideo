@@ -9,8 +9,8 @@ TechVideo/
 ├── README.md · AGENTS.md            观看入口与制作规范
 ├── package.json · package-lock.json  npm 命令和锁定依赖
 ├── remotion.config.js               Studio 入口、静态目录和浏览器配置
-├── config/                          tsconfig.json、skills-lock.json
-├── docs/                            课程表、制作说明、知识来源和工作流
+├── config/                          tsconfig.json、skills-lock.json、editorial 审稿规则
+├── docs/                            课程表、制作说明、知识来源、第一单元审阅设计书与工作流
 ├── src/core/                        时间轴、摄影、版式、声音、图版、测试
 ├── videos/
 │   ├── registry.ts                  九集正片和九套对象图版
@@ -18,15 +18,18 @@ TechVideo/
 │   ├── _shared/
 │   │   ├── sfx/                     通用音效
 │   │   ├── media/                   根据原件生成的画面素材，可重建
+│   │   ├── review/                  EP02–04 审阅版共用绘制与纯函数模型
 │   │   ├── unit1/                   公共绘图、投影、映射、资料索引与精读
 │   │   │   └── depth/               硬件推导、实验程序和测量记录
 │   │   └── unit2/                   派发、线程束、发射、分支、操作数模型
 │   │       └── refs/                CUDA、反汇编、向量与 RTL 实验
-│   ├── unit1-01…04/                 各集唯一讲稿、音频、时轴和场景选择
-│   └── unit2-05…09/                 各集唯一讲稿、音频和时轴
-├── tools/                           制作、合成、审计与测试工具
-├── releases/Unit01、Unit02/          发布哈希、帧表、章节和对齐报告
-├── out/Unit01、Unit02/               最终分集、连续片、字幕、播放器和配套资料
+│   ├── ep01-review…ep04-review/     第一单元最新独立审阅版讲稿、editorial.json、配音与时轴
+│   ├── unit1-01…04/                 历史正式发布版第一单元讲稿、音频、时轴和场景选择
+│   └── unit2-05…09/                 第二单元各集讲稿、音频和时轴
+├── tools/                           制作、审阅、合成、审计与测试工具
+├── releases/Unit01、Unit02/          正式发布哈希、帧表、章节和对齐报告
+├── out/Review/                      第一单元最新四集审阅成片、分镜与交互实验页
+├── out/Unit01、Unit02/               历史正式分集、连续片、字幕、播放器和配套资料
 ├── .cache/                          可再生中间文件，渲染时创建
 ├── models/                          本地语音识别模型
 ├── node_modules/                    可通过 npm ci 恢复的依赖

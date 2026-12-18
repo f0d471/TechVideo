@@ -1,224 +1,325 @@
 {
   "start4": {
-    "why": "从上集的存储指令追到第一次主机读取",
+    "why": "从上集的存储指令追到第一次主机读取的 8 个 F 现象",
     "source": "observe.cu · vecAdd / measured.txt",
     "subject": [
-      "上一集"
-    ]
-  },
-  "sources": {
-    "why": "分清接口、状态推导和设备测量",
-    "source": "CUDA Runtime API · Memory Management / observe.cu / Vortex",
-    "subject": [
-      "我们使用这台笔记本上保存的 CUDA 程序和运行记录"
+      "GPU",
+      "CPU",
+      "设备数组",
+      "主机结果数组"
     ]
   },
   "route4": {
-    "why": "把位置、次序和代价放在同一条路径上",
-    "source": "CUDA Programming Guide · Heterogeneous Programming",
+    "why": "存储归属、执行次序与复用",
+    "source": "CUDA runtime",
     "subject": [
-      "这台电脑的 CPU 在主机上运行程序"
+      "运行程序的 C"
     ]
   },
   "reserve": {
-    "why": "解释保护位置为何有确定的旧值",
+    "why": "区分数组容量与有效长度并解释保护位置旧值",
     "source": "observe.cu · a,b,result / n=8,10",
     "subject": [
-      "数组容量表示已经准备好的存储可以容纳多少个元素"
-    ]
+      "数组容量",
+      "有效长度"
+    ],
+    "introduce": {
+      "数组容量": "已准备好的存储最多能容纳多少个元素",
+      "有效长度": "本轮运算实际要求处理的元素个数"
+    }
   },
   "location": {
-    "why": "用字节区间精确确定复制边界",
+    "why": "用字节区间精确确定第十项 36–39 B 复制边界",
     "source": "observe.cu · sizeof / observed.sass.txt",
     "subject": [
-      "这里的内存按字节编址"
-    ]
+      "地址",
+      "字节",
+      "偏移"
+    ],
+    "term": "地址",
+    "definition": "相邻两个字节的地址相差一"
   },
   "address": {
-    "why": "区分指针变量、地址值和存储对象",
+    "why": "区分指针变量、取地址符与设备内存分配",
     "source": "observe.cu · cudaMalloc / CUDA Runtime",
     "subject": [
-      "指针是保存地址的变量"
+      "指针",
+      "cudaMalloc",
+      "设备存储"
+    ],
+    "term": "指针",
+    "definition": "保存地址的变量"
+  },
+  "pointers": {
+    "why": "沿着两次调用分辨变量与存储",
+    "source": "observe.cu L12–17 / CUDA Runtime Memory Management",
+    "subject": [
+      "把这段程序"
     ]
   },
   "route": {
-    "why": "把调用参数逐一对应到两侧存储",
+    "why": "把 cudaMemcpy 四个参数逐一对应到两侧存储",
     "source": "observe.cu · cudaMemcpyHostToDevice",
     "subject": [
-      "数据复制函数根据两个地址和一个长度"
+      "cudaMemcpy",
+      "目的地址",
+      "设备指针"
     ]
   },
   "access": {
-    "why": "说明地址与访问能力之间的关系",
+    "why": "说明地址映射与本机 pageableMemoryAccess=0 约束",
     "source": "measured.txt · pageableMemoryAccess / CUDA Best Practices",
     "subject": [
-      "一个处理器要访问某个地址"
+      "地址映射",
+      "可分页主机内存",
+      "统一内存"
     ]
   },
   "first": {
-    "why": "建立主机旧值来源",
+    "why": "建立第一轮 n=8 与 0xFF 哨兵标记的主机旧值来源",
     "source": "observe.cu · cudaMemset / measured.txt · n=8",
     "subject": [
-      "第一轮计算"
-    ],
-    "term": "第一轮计算",
-    "definition": "第一轮计算前，设备内存填充函数把输出区每一个字节都设成十六进制的两个 F"
+      "设备内存填充函数",
+      "标记",
+      "主机"
+    ]
   },
   "second": {
-    "why": "用谓词解释设备变化和保护值",
+    "why": "用谓词解释第二轮 n=10 设备变化和末尾保护值",
     "source": "observe.cu · n=10 / observed.sass.txt",
     "subject": [
-      "第二轮先把设备输出区重新填满相同的标记"
+      "设备数组",
+      "主机结果数组",
+      "存储指令"
     ]
   },
   "wait": {
-    "why": "区分计算完成与目标数组改变",
+    "why": "区分设备同步确认计算完成与主机目标数组未变",
     "source": "CUDA Runtime · cudaDeviceSynchronize / measured.txt",
     "subject": [
-      "设备同步"
+      "设备同步",
+      "主机结果数组"
     ],
     "term": "设备同步",
-    "definition": "设备同步函数让调用它的主机线程等待此前提交的设备工作完成"
+    "definition": "让调用它的主机线程等待此前提交的设备工作完成"
   },
   "copy": {
-    "why": "定位主机可以安全读取的时刻",
+    "why": "定位同步 D2H 返回后主机安全读到 00000039 的时刻",
     "source": "observe.cu · cudaMemcpyDeviceToHost / measured.txt",
     "subject": [
-      "这次调用把数据从设备复制回主机"
+      "同步复制",
+      "主机结果数组",
+      "设备输出"
     ]
   },
   "read_wait": {
-    "why": "预测修改复制字节数的结果",
+    "why": "通过 36 B 与 40 B 对比及小端序预测部分复制结果",
     "source": "observe.cu · 两轮循环与终端记录",
     "subject": [
-      "我们在源文件里找到三处决定结果的操作"
+      "复制长度",
+      "小端序",
+      "偏移"
+    ]
+  },
+  "partial": {
+    "why": "按小端序逐字节核对五次独立读数",
+    "source": "tools/series-lab.py · docs/production/series-lab.txt · D2H 36–40 B",
+    "subject": [
+      "小端序"
     ]
   },
   "ordering": {
-    "why": "找出计算、回传和使用之间的必需顺序",
+    "why": "用 CUDA 流内顺序与事件梳理计算、回传与读取先后",
     "source": "CUDA Runtime API · Synchronization Behavior",
     "subject": [
-      "CUDA 流是一列按顺序执行的操作"
-    ]
+      "CUDA 流",
+      "事件"
+    ],
+    "term": "CUDA 流",
+    "definition": "一列按顺序执行的操作",
+    "introduce": {
+      "事件": "标记流中某个位置的工作进度"
+    }
   },
   "streams2": {
-    "why": "通过移动事件位置构造顺序反例",
+    "why": "通过正反事件位置构造跨流同步依赖",
     "source": "CUDA Runtime · Events / Stream Management",
     "subject": [
-      "把核函数交给计算流"
+      "计算流",
+      "复制流",
+      "事件"
     ]
   },
   "control": {
-    "why": "从数据地址转向工作描述",
+    "why": "从数据搬运转向命令描述与队列解耦",
     "source": "Vortex · command processor / CUDA · Execution Configuration",
     "subject": [
-      "启动一次加法时"
-    ]
+      "队列",
+      "控制信息",
+      "队尾"
+    ],
+    "term": "队列",
+    "definition": "暂时保存待处理命令的空间"
   },
   "ring": {
-    "why": "用计数器说明可见范围和回绕",
+    "why": "用八槽模型说明累计计数、取余回绕与满队反压",
     "source": "Vortex · queue model",
     "subject": [
-      "环形队列"
+      "环形队列",
+      "队头",
+      "队尾"
     ],
     "term": "环形队列",
-    "definition": "环形队列循环使用固定大小的存储"
+    "definition": "循环复用的环形队列"
   },
   "bytes": {
-    "why": "把八格模型换成真实存储粒度",
+    "why": "把八格模型换成 Vortex 64 KiB 环与 64 B 命令行粒度",
     "source": "Vortex · runtime ring / VX_cp_fetch.sv",
     "subject": [
-      "沃泰克斯这份实现使用六万五千五百三十六字节的环形区域"
+      "Vortex",
+      "命令行",
+      "字节偏移"
     ]
   },
   "read_control": {
-    "why": "辨认暂存与正式生效两个硬件状态",
+    "why": "辨认 0x20 低半暂存与 0x24 高半提交并声明开源参考边界",
     "source": "Vortex · release fence / register offsets 0x20,0x24",
     "subject": [
-      "现在看开源工程的代码"
+      "Vortex",
+      "暂存寄存器",
+      "完整队尾"
     ]
   },
   "bus": {
-    "why": "解释复制工作具体由谁执行",
+    "why": "解释 PCIe 与 DMA 复制引擎如何解放 CPU",
     "source": "CUDA Best Practices · Data Transfer / PCIe",
     "subject": [
+      "PCIe",
+      "DMA",
       "直接内存访问"
     ],
-    "term": "直接内存访问",
-    "definition": "我们再回到独立显卡"
+    "introduce": {
+      "直接内存访问": "设备自主访问内存的机制叫直接内存访问"
+    }
+  },
+  "returns": {
+    "why": "辨别暂存完成、设备可用和主机可读",
+    "source": "CUDA Runtime API · API synchronization behavior §Memcpy",
+    "subject": [
+      "有了中间缓"
+    ]
   },
   "devices": {
-    "why": "比较本地性与共享系统存储",
+    "why": "比较独显显存、HBM3 封装与移动端共享内存/分块暂存",
     "source": "NVIDIA Hopper / Arm Mali · Tile Based Rendering",
     "subject": [
-      "设备可以反复使用本地数据"
+      "显存",
+      "高带宽内存",
+      "Arm"
+    ]
+  },
+  "tileReuse": {
+    "why": "对照相同像素的局部读改写和接口字节",
+    "source": "Arm Mali · Tile Based Rendering / EP02 线性混合算例",
+    "subject": [
+      "像素"
     ]
   },
   "scale": {
-    "why": "把单次结果变为下一轮输入",
+    "why": "扩大至四百万元素八步迭代建立驻留对照问题",
     "source": "observe.cu · N=4000000 K=8",
     "subject": [
-      "我们把数组长度扩大到四百万"
+      "数组",
+      "核函数",
+      "中间数据"
     ]
   },
   "volume": {
-    "why": "逐次计算请求字节数",
+    "why": "核算 384 MB 与 48 MB 两种方案的复制请求量",
     "source": "observe.cu · bytes / swap",
     "subject": [
-      "每个整数四字节"
+      "传输量",
+      "复制函数"
     ]
   },
   "pins": {
-    "why": "排除不同主机缓冲区的影响",
+    "why": "解释锁页内存稳定 DMA 映射并控制计时变量",
     "source": "CUDA Best Practices · Pinned Memory",
     "subject": [
-      "锁页内存"
+      "锁页内存",
+      "物理页面",
+      "DMA"
     ],
     "term": "锁页内存",
-    "definition": "锁页内存让系统在指定期间保留对应的物理页面，便于设备进行数据传输"
+    "definition": "让系统在指定期间保留对应的物理页面"
   },
   "measure": {
-    "why": "对照同一轮实测的两种实现",
+    "why": "对照同一轮双方案实测中位数 35.97 ms 与 5.82 ms",
     "source": "measured.txt · median_ms",
     "subject": [
-      "这组结果来自笔记本版英伟达四零六零显卡"
+      "中位数",
+      "设备",
+      "加速"
     ]
   },
   "read_measure": {
-    "why": "用指针交换解释为什么不必复制",
+    "why": "用循环末尾指针交换解释零搬运设备驻留",
     "source": "CUDA Best Practices · Data Transfer / observe.cu:37–48",
     "subject": [
-      "英伟达的最佳实践指南建议尽量让中间数据留在设备上"
+      "指针交换",
+      "设备",
+      "固定输入"
     ]
   },
   "three": {
-    "why": "用同一轮测量分离两类改动",
+    "why": "用同轮三方案实验分离固定输入与中间往返两类传输",
     "source": "depth/scan.cu / samples.txt · 4000000 × 8",
     "subject": [
-      "第二份实验同时运行三种程序"
+      "传输量",
+      "固定输入",
+      "中位数"
     ]
   },
   "sweep": {
-    "why": "通过一步对照检查固定开销",
+    "why": "通过 1/4/8 步与 40k 规模检查固定启动开销与波动",
     "source": "depth/samples.txt · 1,4,8 steps",
     "subject": [
-      "把连续更新改成一步"
+      "计算规模",
+      "中位数",
+      "准备时间"
     ]
   },
   "traffic": {
-    "why": "解释带宽倍数和程序收益的差异",
+    "why": "用 25 vs 1000 GB/s 数值模型结合串行比例解释总时间",
     "source": "传输时间下界 · EP01 串行比例",
     "subject": [
-      "带宽与总时间"
-    ],
-    "term": "带宽与总时间",
-    "definition": "我们用一个数值模型解释带宽与总时间的关系"
+      "带宽",
+      "总时间",
+      "串行比例"
+    ]
   },
   "close": {
-    "why": "从结果位置转向线程组织",
-    "source": "observe.cu / EP05 · 线程派发",
+    "why": "依据下一次使用位置选择传输时机",
+    "source": "observe.cu / measured.txt",
     "subject": [
-      "回到第十个数"
+      "GPU",
+      "CPU",
+      "线程块",
+      "流式多处理器"
+    ]
+  },
+  "sources": {
+    "why": "关联规范、实测和电路",
+    "source": "CUDA / observe.cu / Vortex / Best Practices",
+    "subject": [
+      "CUDA 编程"
+    ]
+  },
+  "worker": {
+    "why": "独立推导下标与越界条件",
+    "source": "observe.cu / CUDA programming model",
+    "subject": [
+      "我们让 GPU"
     ]
   }
 }

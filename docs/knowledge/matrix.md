@@ -67,14 +67,18 @@
 
 旧片 S02、S03、S11、S17、S22 仍可在资料台账中反查，均不充当新版的主讲来源。课程索引、README 和软件说明只标入口，未复现实验不作测量。Vortex 的记分牌与握手按源码模块登记在实验表，不能用来断言 NVIDIA 的物理实现。
 
-## EP02–04 审阅稿分工
+## 第一单元审阅稿分工
 
 [章节级来源、推导和验收](../production/Unit01-review.md)。表中版本号指材料版本，具体运行环境见各实验记录。
 
 | 原始位置 | 主讲 | 具体解释和检查 | 进一步学习 |
 | --- | --- | --- | --- |
-| S36 Vulkan Raster § Basic Polygon Rasterization，本地 L7693–7696 | 02 | 共用边只覆盖一次。边函数正负与增量由坐标推导，非厂商光栅电路 | 41 |
-| S37、S38 Vulkan Fragment Operations / Framebuffer Blending | 02 | 深度严格小于，互换绘制顺序。黑底线性颜色 α=0.5，先后分量分别 ¼、½ | 41–44 |
+| S10 图 1、S01 等面积模型、S04 讲义 | 01 | 维米尔画作的相邻像素独立写回，同一组整数按顺序累加与树形归约 | 05–07 |
+| Vulkan Vertex Post-Processing | 02 | 在相机右方 3、前方 4 的位置如何产生横向投影 0.75 | 41 |
+| [Hopper 架构图 4](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) | 02 | SM 中通用算术和张量核心的分工。1×2 乘 2×2 只演示数据重用 | 55–58 |
+| [GCC 编译阶段](https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html) | 03 | [实录](../../videos/ep03-review/experiment/trace.txt)中 01 D0 与相对调用，区分汇编字节和重定位字段 | 29–33 |
+| S36 Vulkan Raster § Basic Polygon Rasterization，本地 L7693–7696 | 41（待制） | 02 讲中心采样与覆盖。 共用边只覆盖一次。边函数正负与增量由坐标推导，非厂商光栅电路 | 41 |
+| S37、S38 Vulkan Fragment Operations / Framebuffer Blending | 43（待制） | 02 讲可见性，04 用颜色解释片上复用。 深度严格小于，互换绘制顺序。黑底线性颜色 α=0.5，先后分量分别 ¼、½ | 41–44 |
 | S08 G80 及 S06 Ada 架构图 | 02 | 统一的着色资源与光栅引擎，八路排程为教学模型 | 05、27 |
 | GPU Gems 2 章 31 | 02 | 逐位置加法、循环移位、聚集读取与直方图冲突 | 21、34 |
 | Intel SDM 卷 2 ADD 01 /r 与 ModR/M 表 | 03 | GCC 输出与显式字节实验分开。互换两个字段，检查不同的写回位置 | 25、30 |

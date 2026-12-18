@@ -19,7 +19,7 @@
     "docs:build": "node tools/docs.mjs && node tools/series-docs.mjs && node tools/coverage.mjs",
     "docs:check": "node tools/docs.mjs --check && node tools/series-docs.mjs --check && node tools/check-curriculum.mjs && node tools/coverage.mjs --check",
     "docs:local": "npm run docs:check && node tools/check-curriculum.mjs --local",
-    "audit:published": "node tools/audit-releases.mjs --archived-inputs --snapshot=2:fc81e28cb6a436faacd4b1b6d5eee9744fd2ffae",
+    "audit:published": "node tools/audit-releases.mjs --archived-inputs --snapshot=1:9b34c477e83d2037408a02654791a897a00972b3 --snapshot=2:fc81e28cb6a436faacd4b1b6d5eee9744fd2ffae",
     "test:production": "node tools/check-production.mjs",
     "doctor": "node tools/health.mjs doctor",
     "benchmark": "node tools/benchmark.mjs",

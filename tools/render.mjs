@@ -1,7 +1,8 @@
-import {schedule,writeImage,hash,encode} from './shots.mjs';
+import {compareReview} from './review-reuse.mjs';
+import {layout,schedule,writeImage,hash,encode} from './shots.mjs';
 const started=performance.now();
 import os from 'node:os';
-import {second,cache as batch,edition,evidence} from './catalog.mjs';
+import {second,cache as batch,edition,evidence,entry} from './catalog.mjs';
 // Local batch export of the same frame function used by the Remotion compositions.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,8 +19,8 @@ fs.mkdirSync(root,{recursive:true});
 const archive=evidence(ep);
 const selected=process.env.TV_SHOT;
 if(selected&&!m.segments.some(s=>s.id===selected))throw Error('Unknown TV_SHOT');
-let plan;
-const code=buildSync({entryPoints:['videos/_shared/unit1/export.ts'],bundle:true,write:false,platform:'browser'}).outputFiles[0].contents;
+let plan,comparison;
+const code=buildSync({entryPoints:[entry],bundle:true,write:false,platform:'browser'}).outputFiles[0].contents;
 const keysFile='releases/Unit0'+(second?2:1)+'/'+ep+'/schedule.json';
 const checkpoints=mode==='plates'&&fs.existsSync(keysFile)?JSON.parse(fs.readFileSync(keysFile)):[];
 const samples=m.segments.flatMap((s,i)=>{
@@ -44,25 +45,30 @@ const server=http.createServer(async(req,res)=>{
  const parts=[];for await(const p of req)parts.push(p);const body=Buffer.concat(parts);
  if(u==='/schedule'){keys=JSON.parse(body);
   if(mode==='film'){
-   plan=schedule(m,keys,seed,selected);
+   if(process.env.TV_RECHECK==='1'&&!selected){
+    plan={groups:layout(m,keys,seed,selected)};
+    comparison=compareReview(m,plan,root);
+   }else plan=schedule(m,keys,seed,selected);
    fs.writeFileSync(root+'/schedule.json',JSON.stringify(plan.groups.flatMap(g=>g.frames)));
-   keys=plan.missing;
+   keys=comparison?plan.groups.flatMap(g=>g.frames):plan.missing;
   }else fs.writeFileSync(root+'/schedule.json',body);
   console.log(m.id,mode,keys.length,'to draw');return reply(JSON.stringify(keys),'application/json');}
  else if(/^\/frame\/\d+$/.test(u)&&Number(u.slice(7))===keys[n-1])return reply('ok');
  else if(/^\/frame\/\d+$/.test(u)&&Number(u.slice(7))===keys[n]){
   const jpg=body;
   if(jpg.readUInt16BE(0)!==0xffd8||jpg.readUInt16BE(jpg.length-2)!==0xffd9)throw Error('JPEG not complete');
-  if(plan)writeImage(plan.byFrame.get(keys[n]),jpg);
+  if(comparison)comparison.check(keys[n],jpg);
+  else if(plan)writeImage(plan.byFrame.get(keys[n]),jpg);
   else fs.writeFileSync(root+'/'+keys[n]+'.jpg',jpg);
   n++;
   if(n%500===0)console.log(n,'/',keys.length);
  }else if(u==='/end'||u==='/error'){
    reply('done');server.close();chrome.kill();
    if(body.length||n!==keys.length){console.error(body.toString());process.exitCode=1;return}
+   const compared=comparison?.finish();
    const drawMs=performance.now()-started;
-   const result=plan?encode(plan,selected?root:folder,selected):{};
-   const report={...result,seed,drawMs,totalMs:performance.now()-started,drawn:n,shots:plan?.groups.map(({segment,id,a,b})=>({segment,id,a,b}))};
+   const result=plan?await encode(plan,selected?root:folder,selected):{};
+   const report={...result,compared,seed,drawMs,totalMs:performance.now()-started,drawn:n,shots:plan?.groups.map(({segment,id,a,b})=>({segment,id,a,b}))};
    fs.writeFileSync(root+'/performance.json',JSON.stringify(report,null,2));
    if(!plan){
     const active=new Set(keys.map(k=>k+'.jpg'));

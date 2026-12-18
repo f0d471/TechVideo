@@ -8,7 +8,7 @@ const chapters=script.segments;
 const add=a=>a.reduce((x,y)=>x+y,0);
 test('Review: one question, evidence and five guiding questions before mechanisms',()=>{
  assert.deepEqual(chapters.slice(0,3).map(s=>s.id),['question','books','route']);
- assert.ok(chapters.at(-1).text.includes('三个顶点'));
+ assert.ok(chapters.at(-1).text.includes('总时间'));
  const draft=fs.readFileSync('docs/production/EP01-narration.md','utf8').replaceAll(/\s/g,'');
  for(const s of chapters){
   assert.ok(draft.includes(s.text.replaceAll(/\s/g,'')),s.id);

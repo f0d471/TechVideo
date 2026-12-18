@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const mechanisms=read('config/editorial/mechanisms.json');
 const concepts=read("config/editorial/first-use.json");
 const rules=read('config/editorial/language.json');
 export function inspect(script,plan,art=[]){
@@ -15,6 +16,23 @@ export function inspect(script,plan,art=[]){
   }
  };
  scan('title',script.title??'');
+ if(/^ep0[1-4]-review$/.test(script.id)){
+  const [opening,refs,map]=script.segments;
+  if(opening?.title!==script.title||!Number.isFinite(opening?.pauseBeforeSec)||opening.pauseBeforeSec<3.5)errors.push('开场课题与纯色封面');
+  if(refs?.title!=='资料来源'||map?.title!=='本集内容')errors.push('资料来源和本集内容需要独立展示');
+  for(const a of script.segments)if(/上一集|上集|下一集|第[一二三四]集|这台电脑|这台笔记本|本机|一行行/.test(a.text+' '+(a.say??'')))errors.push(a.id+' 跨集指代、实验对象或多音字');
+ }
+ const required=mechanisms[script.id];
+ if(required){
+  for(const [id,terms] of Object.entries(required)){
+   const part=script.segments.find(x=>x.id===id);
+   for(const term of terms)if(!part?.text.includes(term))errors.push(id+' 需复核推导或实验条件 '+term);
+  }
+  for(const s of script.segments){
+   if(/全部同时算出|完全不能互通|更妙的是|着色次数也会跟着暴涨|喂饱矩阵|旁边的网页实验/.test(s.text))errors.push(s.id+' 核对适用范围或片内演示');
+   for(const clause of s.text.split(/[，。；：？！,;?!]/u))if([...clause.trim()].length>36)errors.push(s.id+' 需要重新分句 '+clause);
+  }
+ }
  for(const [term,[expected,explanation]] of Object.entries(concepts[script.id]??{})){
   const first=script.segments.find(s=>s.text?.includes(term));
   if(!first||first.id!==expected||!first.text.includes(explanation))
@@ -27,7 +45,7 @@ export function inspect(script,plan,art=[]){
   if(!plan)continue;
   const entry=plan[s.id];
   if(!entry?.why?.trim()||!entry?.source?.trim()||!Array.isArray(entry.subject)||!entry.subject.some(x=>x.trim()&&s.text.includes(x)))errors.push(s.id+' 缺研究对象、来源或因果联系');
-  if(entry?.term&&(!entry.definition?.trim()||!s.text.slice(0,95).includes(entry.term)||!s.text.includes(entry.definition)))errors.push(s.id+' 首次定义 '+entry.term);
+  if(entry?.term&&(!entry.definition?.trim()||!s.text.slice(0,120).includes(entry.term)||!s.text.includes(entry.definition)))errors.push(s.id+' 首次定义 '+entry.term);
   for(const [name,definition] of Object.entries(entry?.introduce??{}))if(!s.text.includes(name)||!s.text.includes(definition))errors.push(s.id+' 术语 '+name);
   let last=0;
   for(const a of Object.values(s.cues??{})){
@@ -60,7 +78,8 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   console.log(id,'archived script, unchanged');continue;
  }
  if(!fs.existsSync(plan))throw Error('Missing '+plan);
- const r=inspect(script,read(plan),fs.globSync(dir+'/**/*.ts*').filter(f=>!f.includes('build')));
+ const artFiles=[...fs.globSync(dir+'/**/*.ts*').filter(f=>!f.includes('build')),...(/^ep0[234]-review$/.test(id)?fs.globSync('videos/_shared/review/*.ts'):[])];
+ const r=inspect(script,read(plan),artFiles);
  console.log(dir,r);
  if(r.errors.length)process.exitCode=1;
  }

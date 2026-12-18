@@ -12,7 +12,8 @@ const run=(file,args)=>spawnSync(file,args,{encoding:'utf8',timeout:15000,window
 if(want('doctor')){
  const versions={};
  for(const cmd of ['ffmpeg','ffprobe','pdftoppm','nvidia-smi']){
-  const r=run(cmd,cmd==='nvidia-smi'?['--query-gpu=name,memory.total,driver_version','--format=csv,noheader']:[cmd==='pdftoppm'?'-v':'-version']);
+  const bin=cmd==='ffprobe'?env.ffprobe:cmd;
+  const r=run(bin,cmd==='nvidia-smi'?['--query-gpu=name,memory.total,driver_version','--format=csv,noheader']:[cmd==='pdftoppm'?'-v':'-version']);
   versions[cmd]=r.status===0?(r.stdout||r.stderr).split('\n')[0]:'unavailable';
  }
  console.log({node:process.version,cpu:os.cpus()[0].model,logical:os.availableParallelism(),ramGiB:os.totalmem()/2**30,freeGiB:os.freemem()/2**30,chrome:env.chrome,blender:env.blender,...versions,nvenc:hasNvenc(),alignment:process.env.TV_ASR_DEVICE||'CPU default; CUDA requires real inference'});
@@ -55,9 +56,10 @@ if(want('assets')||want('code')||want('docs')){
  }
  if(want('code')){
   const source=text.filter(([f])=>/\.(tsx?|m?js|cjs)$/.test(f));
-  candidates.unreferencedModules=source.filter(([f])=>/^(src|videos)\//.test(f)&&!f.includes('_template')&&!f.includes('.test.')).filter(([f])=>{
+  const prodSource=source.filter(([f])=>!f.includes('.test.')&&!f.includes('_template'));
+  candidates.unreferencedModules=prodSource.filter(([f])=>/^(src|videos)\//.test(f)).filter(([f])=>{
    const name=path.basename(f).replace(/\.[^.]+$/,'');
-   return !text.some(([p,t])=>p!==f&&t.includes('/'+name));
+   return !prodSource.some(([p,t])=>p!==f&&t.includes('/'+name));
   }).map(([f])=>f);
   candidates.dependencies=Object.keys(pkg.dependencies).filter(d=>!source.some(([,body])=>body.includes(d)));
  }

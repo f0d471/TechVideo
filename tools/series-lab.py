@@ -16,6 +16,13 @@ with tempfile.TemporaryDirectory() as d:
 #include <stdio.h>
 #include <assert.h>
 int main(void) {
+    for(unsigned i=0;i<2;++i) {
+        unsigned input=i?0x7fffffff:0xffffffff, result=input;
+        unsigned char carry,zero,overflow;
+        __asm__ volatile("addl $1, %0" : "+r"(result), "=@ccc"(carry), "=@ccz"(zero), "=@cco"(overflow));
+        assert(result==(i?0x80000000:0) && carry==!i && zero==!i && overflow==i);
+        printf("%08X + 1 = %08X CF=%d ZF=%d OF=%d\n",input,result,carry,zero,overflow);
+    }
     unsigned a=10,d=20;
     __asm__ volatile(".byte 0x01,0xc2" : "+d"(d) : "a"(a) : "cc");
     printf("01 C2: EAX=%u EDX=%u\n", a,d);

@@ -34,9 +34,16 @@ const findBlender = () => {
   return 'blender';
 };
 
+const findFfprobe = () => {
+  const bundled = path.join(__dirname, '..', 'node_modules', '@remotion', 'compositor-win32-x64-msvc', 'ffprobe.exe');
+  if (process.platform === 'win32' && fs.existsSync(bundled)) return bundled;
+  return 'ffprobe';
+};
+
 module.exports = {
   chrome: process.env.TECHVIDEO_CHROME || local.chrome || findChrome(),
   blender: process.env.TECHVIDEO_BLENDER || local.blender || findBlender(),
+  ffprobe: process.env.TECHVIDEO_FFPROBE || local.ffprobe || findFfprobe(),
   pyTts: process.env.TECHVIDEO_PY_TTS || local.pyTts || '~/pylibs/tts',
   pyAsr: process.env.TECHVIDEO_PY_ASR || local.pyAsr || '~/pylibs/asr',
 };

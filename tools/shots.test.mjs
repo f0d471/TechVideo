@@ -20,6 +20,7 @@ test('EP01 ten points and stalled clock edge',()=>{
 const key=(start,text='B',seed='v1',id='unit1-01')=>layout({id,totalFrames:start+5,segments:[{id:'s',startFrame:start,durationFrames:5,captions:[{text,startFrame:start,endFrame:start+4}]}],cues:{op:start+1}},[start,start+1],seed)[0].id;
 test('Local EP01 clock reuses shifted shots and invalidates changed captions, renderer and other global clocks',()=>{
  assert.equal(key(15),key(20));
+ assert.equal(key(15,'B','v1','ep02-review'),key(20,'B','v1','ep02-review'));
  assert.notEqual(key(15),key(15,'C'));assert.notEqual(key(15),key(15,'B','v2'));
  assert.notEqual(key(15,'B','v1','unit2-05'),key(20,'B','v1','unit2-05'));
  assert.throws(()=>layout({totalFrames:5},[4,2],'v'));

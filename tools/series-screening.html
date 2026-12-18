@@ -27,8 +27,14 @@ segments.forEach((s,i)=>{const b=document.createElement('button');const time=doc
 [.75,1,1.25,1.5,2].forEach(rate=>{const b=document.createElement('button');b.textContent=rate+'×';b.classList.toggle('active',rate===1);b.onclick=()=>{v.playbackRate=rate;[...el('speed').children].forEach(x=>x.classList.toggle('active',x===b))};el('speed').append(b)});
 v.ontimeupdate=()=>select(Math.max(0,segments.findLastIndex(s=>s.start<=v.currentTime+.001)));select(0);
 if(ep===2){
- lab.innerHTML='<div><h2>三角形覆盖与插值</h2><p>拖动 A、B、C 或采样点 P。绿色表示采样点在三角形内。试着把 P 移到一条边上，观察对面顶点的权重。</p><output></output><p>顶点颜色采用线性 RGB。边界按闭三角形处理，共用边的归属规则另计。</p><button>恢复初始位置</button></div><svg viewBox="0 0 560 440" aria-label="拖动三角形和采样点"></svg>';
+ lab.innerHTML='<div><h2>统一着色</h2><p>16 项工作都已就绪，每条通路每拍处理一项。把八条通路分给两类工作，各四条。再让八条通路共享，比较完成时间。</p><label>顶点工作数<input id="vertexJobs" type="range" min="0" max="16" value="12"></label><p id="rounds" aria-live="polite"></p><h2>三角形覆盖与插值</h2><p>拖动 A、B、C 或采样点 P。绿色表示采样点在三角形内。试着把 P 移到一条边上，观察对面顶点的权重。</p><output></output><p>顶点颜色采用线性 RGB。边界按闭三角形处理，共用边的归属规则另计。</p><button>恢复初始位置</button></div><svg viewBox="0 0 560 440" aria-label="拖动三角形和采样点"></svg>';
  const svg=lab.querySelector('svg'),initial=()=>[[80,360],[480,360],[80,40],[180,280]];let a=initial(),j=-1;
+ const jobs=el('vertexJobs');
+ jobs.oninput=()=>{
+  const n=Number(jobs.value??12),m=16-n;
+  el('rounds').textContent='顶点 '+n+' 项，片元 '+m+' 项。分区用 '+Math.ceil(Math.max(n,m)/4)+' 拍，共享用 '+Math.ceil((n+m)/8)+' 拍。';
+ };
+ jobs.oninput();
  const area=([x,y],[u,w],[h,k])=>(u-x)*(y-k)-(w-y)*(x-h);
  function update(){
  const [A,B,C,P]=a,D=area(A,B,C),weights=[area(B,C,P),area(C,A,P),area(A,B,P)].map(n=>n/D),ok=weights.every(n=>n>=-1e-8);
@@ -40,8 +46,8 @@ if(ep===2){
  svg.onpointerdown=e=>{const [x,y]=pos(e);j=a.findIndex(([u,w])=>Math.hypot(u-x,w-y)<23);if(j<0)j=3;svg.setPointerCapture(e.pointerId);a[j]=[x,y];update()};
  svg.onpointermove=e=>{if(j>=0){a[j]=pos(e);update()}};svg.onlostpointercapture=()=>j=-1;lab.querySelector('button').onclick=()=>{a=initial();update()};update()
 }else if(ep===3){
- lab.innerHTML='<div><h2>指令译码</h2><label>操作数编码<select id="mod"><option>01 D0</option><option>01 C2</option></select></label><label>EAX<input type="number" min="0" max="4294967295" value="10" id="a"></label><label>EDX<input type="number" min="0" max="4294967295" value="20" id="b"></label><p>在 x86-64 模式下，比较两条无前缀的 32 位 ADD。把 EAX 改为 4294967295，EDX 改为 1，观察进位和零标志。</p></div><output></output>';
- lab.oninput=()=>{const a=el('a').valueAsNumber,b=el('b').valueAsNumber,k=el('mod').selectedIndex,z=a+b;lab.querySelector('output').textContent=[a,b].every(n=>Number.isInteger(n)&&n>=0&&n<=4294967295)?(k?'11 | 000 | 010　ADD EDX, EAX':'11 | 010 | 000　ADD EAX, EDX')+'\nEAX = '+(k?a:z>>>0)+'\nEDX = '+(k?z>>>0:b)+'\nCF = '+Number(z>4294967295)+'　ZF = '+Number((z>>>0)===0):'请填写 32 位无符号整数'};lab.oninput()
+ lab.innerHTML='<div><h2>指令译码</h2><label>操作数编码<select id="mod"><option>01 D0</option><option>01 C2</option></select></label><label>EAX<input type="number" min="0" max="4294967295" value="10" id="a"></label><label>EDX<input type="number" min="0" max="4294967295" value="20" id="b"></label><p>在 x86-64 模式下，比较两条无前缀的 32 位 ADD。把 EAX 改为 4294967295，EDX 改为 1，观察进位和零标志。再试 2147483647 加 1，比较有符号溢出标志 OF。</p></div><output></output>';
+ lab.oninput=()=>{const a=el('a').valueAsNumber,b=el('b').valueAsNumber,k=el('mod').selectedIndex,z=a+b;lab.querySelector('output').textContent=[a,b].every(n=>Number.isInteger(n)&&n>=0&&n<=4294967295)?(k?'11 | 000 | 010　ADD EDX, EAX':'11 | 010 | 000　ADD EAX, EDX')+'\nEAX = '+(k?a:z>>>0)+'\nEDX = '+(k?z>>>0:b)+'\nCF = '+Number(z>4294967295)+'　ZF = '+Number((z>>>0)===0)+'　OF = '+Number(((a^z)&(b^z))<0):'请填写 32 位无符号整数'};lab.oninput()
 }else{
  lab.innerHTML='<div><h2>第十项的四个字节</h2><p>设备已写入 57。拖动滑块，改变从数组开头复制的字节数。这里使用小端序，观察同步复制返回时的主机数据。</p><label>复制长度<input type="range" min="0" max="48" value="36" id="bytes"></label><label>读取时机<select id="phase"><option>回传完成</option><option>仅计算完成，尚未回传</option><option>独立流缺少依赖</option></select></label><p>第十项占偏移 36 到 39。尝试比较 36、37 和 40 字节。</p></div><output></output>';
  lab.oninput=()=>{const n=+el('bytes').value,p=el('phase').selectedIndex,m=p?0:Math.max(0,Math.min(4,n-36)),h=['FFFFFFFF','FFFFFF39','FFFF0039','FF000039','00000039'][m];lab.querySelector('output').textContent=n+' B　/　48 B\nC[9] = 57\n'+(p===2?'复制与写入顺序未保证':('result[9] = 0x'+h+'\n'+parseInt(h,16)+'　('+m+'/4 B)'))};lab.oninput()

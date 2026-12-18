@@ -1,3 +1,8 @@
+import {plate} from '../lecture';
+import {gallery} from './gallery';
+import {rasterLab} from './rasterLab';
+import {instructionLab} from './instructionLab';
+import {memoryLab} from './memoryLab';
 import {state,seq,type Scene} from '../unit1/model';
 import {init,c,ground,finish,text,ink} from '../unit1/ink';
 import {drawCaption} from '../caption';
@@ -25,7 +30,14 @@ function moments(m:VideoManifest){
  const list=new Set<number>();
  for(const seg of m.segments){
  const s=state(m,seg.startFrame);
+ if(!s.k)list.add(210);
+ if(['world','lens','camera','maps'].includes(s.id))s.marks.forEach((f,k)=>{
+   const end=s.marks[k+1]??s.end;
+   if(s.id==='world'&&(k===1||k===2)||s.id==='lens'&&k<3||s.id==='camera'&&k===1||s.id==='maps'&&!k)
+   for(let n=f;n<end;n+=3)list.add(n)
+ });
  s.marks.forEach((f,k)=>{
+ if(['area','feedback','flags','stackPath','increment'].includes(seg.id)){const stop=s.marks[k+1]??s.end;for(let j=f;j<stop;j+=12)list.add(j)}
  const n=Math.min((s.marks[k+1]??s.end)-f-1,k===0?220:90);
  for(let j=0;j<n;j+=k===0&&s.id!=='world'?8:5)list.add(f+j);
  list.add(f+n);
@@ -34,15 +46,17 @@ function moments(m:VideoManifest){
  }
  return [...list].filter(v=>v<m.totalFrames).sort((a,b)=>a-b);
 }
-function content(s:Scene,art:HTMLImageElement){
- if(guide(s))return;
+function content(s:Scene,art:HTMLImageElement,pages:HTMLImageElement[]){
+ if(guide(s,pages)||gallery(s,art)||rasterLab(s)||instructionLab(s)||memoryLab(s))return;
+ if(s.id==='streams2'&&s.q===3)text('事件过早  /  复制可能先于写入',1200,223,32,ink);
+ if(s.id==='depthtest')text(s.q<2?'深度 < 已存值    ·    写深度':'线性 RGB    ·    各占 ½    ·    关闭深度写入',1000,206,29,ink);
  // Adapt old visual trigger phrases to the new timeline without changing any captions.
- const triggers:Record<string,[string,string]>={lens:['物体移动到八','把距离改成八'],halfplane:['移到右侧','把点移到下面'],ring:['队尾推进到八','尾值八']};
+ const triggers:Record<string,[string,string]>={halfplane:['移到右侧','把点移到下面'],fragment:['零点二','换成零点二'],isa_decode:['把三十写回','再把 30 写回'],wait:['所以屏幕','所以主机'],ring:['队尾推进到八','尾值八']};
  const map=triggers[s.id];
  if(map)s={...s,seg:{...s.seg,captions:s.seg.captions?.map(v=>({...v,text:v.text.replace(map[0],map[1])}))}};
  if(s.id==='bytes'&&s.q===2)s={...s,q:3};
  if(s.id==='measure')s={...s,q:[0,2,3,3][s.q]};
- if(s.ep===2&&geometry(s,art))return;
+ if(s.ep===2&&geometry(s))return;
  if(s.ep===3&&machine(s))return;
  if(s.ep===4&&storage(s))return;
  if(detail.has(s.id)){deepView(s);return}
@@ -60,7 +74,6 @@ async function run(){
  const original=c.fillText.bind(c);
  let frame=0,boxes:{r:number[],v:string}[]=[],source=false;
  c.fillText=(v,x,y,w)=>{
- if(source&&y<110)return;
  if(v.startsWith('实测　30'))v='同一组输入   /   30  33  36  39  42  45  48  51  54  57';
  if(!source&&y>=890&&y<950)return;
  if(v==='undefined'||/NaN/.test(v))throw Error('Invalid content '+frame);
@@ -79,19 +92,19 @@ async function run(){
  frame=f;boxes=[];
  let s=state(m,f);s.ep=Number(m.id[3]);
  source=!!refs[s.id];
- if(source){
+ if(f<210){plate(c,s,s.ep)}else if(source){
  const l=archive[s.id];l.title=s.title;
  for(const j of seq(l.rows.length))l.rows[j][2]=refs[s.id][j];
  if(s.id==='read_wait'&&s.q===3){
- l.rows[3][2]='复制前 36 B';
+ l.rows[3][2]='仅复制前 36 B';
  s={...s,seg:{...s.seg,captions:s.seg.captions?.map(v=>({...v,text:v.text.replace('三十六字节','前九格')}))}};
  }
  if(s.id==='read_measure'&&s.q===3)s.q=4;
- desk(c,bg,s,l);
+ desk(c,bg,s,l,false);
  }else{
  c.save();ground();text(s.title,98,125,58,ink,'left',1710);
  c.save();c.beginPath();c.rect(0,174,1920,706);c.clip();
- content(s,archive.art?.proof[0].img);c.restore();finish();drawCaption(c,s.cap?.text);c.restore()
+ content(s,archive.art?.proof[0].img,archive.books.proof.map((v:{img:HTMLImageElement})=>v.img));c.restore();finish();drawCaption(c,s.cap?.text);c.restore()
  }
  if(!boxes.length)throw Error('Missing content '+s.id+' '+f);
  if(!review.has(f))continue;

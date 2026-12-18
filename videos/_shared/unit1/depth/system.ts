@@ -52,6 +52,7 @@ if(id==='three'||id==='sweep'){
  center('每点为一次计时　/　竖线为中位数（ms）',960,830,32,gray)
  }else{
  const X=(v:number)=>230+(v-1)*150,Y=(v:number)=>785-483*v/max;
+ text('耗时 (ms)',195,256,24,gray,'right');
  for(let i=0;i<5;i++){line(225,Y(i*max/4),1300,Y(i*max/4),'#6c797955');text((i*max/4).toFixed(2),195,Y(i*max/4),26,gray,'right')}
  for(const k of [1,4,8])center(k+' 步',X(k),834,30,gray);
  for(const i of seq(3)){
